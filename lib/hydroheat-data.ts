@@ -220,8 +220,8 @@ export const SERVICES: ServiceItem[] = [
     id: 'debouchage-sterput',
     title: 'Débouchage Sterput & Bac à Graisse',
     shortDescription: 'Curage de sterput, chambre de visite, avaloir de cour et bac à graisse.',
-    image: '/images/service-plomberie.jpg',
-    imageAlt: 'Nettoyage et curage haute pression d’un sterput et d’une chambre de visite en Belgique',
+    image: '/assets/aistudio/Sewer_and_Grease_Trap_Maintenance-3__1__3f6020af.png',
+    imageAlt: 'Curage de sterput, chambre de visite et entretien de bac à graisse par Debouchage Turbo en Belgique',
     startingPrice: 'À partir de 95 € HTVA',
     responseDelay: 'Intervention le jour même',
     highlights: [
@@ -264,7 +264,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'reparation-plomberie',
     title: 'Réparation plomberie générale',
-    shortDescription: 'Remplacement de conduites, siphons, clapets anti-retour et fuites.',
+    shortDescription: 'Réparation de conduites, remplacement de siphons, clapets anti-retour et recherche de fuites.',
     image: '/images/service-salle-de-bain.jpg',
     imageAlt: 'Intervention sanitaire de réparation de conduite et pose de clapet anti-retour',
     startingPrice: 'Devis clair gratuit',

@@ -15,6 +15,7 @@ import { Footer } from './Footer';
 import { DetailModal, ModalState } from './DetailModal';
 import { BrusselsCoverageMap } from './BrusselsCoverageMap';
 import { RegionalCoverageLinks } from './RegionalCoverageLinks';
+import { HomeSeoAndMediaWidget } from './HomeSeoAndMediaWidget';
 
 export function HydroHeatHome() {
   const [postalInput, setPostalInput] = useState('');
@@ -79,6 +80,8 @@ export function HydroHeatHome() {
           <BrusselsCoverageMap onSelectCommune={handleSelectCommune} variant="home" />
 
           <RegionalCoverageLinks variant="white" />
+
+          <HomeSeoAndMediaWidget />
 
           <BottomCtaBanner onQuoteClick={scrollToForm} />
         </main>

@@ -13,12 +13,16 @@ interface NavbarProps {
 const FEATURED_ZONES = [
   { slug: 'bruxelles', label: 'Bruxelles-Ville (1000)' },
   { slug: 'ixelles', label: 'Ixelles (1050)' },
+  { slug: 'schaerbeek', label: 'Schaerbeek (1030)' },
   { slug: 'uccle', label: 'Uccle (1180)' },
   { slug: 'anderlecht', label: 'Anderlecht (1070)' },
-  { slug: 'namur', label: 'Namur (5000)' },
-  { slug: 'liege', label: 'Liège (4000)' },
-  { slug: 'charleroi', label: 'Charleroi (6000)' },
   { slug: 'waterloo', label: 'Waterloo (1410)' },
+  { slug: 'wavre', label: 'Wavre (1300)' },
+  { slug: 'ottignies-louvain-la-neuve', label: 'Ottignies-LLN (1348)' },
+  { slug: 'charleroi', label: 'Charleroi (6000)' },
+  { slug: 'mons', label: 'Mons (7000)' },
+  { slug: 'liege', label: 'Liège (4000)' },
+  { slug: 'namur', label: 'Namur (5000)' },
 ];
 
 export function Navbar({ onSelectCommune: _onSelectCommune }: NavbarProps) {
@@ -129,24 +133,24 @@ export function Navbar({ onSelectCommune: _onSelectCommune }: NavbarProps) {
             </button>
 
             {zonesOpen && (
-              <div className="absolute left-0 top-full mt-2 w-72 rounded-xl bg-white text-slate-900 shadow-2xl border border-slate-200 p-2 z-50">
+              <div className="absolute left-0 top-full mt-2 w-[430px] rounded-xl bg-white text-slate-900 shadow-2xl border border-slate-200 p-2.5 z-50">
                 <Link
                   href="/zones-d-intervention"
                   onClick={() => setZonesOpen(false)}
-                  className="w-full px-3 py-2 mb-1 rounded-lg bg-[#f1f5fb] hover:bg-[#e4ecf9] flex items-center justify-between gap-2 transition-colors"
+                  className="w-full px-3 py-2 mb-1.5 rounded-lg bg-[#f1f5fb] hover:bg-[#e4ecf9] flex items-center justify-between gap-2 transition-colors"
                 >
                   <span className="text-xs font-bold text-[#041e4d]">
                     Toutes nos zones (Bruxelles &amp; Wallonie)
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#dc141b] shrink-0" />
                 </Link>
-                <div className="grid grid-cols-1 gap-0.5 mt-1">
+                <div className="grid grid-cols-2 gap-1 mt-1">
                   {FEATURED_ZONES.map((zone) => (
                     <Link
                       key={zone.slug}
                       href={`/zones-d-intervention/${zone.slug}`}
                       onClick={() => setZonesOpen(false)}
-                      className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-50 text-sm font-medium text-[#041e4d] hover:text-[#dc141b] flex items-center gap-2 transition-colors"
+                      className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-50 text-xs sm:text-[13px] font-medium text-[#041e4d] hover:text-[#dc141b] flex items-center gap-2 transition-colors"
                     >
                       <MapPin className="w-3.5 h-3.5 text-[#dc141b] shrink-0" />
                       <span className="truncate">{zone.label}</span>

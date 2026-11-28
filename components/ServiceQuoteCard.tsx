@@ -19,6 +19,7 @@ import {
 interface ServiceQuoteCardProps {
   defaultServiceTitle?: string;
   defaultPostalCode?: string;
+  sourceZone?: string;
   heading?: string;
   subheading?: string;
   id?: string;
@@ -35,6 +36,7 @@ function normalizeText(value: string) {
 export function ServiceQuoteCard({
   defaultServiceTitle,
   defaultPostalCode = '',
+  sourceZone,
   heading = 'Obtenez votre devis gratuit',
   subheading = 'Remplissez ce formulaire, un technicien vous rappelle en quelques minutes.',
   id = 'devis-form',
@@ -140,6 +142,16 @@ export function ServiceQuoteCard({
       : trimmedPostal;
 
     setIsSubmitting(true);
+    if (typeof window !== 'undefined') {
+      const w = window as Window & { dataLayer?: Array<Record<string, unknown>> };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({
+        event: 'quote_request_submit',
+        zone_slug: sourceZone || resolvedLabel,
+        service_title: defaultServiceTitle || 'general',
+        postal_label: resolvedLabel,
+      });
+    }
     setTimeout(() => {
       setIsSubmitting(false);
       setSuggestionsOpen(false);
@@ -347,6 +359,10 @@ export function ServiceQuoteCard({
             <PhoneCall className="w-4 h-4 shrink-0" />
             <span>{isSubmitting ? 'Envoi en cours...' : 'Être rappelé gratuitement'}</span>
           </button>
+
+          <p className="text-[11px] text-slate-500 text-center leading-snug pt-0.5">
+            Tarif annoncé avant départ · TVA 6 % (bâti &gt; 10 ans) · Sans engagement
+          </p>
         </form>
       )}
     </div>

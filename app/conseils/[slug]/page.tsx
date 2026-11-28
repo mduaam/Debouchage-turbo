@@ -15,6 +15,7 @@ import { SERVICES, PHONE_DISPLAY, PHONE_HREF } from '@/lib/hydroheat-data';
 import {
   IMAGE_QUALITY,
   LIGHT_BLUR_DATA_URL,
+  NAVY_BLUR_DATA_URL,
   SERVICE_IMAGE_SIZES,
 } from '@/lib/image-optimization';
 import { Navbar } from '@/components/Navbar';
@@ -63,11 +64,18 @@ export async function generateMetadata({
       siteName: 'Debouchage Turbo',
       type: 'article',
       locale: 'fr_BE',
+      images: [
+        {
+          url: `${baseUrl}${guide.image || '/assets/aistudio/IMG_20261126_161752_d9940569.png'}`,
+          alt: guide.imageAlt || guide.metaTitle,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: guide.metaTitle,
       description: guide.metaDescription,
+      images: [`${baseUrl}${guide.image || '/assets/aistudio/IMG_20261126_161752_d9940569.png'}`],
     },
   };
 }
@@ -95,6 +103,7 @@ export default async function ConseilDetailPage({
     headline: guide.h1,
     description: guide.metaDescription,
     mainEntityOfPage: pageUrl,
+    ...(guide.image ? { image: `${baseUrl}${guide.image}` } : {}),
     author: {
       '@type': 'Organization',
       name: 'Debouchage Turbo',
@@ -221,15 +230,10 @@ export default async function ConseilDetailPage({
                     <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span className="font-semibold text-white">Bruxelles &amp; Wallonie</span>
                   </div>
-                  <a
-                    href="#audit-semantique"
-                    className="flex items-center gap-2 text-emerald-300 hover:text-emerald-200 transition-colors group cursor-pointer"
-                  >
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                    <span className="font-bold underline decoration-emerald-400/50 underline-offset-2">
-                      Lisibilité 88/100 · LSI IA
-                    </span>
-                  </a>
+                  <div className="flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-amber-400 shrink-0" />
+                    <span className="font-semibold text-white tabular-nums">Garantie 5 ans · BCE</span>
+                  </div>
                 </div>
 
                 <div className="mt-5 flex flex-col sm:flex-row gap-3">
@@ -259,6 +263,37 @@ export default async function ConseilDetailPage({
             </div>
           </div>
         </section>
+
+        {/* Infographic Main Post Image Banner */}
+        {guide.image && (
+          <section className="bg-white pt-10 sm:pt-14 pb-2">
+            <div className="max-w-[1000px] mx-auto px-4 sm:px-6">
+              <figure className="rounded-2xl overflow-hidden border border-slate-200 shadow-xl bg-slate-900">
+                <div className="relative aspect-[16/9] w-full">
+                  <Image
+                    src={guide.image}
+                    alt={guide.imageAlt || guide.h1}
+                    fill
+                    priority
+                    fetchPriority="high"
+                    decoding="sync"
+                    quality={IMAGE_QUALITY.hero}
+                    placeholder="blur"
+                    blurDataURL={NAVY_BLUR_DATA_URL}
+                    referrerPolicy="no-referrer"
+                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 100vw, 1000px"
+                  />
+                </div>
+                {guide.imageCaption && (
+                  <figcaption className="bg-[#041e4d] text-white px-4 sm:px-6 py-3.5 text-xs sm:text-sm font-medium text-center leading-relaxed">
+                    {guide.imageCaption}
+                  </figcaption>
+                )}
+              </figure>
+            </div>
+          </section>
+        )}
 
         {/* Intro + Interactive Diagnostic Widget */}
         <section className="py-12 sm:py-16 bg-white">
@@ -371,7 +406,7 @@ export default async function ConseilDetailPage({
           </div>
         </section>
 
-        {/* Readability Score Indicator & AI Semantic Keywords Checklist */}
+        {/* Readability Score Indicator & Semantic Keywords Checklist */}
         <ConseilReadabilityAndLsiWidget guide={guide} />
 
         {/* FAQs */}

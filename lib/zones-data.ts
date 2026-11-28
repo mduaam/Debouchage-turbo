@@ -1,3 +1,12 @@
+import {
+  getCityEnrichment,
+  haversineDistanceKm,
+  type BigCityDeepDiveData,
+  type CityCoordinates,
+  type CityGalleryImage,
+  type LocalCaseStudy,
+} from './zones-enrichment';
+
 export type ZoneProvince =
   | 'Bruxelles-Capitale'
   | 'Brabant wallon'
@@ -6,7 +15,7 @@ export type ZoneProvince =
   | 'Namur'
   | 'Luxembourg';
 
-export interface ZoneCity {
+export interface BaseZoneCity {
   slug: string;
   name: string;
   region: 'Bruxelles-Capitale' | 'Wallonie';
@@ -20,6 +29,26 @@ export interface ZoneCity {
   nearbySlugs: string[];
 }
 
+export interface ZoneCity extends BaseZoneCity {
+  tier: 1 | 2;
+  isBigCity: boolean;
+  parentCitySlug?: string;
+  subMunicipalitySlugs?: string[];
+  coordinates: CityCoordinates;
+  waterAuthority: string;
+  waterAuthorityNote: string;
+  pipeProfile: string;
+  seasonalTrigger: string;
+  accessAndPreventionNote: string;
+  travelFeeNote: string;
+  vatNote: string;
+  localCaseStudy: LocalCaseStudy;
+  recommendedConseilSlugs: [string, string];
+  priorityServiceSlugs: [string, string, string, string];
+  galleryImage: CityGalleryImage;
+  bigCityDeepDive?: BigCityDeepDiveData;
+}
+
 export const PROVINCE_FILTERS: ('Toutes' | ZoneProvince)[] = [
   'Toutes',
   'Bruxelles-Capitale',
@@ -30,7 +59,7 @@ export const PROVINCE_FILTERS: ('Toutes' | ZoneProvince)[] = [
   'Luxembourg',
 ];
 
-export const ZONES_CITIES: ZoneCity[] = [
+const RAW_ZONES_CITIES: BaseZoneCity[] = [
   // ===================== BRUXELLES-CAPITALE (19 COMMUNES) =====================
   {
     slug: 'bruxelles',
@@ -89,7 +118,7 @@ export const ZONES_CITIES: ZoneCity[] = [
     housingProfile:
       'Quartiers résidentiels verdoyants, villas près du Bois de Dieleghem et grands immeubles à appartements le long des axes nord.',
     localChallenge:
-      'Infiltrations de racines dans les raccordements extérieurs et engorgements de colonnes montantes ou de fosses septiques en zone pavillonnaire.',
+      'Infiltrations de racines dans les raccordements extérieurs et engorgements de colonnes montantes ou de fosses septiques en quartier résidentiel.',
     nearbySlugs: ['ganshoren', 'koekelberg', 'bruxelles'],
   },
   {
@@ -192,7 +221,7 @@ export const ZONES_CITIES: ZoneCity[] = [
     activeTeams: 1,
     districts: ['Basilique', 'Zavelenberg', 'Parc Albert', 'Rue Beeckman'],
     housingProfile:
-      'Maisons bel-étage, immeubles résidentiels calmes près de la Basilique de Koekelberg et quartiers pavillonnaires.',
+      'Maisons bel-étage, immeubles résidentiels calmes près de la Basilique de Koekelberg et quartiers de villas.',
     localChallenge:
       'Curage de chambres de visite en façade, débouchage de sterfputs extérieurs et entretien préventif avant remise en location.',
     nearbySlugs: ['jette', 'berchem-sainte-agathe', 'koekelberg'],
@@ -376,7 +405,7 @@ export const ZONES_CITIES: ZoneCity[] = [
     housingProfile:
       'Kots étudiants, immeubles universitaires sur dalle piétonne à LLN et villas familiales à Limelette ou Céroux-Mousty.',
     localChallenge:
-      'Dégorgement express de sanitaires collectifs, WC et éviers étudiants ainsi que vidange de fosses en périphérie.',
+      'Débouchage express de sanitaires collectifs, WC et éviers étudiants ainsi que vidange de fosses en périphérie.',
     nearbySlugs: ['wavre', 'rixensart', 'chaumont-gistoux'],
   },
   {
@@ -391,7 +420,7 @@ export const ZONES_CITIES: ZoneCity[] = [
     housingProfile:
       'Quartiers résidentiels étendus, maisons mitoyennes près de la gare et fermettes dans les entités rurales.',
     localChallenge:
-      'Débouchage de canalisations extérieures, vidange de fosses toutes eaux et pose de clapets anti-retour.',
+      'Débouchage de canalisations extérieures, vidange de fosses septiques et pose de clapets anti-retour.',
     nearbySlugs: ['waterloo', 'nivelles', 'tubize'],
   },
   {
@@ -434,7 +463,7 @@ export const ZONES_CITIES: ZoneCity[] = [
     activeTeams: 1,
     districts: ['Jodoigne Centre', 'Dongelberg', 'Incourt', 'Lathuy', 'Piétrain'],
     housingProfile:
-      'Centre bourgmestre et nombreux villages hesbignons composés de fermes rénovées et maisons individuelles.',
+      'Centre-bourg et nombreux villages hesbignons composés de fermes rénovées et maisons individuelles.',
     localChallenge:
       'Vidange intégrale de fosses septiques et dégraisseurs avec camion combiné grande longueur de flexible.',
     nearbySlugs: ['wavre', 'gembloux', 'hannut'],
@@ -633,7 +662,7 @@ export const ZONES_CITIES: ZoneCity[] = [
     housingProfile:
       'Maisons familiales de centre-bourg et habitations rurales réparties entre Ronquières et Steenkerque.',
     localChallenge:
-      'Vidange de fosses septiques toutes eaux, dégorgement de canalisations obstruées et débouchage d’éviers.',
+      'Vidange de fosses septiques, dégorgement de canalisations obstruées et débouchage d’éviers.',
     nearbySlugs: ['tubize', 'nivelles', 'la-louviere'],
   },
   {
@@ -843,7 +872,7 @@ export const ZONES_CITIES: ZoneCity[] = [
     activeTeams: 3,
     districts: ['Outremeuse', 'Guillemins', 'Saint-Léonard', 'Cointe', 'Grivegnée', 'Angleur'],
     housingProfile:
-      'Immeubles urbains en Meuse, maisons en côteaux à Cointe ou Saint-Gilles, kots étudiants et restaurants du Carré.',
+      'Immeubles urbains en Meuse, maisons en coteaux à Cointe ou Saint-Gilles, kots étudiants et restaurants du Carré.',
     localChallenge:
       'Colonnes collectives entartrées, dégraissage Horeca et réseaux anciens en forte pente sujets aux obstructions et fissures.',
     nearbySlugs: ['ans', 'seraing', 'grace-hollogne'],
@@ -891,7 +920,7 @@ export const ZONES_CITIES: ZoneCity[] = [
       'Bâtisses historiques en pierre mosane, maisons à flanc de coteau et habitations de vallée à Ben-Ahin ou Tihange.',
     localChallenge:
       'Réseaux anciens en grès ou pierre exposés au calcaire, remontées d’eau en vallée et vidange de fosses septiques.',
-    nearbySlugs: ['andenne' in {} ? 'andenne' : 'namur', 'esneux', 'seraing'],
+    nearbySlugs: ['andenne', 'esneux', 'seraing'],
   },
   {
     slug: 'esneux',
@@ -1087,7 +1116,7 @@ export const ZONES_CITIES: ZoneCity[] = [
     housingProfile:
       'Centre condruzien dynamique entouré de nombreux hameaux ruraux et fermes équipées de fosses septiques.',
     localChallenge:
-      'Débouchage de WC et éviers en urgence, vidange de fosses toutes eaux et curage haute pression de longs raccordements.',
+      'Débouchage de WC et éviers en urgence, vidange de fosses septiques et curage haute pression de longs raccordements.',
     nearbySlugs: ['dinant', 'namur', 'marche-en-famenne'],
   },
   {
@@ -1177,7 +1206,7 @@ export const ZONES_CITIES: ZoneCity[] = [
     housingProfile:
       'Bâtisses traditionnelles en pierre, lotissements familiaux et fermettes rurales de l’Entre-Sambre-et-Meuse.',
     localChallenge:
-      'Vidange de fosses toutes eaux, curage haute pression des regards et débouchage d’éviers ou WC 7j/7.',
+      'Vidange de fosses septiques, curage haute pression des regards et débouchage d’éviers ou WC 7j/7.',
     nearbySlugs: ['sambreville', 'namur', 'philippeville'],
   },
   {
@@ -1239,7 +1268,7 @@ export const ZONES_CITIES: ZoneCity[] = [
     housingProfile:
       'Habitations en pierre du pays, commerces du centre et nombreuses exploitations ou maisons rurales isolées.',
     localChallenge:
-      'Vidange de fosses septiques toutes eaux et bacs à graisse, débouchage contre le gel/graisses figées et curage.',
+      'Vidange de fosses septiques et bacs à graisse, débouchage contre le gel ou les graisses figées et curage.',
     nearbySlugs: ['arlon', 'marche-en-famenne', 'ciney'],
   },
   {
@@ -1284,16 +1313,173 @@ export const ZONES_CITIES: ZoneCity[] = [
     housingProfile:
       'Maisons gaumaises en pierre jaune, habitations familiales à Saint-Mard et villages ruraux.',
     localChallenge:
-      'Vidange de fosses septiques toutes eaux, détartrage haute pression et recherche de cassures par caméra.',
+      'Vidange de fosses septiques, détartrage haute pression et recherche de cassures par caméra.',
     nearbySlugs: ['aubange', 'arlon', 'beauraing'],
+  },
+
+  // ===================== ENTITÉS FUSIONNÉES MAJEURES (9 PÔLES) =====================
+  {
+    slug: 'laeken',
+    name: 'Laeken',
+    region: 'Bruxelles-Capitale',
+    province: 'Bruxelles-Capitale',
+    postalCodes: ['1020'],
+    etaRange: '15–22 min',
+    activeTeams: 3,
+    districts: ['Bockstael', 'Heysel', 'Mutsaard', 'Pagodes', 'Gros Tilleul', 'Houba de Strooper'],
+    housingProfile:
+      'Maisons bel-étage autour de Bockstael et Marie-Christine, immeubles résidentiels vers le Heysel/Pagodes et zones d’activité le long du Canal.',
+    localChallenge:
+      'Sterputs de cour en sous-sol saturés, longues conduites sous cave vers la voirie et refoulements pluviaux en bord de Canal.',
+    nearbySlugs: ['bruxelles', 'jette', 'schaerbeek'],
+  },
+  {
+    slug: 'louvain-la-neuve',
+    name: 'Louvain-la-Neuve',
+    region: 'Wallonie',
+    province: 'Brabant wallon',
+    postalCodes: ['1348'],
+    etaRange: '25–32 min',
+    activeTeams: 2,
+    districts: ['Grand-Place', 'Hocaille', 'Biéreau', 'Les Bruyères', 'Lauzelle'],
+    housingProfile:
+      'Cité universitaire construite sur dalle piétonne, immeubles de kots étudiants, résidences et commerces Horeca autour de l’Esplanade.',
+    localChallenge:
+      'Accès technique aux parkings sous dalle à gabarit limité et dégorgement rapide des colonnes de kots, douches et bacs à graisse.',
+    nearbySlugs: ['ottignies-louvain-la-neuve', 'wavre', 'mont-saint-guibert'],
+  },
+  {
+    slug: 'jambes',
+    name: 'Jambes',
+    region: 'Wallonie',
+    province: 'Namur',
+    postalCodes: ['5100'],
+    etaRange: '30–40 min',
+    activeTeams: 2,
+    districts: ['Jambes Centre', 'Avenue Materne', 'Amée', 'Velaine', 'Enhaive', 'Géronsart'],
+    housingProfile:
+      'Copropriétés modernes le long des quais de Meuse, artères commerçantes autour d’Avenue Materne et maisons familiales sur les hauteurs d’Enhaive.',
+    localChallenge:
+      'Protection des caves contre les remontées de Meuse via clapets anti-retour et détartrage des conduites touchées par l’eau dure.',
+    nearbySlugs: ['namur', 'wepion', 'andenne'],
+  },
+  {
+    slug: 'wepion',
+    name: 'Wépion',
+    region: 'Wallonie',
+    province: 'Namur',
+    postalCodes: ['5100'],
+    etaRange: '35–45 min',
+    activeTeams: 2,
+    districts: ['Chaussée de Dinant', 'Fond des Chênes', 'Marlagne', 'Vierly', 'Fooz'],
+    housingProfile:
+      'Villas quatre façades le long de la Meuse, habitations boisées en coteau vers la Marlagne et propriétés rurales avec épuration individuelle.',
+    localChallenge:
+      'Vidange agréée de fosses septiques (1 à 10 m³), coupe-racines hydraulique 200 bars et camions à grande longueur de flexible.',
+    nearbySlugs: ['namur', 'jambes', 'dinant'],
+  },
+  {
+    slug: 'marcinelle',
+    name: 'Marcinelle',
+    region: 'Wallonie',
+    province: 'Hainaut',
+    postalCodes: ['6001'],
+    etaRange: '30–40 min',
+    activeTeams: 3,
+    districts: ['Marcinelle Centre', 'La Villette', 'Les Haies', 'Bois du Cazier', 'Hublinbu'],
+    housingProfile:
+      'Maisons mitoyennes en brique le long de l’avenue Paul Pastur et de la Villette, et quartiers résidentiels boisés près du Bois du Cazier.',
+    localChallenge:
+      'Conduites anciennes en grès entartrées, raccordements mitoyens et contrôle caméra des contre-pentes.',
+    nearbySlugs: ['charleroi', 'gilly', 'courcelles'],
+  },
+  {
+    slug: 'gosselies',
+    name: 'Gosselies',
+    region: 'Wallonie',
+    province: 'Hainaut',
+    postalCodes: ['6041'],
+    etaRange: '30–40 min',
+    activeTeams: 3,
+    districts: ['Gosselies Centre', 'Faubourg de Bruxelles', 'Aéropôle', 'City-Nord', 'Sart-les-Moines'],
+    housingProfile:
+      'Maisons urbaines du Faubourg de Bruxelles, quartiers familiaux à Sart-les-Moines et pôle tertiaire/Horeca autour de l’Aéropôle et City-Nord.',
+    localChallenge:
+      'Dégraissage de séparateurs et bacs à graisse Horeca/entreprises, curage haute pression et dépannages sanitaires 24/7.',
+    nearbySlugs: ['charleroi', 'fleurus', 'pont-a-celles'],
+  },
+  {
+    slug: 'gilly',
+    name: 'Gilly',
+    region: 'Wallonie',
+    province: 'Hainaut',
+    postalCodes: ['6060'],
+    etaRange: '30–42 min',
+    activeTeams: 2,
+    districts: ['Quatre-Bras', 'Sart-Allet', 'Les Haies', 'Soleilmont', 'Chaussée de Lodelinsart'],
+    housingProfile:
+      'Maisons de rangée traditionnelles autour des Quatre-Bras et de la chaussée de Lodelinsart, complétées par des quartiers résidentiels à Soleilmont.',
+    localChallenge:
+      'Détartrage 200 bars sur vieux tuyaux en grès, diagnostic caméra des affaissements et chemisage sans tranchée.',
+    nearbySlugs: ['charleroi', 'marcinelle', 'fleurus'],
+  },
+  {
+    slug: 'jemappes',
+    name: 'Jemappes',
+    region: 'Wallonie',
+    province: 'Hainaut',
+    postalCodes: ['7012'],
+    etaRange: '35–44 min',
+    activeTeams: 2,
+    districts: ['Jemappes Centre', 'Grand-Route', 'Flénu', 'Grands Prés', 'Pont-de-Bois'],
+    housingProfile:
+      'Maisons mitoyennes boraines en brique, habitations familiales de Flénu et zone commerciale en bord de vallée de la Haine.',
+    localChallenge:
+      'Réseaux à faible déclivité exposés aux mises en charge par temps de pluie, sterputs de cour et clapets anti-retour.',
+    nearbySlugs: ['mons', 'quaregnon', 'saint-ghislain'],
+  },
+  {
+    slug: 'angleur',
+    name: 'Angleur',
+    region: 'Wallonie',
+    province: 'Liège',
+    postalCodes: ['4031'],
+    etaRange: '30–42 min',
+    activeTeams: 3,
+    districts: ['Angleur Centre', 'Belle-Île', 'Kinkempois', 'Streupas', 'Sart-Tilman'],
+    housingProfile:
+      'Immeubles et commerces vers Belle-Île, maisons familiales à Kinkempois et villas boisées ou logements étudiants sur les pentes du Sart-Tilman.',
+    localChallenge:
+      'Bacs à graisse et clapets en vallée d’Ourthe, kots étudiants et coupe-racines sur les coteaux boisés de Streupas.',
+    nearbySlugs: ['liege', 'seraing', 'esneux'],
   },
 ];
 
-// Ensure every nearbySlug references a valid active city slug
-const VALID_SLUGS = new Set(ZONES_CITIES.map((c) => c.slug));
-for (const city of ZONES_CITIES) {
-  city.nearbySlugs = city.nearbySlugs.filter((s) => VALID_SLUGS.has(s) && s !== city.slug);
-}
+const HYDRATED_CITIES: ZoneCity[] = RAW_ZONES_CITIES.map((raw) => ({
+  ...raw,
+  ...getCityEnrichment(raw),
+}));
+
+const VALID_SLUGS = new Set(HYDRATED_CITIES.map((c) => c.slug));
+
+// Ensure 5 valid, geographically nearest neighbor links per city
+export const ZONES_CITIES: ZoneCity[] = HYDRATED_CITIES.map((city) => {
+  const curated = city.nearbySlugs.filter((s) => VALID_SLUGS.has(s) && s !== city.slug);
+  const nearest = HYDRATED_CITIES.filter(
+    (other) => other.slug !== city.slug && !curated.includes(other.slug)
+  )
+    .sort(
+      (a, b) =>
+        haversineDistanceKm(city.coordinates, a.coordinates) -
+        haversineDistanceKm(city.coordinates, b.coordinates)
+    )
+    .map((other) => other.slug);
+
+  return {
+    ...city,
+    nearbySlugs: [...curated, ...nearest].slice(0, 5),
+  };
+});
 
 export function getZoneCityBySlug(slug: string): ZoneCity | undefined {
   return ZONES_CITIES.find((c) => c.slug === slug);
@@ -1311,7 +1497,16 @@ export function getCityMetaTitle(city: ZoneCity): string {
 
 export function getCityMetaDescription(city: ZoneCity): string {
   const cp = city.postalCodes[0];
-  return `Débouchage canalisation, WC, sterput et égouts à ${city.name} (${cp}) en ${city.etaRange} 7j/7. Hydrocurage 200 bars dès 75 € HTVA et garantie 5 ans. Devis gratuit.`;
+  const full = `Débouchage canalisation, WC, sterput et égouts à ${city.name} (${cp}) en ${city.etaRange} 7j/7. Hydrocurage 200 bars dès 75 € HTVA, TVA 6 % et garantie 5 ans.`;
+  if (full.length <= 160) return full;
+  const compact = `Débouchage canalisation, WC et égouts à ${city.name} (${cp}) en ${city.etaRange} 7j/7. Hydrocurage 200 bars dès 75 € HTVA, TVA 6 % et garantie 5 ans.`;
+  if (compact.length <= 160) return compact;
+  return `Débouchage WC, égouts à ${city.name} (${cp}) en ${city.etaRange} 7j/7. Dès 75 € HTVA, TVA 6 % et garantie 5 ans.`.slice(0, 160);
+}
+
+export function getCityDirectSummary(city: ZoneCity): string {
+  const sectors = city.districts.slice(0, 3).join(', ');
+  return `À ${city.name} (${city.postalCodes.join(', ')}), votre plombier déboucheur agréé Debouchage Turbo intervient en ${city.etaRange} 24h/24, dimanches et jours fériés inclus (${sectors}). Tarifs annoncés dès 75 € HTVA après devis gratuit, avec TVA à 6 % (logement de plus de 10 ans), hydrocurage à 200 bars, inspection caméra HD et coordination avec ${city.waterAuthority}.`;
 }
 
 export interface CityServiceHighlight {
@@ -1321,43 +1516,109 @@ export interface CityServiceHighlight {
 }
 
 export function getCityServiceSections(city: ZoneCity): CityServiceHighlight[] {
-  return [
-    {
+  const cp = city.postalCodes[0];
+  const primarySector = city.districts[0] || city.name;
+  const secondarySector = city.districts[1] || primarySector;
+
+  const catalog: Record<string, CityServiceHighlight> = {
+    'curage-egouts': {
       slug: 'curage-egouts',
-      heading: `Curage de canalisation et égouts à ${city.name}`,
-      description: `Hydrocurage haute pression jusqu’à 200 bars pour libérer vos conduites principales, colonnes d’immeubles et chambres de visite à ${city.name} (${city.postalCodes[0]}), sans produit chimique ni casse.`,
+      heading: `Curage haute pression des égouts à ${city.name}`,
+      description: `Hydrocurage jusqu’à 200 bars pour dégager les collecteurs, raccordements en grès ou PVC, regards d’égout et chambres de visite entre ${primarySector} et ${secondarySector} (${cp}), contre tartre, graisses et refoulements sans acide.`,
     },
-    {
+    'debouchage-sterput': {
       slug: 'debouchage-sterput',
-      heading: `Débouchage sterput et bac à graisse à ${city.name}`,
-      description: `Nettoyage complet de votre sterput (siphon de cour), avaloir de garage ou bac à graisse Horeca à ${city.name} pour stopper immédiatement les refoulements et odeurs d’égout.`,
+      heading: `Débouchage de sterput, siphon de cour et bac à graisse à ${city.name}`,
+      description: `Nettoyage complet de sterput (ou sterfput), siphon de cour, avaloir de garage et bac à graisse à ${city.name} pour stopper immédiatement odeurs d’égout, eau stagnante et refoulements d’eau pluviale.`,
     },
-    {
+    'vidange-fosse-septique': {
       slug: 'vidange-fosse-septique',
-      heading: `Vidange fosse septique et inspection caméra à ${city.name}`,
-      description: `Pompage agréé de fosses septiques (1 à 10 m³) et dégraisseurs autour de ${city.districts.slice(0, 3).join(', ')}, plus contrôle vidéo HD pour dossier sinistre assurance ou achat immobilier.`,
+      heading: `Vidange de fosse septique agréée à ${city.name}`,
+      description: `Pompage intégral de fosses septiques (1 à 10 m³), nettoyage des préfiltres et dégraisseurs dans tout ${city.name} (${cp}) avec attestation conforme pour votre commune ou dossier.`,
     },
-    {
+    'inspection-camera': {
+      slug: 'inspection-camera',
+      heading: `Inspection caméra HD et détection à ${city.name}`,
+      description: `Endoscopie vidéo avec sonde de localisation pour repérer racines, cassures, tartre ou contre-pentes sous votre allée ou bâtiment à ${city.name} avant travaux ou achat immobilier.`,
+    },
+    'debouchage-wc': {
       slug: 'debouchage-wc',
-      heading: `Débouchage WC, évier et baignoire en urgence à ${city.name}`,
-      description: `Intervention 24h/24 et dimanches inclus à ${city.name} en ${city.etaRange} dès 75 € HTVA pour tout WC suspendu, sanibroyeur, douche à l’italienne ou évier bloqué.`,
+      heading: `Débouchage WC, toilette bouchée et sanibroyeur à ${city.name}`,
+      description: `Débouchage urgent en ${city.etaRange} à ${city.name} dès 75 € HTVA pour toute toilette bouchée, WC suspendu ou sanibroyeur bloqué, sans démontage ni rayure de céramique.`,
     },
-  ];
+    'debouchage-evier': {
+      slug: 'debouchage-evier',
+      heading: `Débouchage évier, siphon et cuisine à ${city.name}`,
+      description: `Débouchage d’éviers, lavabos et conduites de cuisine engorgées par les graisses et le calcaire à ${city.name} (${cp}), aussi bien en logement individuel qu’en colonne collective ou cuisine Horeca.`,
+    },
+    'debouchage-baignoire-douche': {
+      slug: 'debouchage-baignoire-douche',
+      heading: `Débouchage douche à l’italienne et baignoire à ${city.name}`,
+      description: `Élimination rapide des bouchons de cheveux, savon et calcaire provoquant glouglous et eau stagnante dans les siphons de douche à l’italienne et baignoires à ${city.name} (${cp}).`,
+    },
+    'depannage-urgent': {
+      slug: 'depannage-urgent',
+      heading: `Dépannage plomberie et débouchage 24h/24 à ${city.name}`,
+      description: `Astreinte continue 24/7, dimanches, nuits et jours fériés à ${city.name} : départ immédiat de notre société de débouchage avec arrivée moyenne en ${city.etaRange}.`,
+    },
+    'debouchage-canalisation': {
+      slug: 'debouchage-canalisation',
+      heading: `Débouchage complet de canalisation à ${city.name}`,
+      description: `Élimination rapide des bouchons de tartre, graisses ou lingettes sur vos colonnes, sterputs et évacuations principales à ${city.name} (${cp}) grâce à nos ${city.activeTeams} ${city.activeTeams > 1 ? 'équipes mobiles' : 'équipe mobile'}.`,
+    },
+    'chemisage-reparation-egouts': {
+      slug: 'chemisage-reparation-egouts',
+      heading: `Chemisage et réparation d’égout sans tranchée à ${city.name}`,
+      description: `Réhabilitation structurale par gaine en résine polymérisée sous allée ou jardin à ${city.name} (${cp}) pour stopper les fissures et repousses de racines sans ouvrir la voirie.`,
+    },
+    'reparation-plomberie': {
+      slug: 'reparation-plomberie',
+      heading: `Pose de clapet anti-retour et réparations à ${city.name}`,
+      description: `Sécurisation de vos caves et sous-sols à ${city.name} contre les refoulements du réseau ${city.waterAuthority} et remplacement durable de siphons ou tronçons fissurés.`,
+    },
+  };
+
+  const uniqueSlugs = Array.from(new Set(city.priorityServiceSlugs));
+  return uniqueSlugs.map(
+    (slug) => catalog[slug] || { ...catalog['debouchage-canalisation'], slug }
+  );
 }
 
 export function getCityFaqs(city: ZoneCity) {
-  return [
+  const cp = city.postalCodes[0];
+  const sectors = city.districts.slice(0, 3).join(', ');
+  const isSepticZone = city.priorityServiceSlugs.includes('vidange-fosse-septique');
+
+  const baseFaqs = [
     {
-      question: `Quel est votre délai d'intervention à ${city.name} (${city.postalCodes[0]}) ?`,
-      answer: `Pour une urgence sanitaire ou une canalisation bouchée à ${city.name} (${city.districts.slice(0, 3).join(', ')}), notre délai d'arrivée moyen est de ${city.etaRange} grâce à nos équipes mobiles basées dans le secteur ${city.province}.`,
+      question: `Quel est votre délai d'intervention réel à ${city.name} (${cp}), même le dimanche ?`,
+      answer: `Notre société de débouchage arrive en moyenne en ${city.etaRange} à ${city.name} (${sectors}), 24h/24, de nuit, le dimanche et les jours fériés. Grâce à ${city.activeTeams} ${city.activeTeams > 1 ? 'véhicules mobilisables' : 'véhicule mobilisable'} dans le secteur ${city.province}, vous recevez un délai précis dès votre appel au 02 899 04 17.`,
     },
     {
-      question: `Combien coûte un débouchage de canalisation à ${city.name} ?`,
-      answer: `Nos tarifs démarrent à 75 € HTVA pour un débouchage sanitaire (WC, évier, douche ou baignoire), 95 € HTVA pour un sterput et 120 € HTVA pour un hydrocurage haute pression complet. Le forfait exact est toujours confirmé par téléphone avant notre départ.`,
+      question: `Quels sont vos tarifs, devis gratuit et TVA pour une toilette bouchée ou un sterput à ${city.name} ?`,
+      answer: `Après devis gratuit par téléphone, le débouchage sanitaire (toilette bouchée, WC, évier, douche) démarre à 75 € HTVA, le nettoyage de sterput (sterfput) à 95 € HTVA et l'hydrocurage complet à 120 € HTVA. ${city.travelFeeNote} Pour les logements privés de plus de 10 ans à ${city.name}, la TVA réduite à 6 % s'applique directement.`,
     },
     {
-      question: `Intervenez-vous pour les vidanges de fosse septique et inspections caméra à ${city.name} ?`,
-      answer: `Oui, nos camions hydrocureurs réalisent la vidange de fosses septiques (1 à 10 m³) avec attestation agréée, le nettoyage de bacs à graisse, le chemisage sans tranchée et le diagnostic vidéo par caméra HD dans tout ${city.name} et ses alentours.`,
+      question: `Odeur d'égout ou refoulement à ${city.name} : réseau ${city.waterAuthority} ou installation privée ?`,
+      answer: `${city.waterAuthorityNote} En cas de glouglous dans les tuyaux, de mauvaise odeur ou d'eau qui remonte, notre caméra d'inspection localise le défaut dans la chambre de visite ou le regard d'égout avant toute démarche.`,
+    },
+    {
+      question: isSepticZone
+        ? `Assurez-vous la vidange de fosse septique et le curage de drains à ${city.name} ?`
+        : `Intervenez-vous en appartement, immeuble ou souplex à ${city.name} ?`,
+      answer: isSepticZone
+        ? `Oui. Nos camions combinés réalisent la vidange complète de fosses septiques (1 à 10 m³) et bacs à graisse dans tous les hameaux et quartiers de ${city.name} (${sectors}), avec rinçage du préfiltre et remise d'une attestation agréée.`
+        : `Oui. Nous utilisons des véhicules compacts adaptés aux rues de ${city.name} et intervenons sur colonnes communes, WC suspendus, caves et souplex avec facture détaillée pour propriétaire, locataire ou syndic.`,
+    },
+    {
+      question: `Vos interventions à ${city.name} sont-elles couvertes par une garantie écrite ?`,
+      answer: `Oui. Debouchage Turbo est une entreprise belge enregistrée à la BCE (BE 0812.345.678). Chaque intervention à ${city.name} inclut un devis confirmé avant départ, une garantie de 5 ans sur nos travaux de remise en conformité et une facture exploitable pour votre assurance ou bailleur.`,
     },
   ];
+
+  if (city.bigCityDeepDive?.extraFaqs) {
+    return [...baseFaqs, ...city.bigCityDeepDive.extraFaqs];
+  }
+
+  return baseFaqs;
 }

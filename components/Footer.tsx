@@ -27,12 +27,16 @@ export function Footer({
   const footerZones = [
     { slug: 'bruxelles', label: 'Bruxelles' },
     { slug: 'ixelles', label: 'Ixelles' },
+    { slug: 'schaerbeek', label: 'Schaerbeek' },
     { slug: 'uccle', label: 'Uccle' },
     { slug: 'anderlecht', label: 'Anderlecht' },
-    { slug: 'namur', label: 'Namur' },
-    { slug: 'liege', label: 'Liège' },
-    { slug: 'charleroi', label: 'Charleroi' },
     { slug: 'waterloo', label: 'Waterloo' },
+    { slug: 'wavre', label: 'Wavre' },
+    { slug: 'ottignies-louvain-la-neuve', label: 'Ottignies-LLN' },
+    { slug: 'charleroi', label: 'Charleroi' },
+    { slug: 'mons', label: 'Mons' },
+    { slug: 'liege', label: 'Liège' },
+    { slug: 'namur', label: 'Namur' },
   ];
 
   const handleNewsletter = (e: React.FormEvent) => {

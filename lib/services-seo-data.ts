@@ -441,7 +441,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
     h1: 'Dépannage Urgent 24/7 à Bruxelles : intervention en moins de 30 min',
     heroBadge: 'Astreinte réelle 24h/24 · Dimanches & Jours fériés',
     heroLead:
-      'Débordement en pleine nuit, cave inondée ou égout bloqué le week-end ? Une équipe de garde Debouchage Turbo démarre immédiatement vers votre adresse.',
+      'Débordement en pleine nuit, cave inondée ou égout bloqué le week-end ? Notre plombier déboucheur de garde démarre immédiatement vers votre adresse.',
     introHeading: 'Une vraie garde d’urgence disponible à toute heure',
     introParagraphs: [
       'Un dégât des eaux ou un refoulement d’égout ne prévient jamais et survient bien souvent en soirée, le week-end ou un jour férié. Chaque minute d’attente augmente le risque de dégradation des parquets, plinthes, plafonds voisins et installations électriques.',
@@ -545,7 +545,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
 
   'curage-egouts': {
     slug: 'curage-egouts',
-    metaTitle: 'Curage & Égouts Haute Pression Bruxelles | Debouchage Turbo',
+    metaTitle: 'Curage d’Égouts Haute Pression Bruxelles | Debouchage Turbo',
     metaDescription:
       'Curage d’égouts et hydrocurage haute pression à Bruxelles. Élimination du calcaire, graisses et racines dans vos canalisations extérieures. Devis gratuit.',
     primaryKeyword: 'curage et débouchage d’égouts',
@@ -556,7 +556,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       'chambre de visite bouchée',
     ],
     searchIntent: 'Commerciale & Locale',
-    h1: 'Curage & Égouts à Bruxelles : hydrocurage haute pression durable',
+    h1: 'Curage d’égouts à Bruxelles : hydrocurage haute pression durable',
     heroBadge: 'Hydrocurage jusqu’à 200 bars · Particuliers & Syndics',
     heroLead:
       'Chambre de visite engorgée, racines dans les conduits ou entretien préventif d’immeuble ? Notre curage haute pression remet vos égouts à neuf.',
@@ -620,7 +620,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
           'Vérification de la fluidité de l’égouttage et remise d’une attestation pour copropriétés ou assurances.',
       },
     ],
-    pricingHeading: 'Tarifs indicatifs de curage, égouts et gouttières',
+    pricingHeading: 'Tarifs indicatifs pour le curage d’égouts et de gouttières',
     pricingIntro:
       'Devis personnalisé gratuit pour les syndics, copropriétés et professionnels.',
     pricingRows: [
@@ -893,7 +893,8 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
     ],
     localHeading: 'Plomberie et réparation de conduites à Bruxelles',
     localParagraphs: [
-      'Nos équipes interviennent dans tout Bruxelles-Capitale et sa périphérie aussi bien pour une petite réparation urgente que pour la remise en conformité complète des évacuations d’une salle de bain ou d’une cave.',
+      'Nos équipes interviennent dans tout Bruxelles-Capitale et en Wallonie aussi bien pour une petite réparation de siphon en urgence que pour la remise en conformité complète des évacuations d’une salle de bain ou d’une cave.',
+      'Avant chaque remplacement de tronçon ou pose de clapet anti-retour certifié, nous vérifions la pente d’écoulement et l’étanchéité de la jonction jusqu’à la chambre de visite avec garantie de 5 ans pièces et main-d’œuvre.',
     ],
     faqHeading: 'Questions fréquentes sur la réparation de plomberie',
     faqs: [
@@ -927,21 +928,21 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
     h1: 'Vidange, Pose & Raccordement de Fosse Septique à Bruxelles et en Wallonie',
     heroBadge: 'Camion hydrocureur · Vidange agréée 1 à 10 m³',
     heroLead:
-      'Fosse septique saturée, dégraisseur obstrué ou projet de pose et raccordement de fosse toutes eaux ? Pompage intégral, curage et évacuation en centre agréé.',
+      'Fosse septique saturée, dégraisseur obstrué ou projet de pose et raccordement de fosse septique ? Pompage intégral, curage et évacuation en centre agréé.',
     introHeading: 'Vidange, entretien du dégraisseur et pose conforme en Wallonie et à Bruxelles',
     introParagraphs: [
       'Avec les années, les matières solides et les graisses s’accumulent au fond et en surface de votre fosse septique jusqu’à dépasser 50 % du volume utile. Lorsque la couche de boue atteint la conduite de sortie ou le préfiltre, elle colmate le dégraisseur ou l’égouttage, provoquant des refoulements dans la maison et de fortes nuisances olfactives.',
       'Une vidange fosse septique effectuée tous les 3 à 4 ans prolonge la durée de vie de votre installation. Debouchage Turbo intervient avec des camions hydrocureurs combinés capables à la fois d’aspirer les boues (de 1 m³ à plus de 10 m³) et de nettoyer sous haute pression les parois, le préfiltre, le dégraisseur et les tuyaux d’entrée/sortie.',
       'Nous accompagnons également les propriétaires en Wallonie et en périphérie bruxelloise pour la pose, le remplacement et le raccordement de fosse septique ou de micro-station d’épuration, avec remise systématique du certificat officiel de vidange et de traitement.',
     ],
-    symptomsHeading: 'Interventions sur fosse septique, dégraisseur et raccordement',
+    symptomsHeading: 'Interventions sur fosse septique, dégraisseur et égouttage',
     symptomsIntro:
       'Des solutions complètes du pompage d’urgence jusqu’à l’installation et au raccordement.',
     symptoms: [
       {
         title: 'Vidange fosse septique et dégraisseur saturé',
         description:
-          'Pompage complet des boues et croûtes flottantes dans votre fosse toutes eaux et dégraisseur avec nettoyage haute pression du préfiltre.',
+          'Pompage complet des boues et croûtes flottantes dans votre fosse septique et dégraisseur avec nettoyage haute pression du préfiltre.',
       },
       {
         title: 'Pose et remplacement de fosse septique',
@@ -977,7 +978,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       },
       {
         step: '03',
-        title: 'Curage des parois et canalisations reliées',
+        title: 'Curage des parois et des canalisations reliées',
         description:
           'Rinçage haute pression des parois, du té de sortie et débouchage préventif des tuyaux d’entrée et de trop-plein.',
       },
@@ -999,7 +1000,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       },
       {
         label: 'Vidange fosse grande capacité (3 à 6 m³)',
-        detail: 'Maisons multifamiliales ou fosses toutes eaux grand volume',
+        detail: 'Maisons multifamiliales ou fosses septiques grand volume',
         price: 'À partir de 210 € HTVA',
       },
       {
@@ -1064,7 +1065,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
     introHeading: 'Qu’est-ce qu’un sterput et pourquoi faut-il le curer régulièrement ?',
     introParagraphs: [
       'En Belgique, un sterput (ou siphon de sol extérieur/cave) joue le rôle essentiel de coupe-odeur entre les évacuations de votre maison et le réseau d’égouttage public. Grâce à sa cloche immergée, l’eau retenue au fond bloque la remontée des gaz d’égout tout en retenant les boues, feuilles, graisses et sédiments.',
-      'Lorsque le sterput, l’avaloir de garage ou la chambre de visite s’encrasse, la cloche se colmate ou se désamorce : l’eau de pluie ou des sanitaires refoule dans la cour, le sous-sol ou la buanderie, et des odeurs nauséabondes envahissent l’habitation.',
+      'Lorsque le sterput, l’avaloir de garage ou une chambre de visite bouchée s’encrasse, la cloche se colmate ou se désamorce : l’eau de pluie ou des sanitaires refoule dans la cour, le sous-sol ou la buanderie, et des odeurs nauséabondes envahissent l’habitation.',
       'Debouchage Turbo réalise le nettoyage et le débouchage complet de votre sterput, chambre de visite, avaloir et bac à graisse Horeca ou domestique par aspiration des boues et hydrocurage haute pression à 200 bars jusqu’au collecteur de rue.',
     ],
     symptomsHeading: 'Signes qu’un nettoyage de sterput ou bac à graisse est nécessaire',
@@ -1156,7 +1157,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       {
         question: 'À quelle fréquence faut-il vidanger un bac à graisse à Bruxelles ?',
         answer:
-          'Pour un particulier, un nettoyage tous les 1 à 2 ans suffit. Pour un restaurant ou commerce Horeca, la vidange et le curage du bac à graisse sont recommandés tous les 3 à 6 mois.',
+          'Pour un particulier, un nettoyage tous les 1 à 2 ans suffit. Dans un restaurant ou un commerce Horeca, la vidange et le curage du bac à graisse sont recommandés tous les 3 à 6 mois.',
       },
       {
         question: 'Quelle est la différence entre un sterput et une chambre de visite ?',
@@ -1227,7 +1228,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       },
       {
         step: '02',
-        title: 'Dégorgement mécanique ou par dépression contrôlée',
+        title: 'Débouchage mécanique ou par dépression contrôlée',
         description:
           'Obturation du trop-plein et utilisation d’une pompe haute dépression ou d’un furet souple adapté aux siphons extra-plats.',
       },

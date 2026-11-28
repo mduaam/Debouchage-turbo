@@ -24,8 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const zoneRoutes: MetadataRoute.Sitemap = ZONES_CITIES.map((city) => ({
     url: `${baseUrl}/zones-d-intervention/${city.slug}`,
     lastModified: now,
-    changeFrequency: 'weekly',
-    priority: city.activeTeams >= 2 ? 0.8 : 0.75,
+    changeFrequency: city.tier === 1 ? 'weekly' : 'monthly',
+    priority: city.isBigCity ? 0.9 : city.parentCitySlug ? 0.85 : city.tier === 1 ? 0.8 : 0.65,
   }));
 
   return [

@@ -20,6 +20,9 @@ export interface ConseilGuide {
   heroLead: string;
   readingTime: string;
   updatedLabel: string;
+  image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
   introHeading: string;
   introParagraphs: string[];
   comparisonHeading: string;
@@ -56,6 +59,9 @@ export const CONSEILS_GUIDES: ConseilGuide[] = [
       'En cas de WC ou d’évier bouché dans un logement loué à Bruxelles ou en Wallonie, la répartition des frais obéit au Code bruxellois du logement et au Décret wallon du bail d’habitation.',
     readingTime: '4 min de lecture',
     updatedLabel: 'Mis à jour · Législation belge 2026',
+    image: '/assets/aistudio/D_bouchage_en_Belgique___qui_paie___0987e9e7.png',
+    imageAlt: 'Infographie officielle : Débouchage de canalisation en Belgique, qui paie entre locataire et propriétaire',
+    imageCaption: 'Répartition légale des frais de débouchage en Belgique selon le Code bruxellois et le Décret wallon du bail.',
     introHeading: 'La règle générale du bail d’habitation à Bruxelles et en Wallonie',
     introParagraphs: [
       'En Belgique, la législation sépare clairement l’entretien courant des grosses réparations. L’entretien courant incombe au locataire. À l’inverse, la vétusté, les défauts structurels et les vices cachés restent à charge du propriétaire bailleur.',
@@ -155,9 +161,9 @@ export const CONSEILS_GUIDES: ConseilGuide[] = [
           'Non. L’invasion de racines relève du gros œuvre et de la structure extérieure. Sur présentation du rapport d’inspection caméra, le bailleur prend en charge le curage et la réparation.',
       },
       {
-        question: 'Qui paie la vidange fosse septique en location en Wallonie ?',
+        question: 'Qui paie la vidange de fosse septique en location en Wallonie ?',
         answer:
-          'La vidange fosse septique d’entretien est à la charge de l’occupant pendant le bail. Toutefois, si la fosse est pleine dès l’état des lieux d’entrée, les frais incombent au bailleur.',
+          'La vidange d’entretien de fosse septique est à la charge de l’occupant pendant le bail. Toutefois, si la fosse est pleine dès l’état des lieux d’entrée, les frais incombent au bailleur.',
       },
       {
         question: 'Comment prouver qu’un vice caché est responsable du bouchon ?',
@@ -190,7 +196,7 @@ export const CONSEILS_GUIDES: ConseilGuide[] = [
       'Verser de l’acide chlorhydrique ou un gel caustique dans une évacuation bouchée est une erreur fréquente. Dans une eau stagnante, le produit ne circule pas et reste concentré au fond du siphon.',
       'Ce contact prolongé déclenche une violente réaction exothermique. La chaleur dépasse 80 °C, ramollit les tuyaux en PVC et fait fondre les joints d’étanchéité.',
       'De plus, des vapeurs toxiques peuvent s’échapper dans la pièce. Si l’obstruction persiste, le conduit reste rempli d’acide, rendant toute intervention dangereuse.',
-      'Pour déboucher canalisation sans danger pour chaque canalisation PVC, les solutions douces à base de bicarbonate, vinaigre blanc ou cristaux de soude décollent le biofilm organique en toute sécurité.',
+      'Pour déboucher sans danger une canalisation en PVC, les solutions douces à base de bicarbonate, vinaigre blanc ou cristaux de soude décollent le biofilm organique en toute sécurité.',
     ],
     comparisonHeading: 'Comparatif : Méthodes naturelles vs Acide vs Hydrocurage',
     comparisonIntro:
@@ -263,7 +269,8 @@ export const CONSEILS_GUIDES: ConseilGuide[] = [
     legalOrSafetyBoxPoints: [
       'Ne mélangez jamais acide chlorhydrique et eau de Javel : ce mélange produit un gaz toxique mortel.',
       'Si vous constatez un refoulement dans la douche en tirant la chasse, le bouchon est central et nécessite un hydrocurage.',
-      'Si un produit chimique a déjà été versé, prévenez immédiatement le technicien pour protéger ses mains et ses yeux.',
+      'Si un produit chimique a déjà été versé, prévenez immédiatement notre équipe à Bruxelles ou en Wallonie pour protéger ses mains et ses yeux lors du curage.',
+      'Dans les immeubles anciens de Wallonie et de Bruxelles-Capitale, l’hydrocurage à l’eau claire préserve durablement les vieux tuyaux en grès et en PVC.',
     ],
     faqs: [
       {
@@ -308,7 +315,7 @@ export const CONSEILS_GUIDES: ConseilGuide[] = [
     updatedLabel: 'Mis à jour · Diagnostic technique 2026',
     introHeading: 'Pourquoi vos tuyaux émettent-ils ce gargouillement caractéristique ?',
     introParagraphs: [
-      'Ce bruit glouglou canalisation correspond à un appel d’air dans votre colonne de chute. Lorsque l’eau s’évacue en masse, elle crée une dépression dans le tuyau.',
+      'Ce bruit de glouglou dans la canalisation correspond à un appel d’air dans votre colonne de chute. Lorsque l’eau s’évacue en masse, elle crée une dépression dans le tuyau.',
       'Si la colonne manque d’air, elle aspire la garde d’eau protectrice située dans vos siphons. C’est ce phénomène de désiphonage qui produit le gargouillement.',
       'Deux causes principales expliquent ce dysfonctionnement : un début de bouchon partiel dans le conduit ou une ventilation primaire obstruée sur le toit.',
       'Sans garde d’eau, les gaz toxiques et chaque odeur d’égout remontent librement dans vos pièces de vie.',
@@ -503,9 +510,9 @@ export const CONSEILS_GUIDES: ConseilGuide[] = [
           'Le bac dégraisseur retient les huiles de cuisine et doit être écumé tous les 6 à 12 mois pour éviter d’engorger la fosse septique.',
       },
       {
-        question: 'Quel est le tarif vidange pour une fosse septique en Wallonie ?',
+        question: 'Quel est le tarif de vidange pour une fosse septique en Wallonie ?',
         answer:
-          'Notre tarif vidange par camion de pompage débute dès 250 € selon le volume de la cuve, incluant le curage des canalisations et le traitement légal des boues.',
+          'Notre tarif de vidange par camion de pompage débute dès 250 € selon le volume de la cuve, incluant le curage des canalisations et le traitement légal des boues.',
       },
     ],
     relatedServiceSlugs: ['vidange-fosse-septique', 'debouchage-canalisation', 'curage-egouts'],

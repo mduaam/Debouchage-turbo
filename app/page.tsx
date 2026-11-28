@@ -50,6 +50,7 @@ export default function HomePage() {
     '@type': 'Plumber',
     name: 'Debouchage Turbo',
     url: `${baseUrl}/`,
+    image: `${baseUrl}/assets/aistudio/IMG_20261126_161752_d9940569.png`,
     description:
       'Spécialiste du débouchage de canalisation à Bruxelles et en Wallonie. Intervention d’urgence 7j/7 et 24h/24, curage haute pression, inspection caméra, débouchage WC, évier, égouts et vidange fosse septique.',
     telephone: '+3228990417',

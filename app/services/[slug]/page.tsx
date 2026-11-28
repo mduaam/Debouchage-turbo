@@ -30,6 +30,7 @@ import { Footer } from '@/components/Footer';
 import { BottomCtaBanner } from '@/components/BottomCtaBanner';
 import { ServiceQuoteCard } from '@/components/ServiceQuoteCard';
 import { ServiceFaqAccordion } from '@/components/ServiceFaqAccordion';
+import { ServiceReadabilityAndLsiWidget } from '@/components/ServiceReadabilityAndLsiWidget';
 
 const baseUrl = (process.env.APP_URL || 'https://debouchage-turbo.be').replace(/\/$/, '');
 
@@ -587,6 +588,81 @@ export default async function ServiceDetailPage({
           </div>
         </section>
 
+        {/* Real Intervention Photo Gallery (Specific to Sterput & Bac à Graisse) */}
+        {service.id === 'debouchage-sterput' && (
+          <section className="py-12 sm:py-16 bg-white border-t border-slate-100">
+            <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+              <div className="text-center max-w-2xl mx-auto mb-10">
+                <p className="text-xs sm:text-sm font-bold text-[#dc141b]">Galerie Chantiers Réels</p>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#041e4d] mt-1.5">
+                  Nos interventions sur sterput, chambres de visite &amp; bacs à graisse
+                </h2>
+                <p className="text-sm text-slate-600 mt-2">
+                  Aperçu de notre matériel professionnel et de nos interventions en cours à Bruxelles et en Wallonie.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[
+                  {
+                    src: '/assets/aistudio/IMG_20261127_162225_b57b7d31.png',
+                    title: 'Pompage de bac à graisse Horeca',
+                    desc: 'Aspiration des graisses et huiles figées en cuisine professionnelle.',
+                  },
+                  {
+                    src: '/assets/aistudio/IMG_20261127_162331_8efbaf07.png',
+                    title: 'Curage de chambre de visite',
+                    desc: 'Dégagement des collecteurs principaux d’égouttage.',
+                  },
+                  {
+                    src: '/assets/aistudio/IMG_20261127_162402_1f9960ee.png',
+                    title: 'Débouchage de sterput extérieur',
+                    desc: 'Hydrocurage haute pression et nettoyage du siphon de cour.',
+                  },
+                  {
+                    src: '/assets/aistudio/IMG_20261127_162542_296be3a8.png',
+                    title: 'Inspection caméra HD en direct',
+                    desc: 'Visualisation de l’état interne des canalisations sur écran tactile.',
+                  },
+                  {
+                    src: '/assets/aistudio/IMG_20261127_162300_7980833c.png',
+                    title: 'Outillage professionnel de précision',
+                    desc: 'Matériel adapté pour chaque type de regard et de canalisation.',
+                  },
+                  {
+                    src: '/assets/aistudio/IMG_20261127_162456_6442753f.png',
+                    title: 'Écopage &amp; contrôle technique',
+                    desc: 'Retrait des résidus solides et vérification de la garde d’eau.',
+                  },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-[#f8fafd] rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col"
+                  >
+                    <div className="relative h-56 w-full bg-slate-100 overflow-hidden">
+                      <Image
+                        src={item.src}
+                        alt={item.title}
+                        fill
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="object-cover object-center hover:scale-105 transition-transform duration-300"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      />
+                    </div>
+                    <div className="p-4 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 className="font-display text-base font-bold text-[#041e4d]">{item.title}</h3>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">{item.desc}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Section 6: Service FAQ */}
         <section className="py-12 sm:py-16 bg-[#f8fafd] border-t border-slate-100">
           <div className="max-w-[900px] mx-auto px-4 sm:px-6">
@@ -671,6 +747,9 @@ export default async function ServiceDetailPage({
             </div>
           </div>
         </section>
+
+        {/* Readability & LSI Checklist for Commercial Service Pages */}
+        <ServiceReadabilityAndLsiWidget seo={seo} />
 
         <BottomCtaBanner />
       </main>

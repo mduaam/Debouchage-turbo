@@ -31,18 +31,23 @@ export function ZonesHubClient() {
 
       if (!query) return true;
 
+      const breakdownTerms = city.bigCityDeepDive
+        ? city.bigCityDeepDive.districtBreakdown.flatMap((d) => [d.zoneName, d.postalCode])
+        : [];
+
       const haystack = [
         city.name,
         city.province,
         city.region,
         ...city.postalCodes,
         ...city.districts,
+        ...breakdownTerms,
       ]
         .map(normalizeText)
         .join(' ');
 
       return haystack.includes(query);
-    });
+    }).sort((a, b) => Number(b.isBigCity) - Number(a.isBigCity) || a.tier - b.tier);
   }, [selectedProvince, search]);
 
   const handleReset = () => {
@@ -65,7 +70,7 @@ export function ZonesHubClient() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher une ville, commune ou code postal (ex: 1050, Namur, Liège)..."
+              placeholder="Rechercher une ville, entité ou code postal (ex: 1020 Laeken, Gosselies, 1348 LLN, Jambes)..."
               className="w-full h-11 pl-10 pr-10 text-base sm:text-sm rounded-xl border border-slate-200 bg-slate-50/80 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#041e4d]/20 focus:border-[#041e4d] transition-colors"
             />
             {search && (
@@ -147,8 +152,7 @@ export function ZonesHubClient() {
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-500">
                   <span className="truncate">
-                    {city.province} · {city.activeTeams}{' '}
-                    {city.activeTeams > 1 ? 'équipes' : 'équipe'}
+                    {city.province} · {city.waterAuthority}
                   </span>
                   <span className="inline-flex items-center gap-1 text-emerald-700 font-bold tabular-nums shrink-0">
                     <Clock className="w-3.5 h-3.5" />

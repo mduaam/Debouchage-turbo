@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Zones d’Intervention Bruxelles & Wallonie | Debouchage Turbo',
     description:
-      'Camions hydrocureurs 24/7 dans les 19 communes de Bruxelles et 64 villes majeures de Wallonie. Intervention rapide dès 75 € HTVA.',
+      'Camions hydrocureurs 24/7 dans les 19 communes de Bruxelles (dont Laeken) et 72 villes et entités majeures de Wallonie. Intervention rapide dès 75 € HTVA.',
     url: `${baseUrl}/zones-d-intervention`,
     siteName: 'Debouchage Turbo',
     type: 'website',
@@ -170,6 +170,7 @@ export default function ZonesHubPage() {
 
               <div className="lg:col-span-5">
                 <ServiceQuoteCard
+                  sourceZone="zones-hub"
                   heading="Vérifiez notre disponibilité locale"
                   subheading="Indiquez votre code postal pour connaître le délai exact du camion le plus proche."
                 />
@@ -189,6 +190,41 @@ export default function ZonesHubPage() {
               <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
                 Sélectionnez une province ou saisissez votre code postal pour consulter les délais d&apos;intervention, les spécificités locales du réseau et les coordonnées d&apos;urgence.
               </p>
+            </div>
+
+            {/* Priority Tier-1 Hubs Quick Access */}
+            <div className="mb-8 rounded-xl bg-white border border-slate-200 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                <h3 className="font-display text-sm sm:text-base font-extrabold text-[#041e4d]">
+                  Pôles d&apos;intervention prioritaires (Bruxelles &amp; Grandes Villes)
+                </h3>
+                <span className="text-xs text-slate-500 tabular-nums">
+                  {ZONES_CITIES.filter((c) => c.tier === 1).length} secteurs principaux
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+                {ZONES_CITIES.filter((c) => c.tier === 1)
+                  .sort(
+                    (a, b) =>
+                      Number(b.isBigCity) - Number(a.isBigCity) ||
+                      Number(Boolean(b.parentCitySlug)) - Number(Boolean(a.parentCitySlug))
+                  )
+                  .slice(0, 24)
+                  .map((hub) => (
+                  <Link
+                    key={hub.slug}
+                    href={`/zones-d-intervention/${hub.slug}`}
+                    className="group rounded-lg border border-slate-200 hover:border-[#041e4d]/40 bg-[#f8fafd] px-3 py-2 text-xs transition-colors flex items-center justify-between gap-1.5"
+                  >
+                    <span className="font-bold text-[#041e4d] group-hover:text-[#dc141b] truncate">
+                      {hub.name}
+                    </span>
+                    <span className="text-[11px] text-slate-500 tabular-nums shrink-0">
+                      {hub.postalCodes[0]}
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
 
             <ZonesHubClient />
