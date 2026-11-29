@@ -18,22 +18,22 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Débouchage Bruxelles & Wallonie | Debouchage Turbo',
+  title: 'Débouchage Bruxelles et Alentours | Debouchage Turbo',
   description:
-    'Débouchage de canalisation à Bruxelles et en Wallonie en ≤ 30 min 7j/7. WC, évier, égout, curage haute pression et fosse septique. Devis gratuit.',
+    'Débouchage de canalisation à Bruxelles et alentours (rayon 60 km) en ≤ 30 min 7j/7. WC, évier, égout, curage haute pression et pompage cave. Devis gratuit.',
   openGraph: {
-    title: 'Débouchage Bruxelles & Wallonie | Debouchage Turbo',
+    title: 'Débouchage Bruxelles et Alentours | Debouchage Turbo',
     description:
-      'Débouchage de canalisation à Bruxelles et en Wallonie en ≤ 30 min 7j/7. WC, évier, égout, curage haute pression et fosse septique. Devis gratuit.',
+      'Débouchage de canalisation à Bruxelles et alentours (rayon 60 km) en ≤ 30 min 7j/7. WC, évier, égout, curage haute pression et pompage cave. Devis gratuit.',
     siteName: 'Debouchage Turbo',
     type: 'website',
     locale: 'fr_BE',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Débouchage Bruxelles & Wallonie | Debouchage Turbo',
+    title: 'Débouchage Bruxelles et Alentours | Debouchage Turbo',
     description:
-      'Débouchage de canalisation à Bruxelles et en Wallonie en ≤ 30 min 7j/7. WC, évier, égout, curage haute pression et fosse septique. Devis gratuit.',
+      'Débouchage de canalisation à Bruxelles et alentours (rayon 60 km) en ≤ 30 min 7j/7. WC, évier, égout, curage haute pression et pompage cave. Devis gratuit.',
   },
 };
 

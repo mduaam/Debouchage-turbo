@@ -70,7 +70,7 @@ export function ZonesHubClient() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher une ville, entité ou code postal (ex: 1020 Laeken, Gosselies, 1348 LLN, Jambes)..."
+              placeholder="Rechercher une commune ou CP (ex: 1020 Laeken, 1930 Zaventem, Waterloo, 1348 LLN)..."
               className="w-full h-11 pl-10 pr-10 text-base sm:text-sm rounded-xl border border-slate-200 bg-slate-50/80 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#041e4d]/20 focus:border-[#041e4d] transition-colors"
             />
             {search && (
@@ -131,7 +131,7 @@ export function ZonesHubClient() {
             Aucune commune ou ville ne correspond à votre recherche
           </h3>
           <p className="text-sm text-slate-600 mt-1.5 max-w-md mx-auto">
-            Nos équipes couvrent l&apos;ensemble de Bruxelles et de la Wallonie. Réinitialisez les filtres ou appelez-nous pour confirmer votre secteur.
+            Nos équipes couvrent Bruxelles-Capitale et un rayon de 60 km alentour (Brabant wallon, périphérie flamande et axes wallons). Réinitialisez les filtres ou appelez-nous pour confirmer votre secteur.
           </p>
           <button
             type="button"

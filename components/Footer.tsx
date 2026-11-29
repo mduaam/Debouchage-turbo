@@ -25,18 +25,12 @@ export function Footer({
   >(null);
 
   const footerZones = [
-    { slug: 'bruxelles', label: 'Bruxelles' },
+    { slug: 'bruxelles', label: 'Bruxelles-Ville' },
     { slug: 'ixelles', label: 'Ixelles' },
-    { slug: 'schaerbeek', label: 'Schaerbeek' },
     { slug: 'uccle', label: 'Uccle' },
-    { slug: 'anderlecht', label: 'Anderlecht' },
     { slug: 'waterloo', label: 'Waterloo' },
     { slug: 'wavre', label: 'Wavre' },
-    { slug: 'ottignies-louvain-la-neuve', label: 'Ottignies-LLN' },
-    { slug: 'charleroi', label: 'Charleroi' },
-    { slug: 'mons', label: 'Mons' },
-    { slug: 'liege', label: 'Liège' },
-    { slug: 'namur', label: 'Namur' },
+    { slug: 'zaventem', label: 'Zaventem & Rand' },
   ];
 
   const handleNewsletter = (e: React.FormEvent) => {
@@ -69,7 +63,7 @@ export function Footer({
               <BrandMark />
             </Link>
             <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed mt-4">
-              Votre spécialiste du débouchage de canalisation, curage haute pression et dépannage urgent à Bruxelles et en Belgique.
+              Votre spécialiste du débouchage de canalisation, curage haute pression et dépannage urgent à Bruxelles et alentours (rayon 60 km).
             </p>
             <div className="mt-5 flex items-center gap-2.5">
               <Link
@@ -291,6 +285,14 @@ export function Footer({
             >
               Conditions générales
             </button>
+            <span aria-hidden="true">|</span>
+            <Link
+              href="/admin"
+              rel="nofollow"
+              className="hover:text-white transition-colors"
+            >
+              Admin SEO
+            </Link>
           </div>
 
           <div className="inline-flex items-center gap-2 text-slate-200 font-semibold shrink-0">
@@ -330,7 +332,7 @@ export function Footer({
               {internalLegalTab === 'mentions' && (
                 <>
                   <p>
-                    <strong>Debouchage Turbo SRL</strong> — Débouchage de canalisation, curage haute pression et dépannage urgent à Bruxelles et en Belgique.
+                    <strong>Debouchage Turbo SRL</strong> — Débouchage de canalisation, curage haute pression et dépannage urgent à Bruxelles et alentours (rayon 60 km).
                   </p>
                   <p>Numéro d&apos;entreprise BCE : BE 0812.345.678 · Téléphone : {PHONE_DISPLAY}.</p>
                 </>

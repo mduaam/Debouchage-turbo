@@ -841,16 +841,16 @@ export function analyzeHomePageSeo(): HomeSeoAnalysis {
   const serviceTexts = SERVICES.map((s) => `${s.title}. ${s.shortDescription} ${s.highlights.join(' ')}`);
   const faqTexts = FAQ_ITEMS.map((f) => `${f.question} ${f.answer}`);
   const headings = [
-    'Débouchage de Canalisation à Bruxelles et en Wallonie',
+    'Débouchage Urgent à Bruxelles et Alentours',
     'Des solutions complètes pour votre confort',
     'Pourquoi choisir Debouchage Turbo ?',
-    'Ils nous font confiance à Bruxelles et en Wallonie',
+    'Ils nous font confiance à Bruxelles et alentours',
     'Questions fréquentes',
     'Carte interactive des 19 communes de Bruxelles',
     'Zones desservies en Belgique',
   ];
   const heroLead =
-    'Débouchage canalisation, WC, évier, sterput, curage haute pression et vidange de fosse septique dès 75 € HTVA. Intervention rapide avec tarif annoncé avant départ.';
+    'Débouchage canalisation, WC, évier, sterput, curage haute pression et pompage cave dès 75 € HTVA dans les 19 communes bruxelloises et un rayon de 60 km (Brabant wallon & périphérie flamande).';
   const paragraphs = [heroLead, ...serviceTexts, ...faqTexts];
   const fullText = [
     ...headings,
@@ -877,8 +877,8 @@ export function analyzeHomePageSeo(): HomeSeoAnalysis {
     (s) => isLocalMediaPath(s.image) && s.imageAlt.trim().length >= 30
   );
   const avatarCount = HOMEPAGE_REVIEWS.filter((r) => Boolean(r.avatar)).length;
-  // 1 hero visual + 12 service/guide cards + 1 FAQ technician photo + 2 decorative BottomCTA Brussels photos
-  const strategicPhotoCount = 1 + (SERVICES.length + 1) + 1 + 2;
+  // 1 hero visual + 16 service/guide/tarif cards + 1 FAQ technician photo + 2 decorative BottomCTA Brussels photos
+  const strategicPhotoCount = 1 + (SERVICES.length + 2) + 1 + 2;
 
   const mediaChecklist: ChecklistItem[] = [
     {
@@ -888,10 +888,10 @@ export function analyzeHomePageSeo(): HomeSeoAnalysis {
       detail: 'Photo technicien/utilitaire en priority + fetchPriority="high" (LCP optimal)',
     },
     {
-      label: 'Grille services équilibrée (11 visuels uniques + 1 guide en lazy)',
-      passed: SERVICES.length === 11 && uniqueServiceImages === SERVICES.length,
-      occurrences: SERVICES.length + 1,
-      detail: `${uniqueServiceImages}/11 visuels métier distincts en loading="lazy"`,
+      label: 'Grille services équilibrée (14 visuels uniques + 2 cartes repères en lazy)',
+      passed: SERVICES.length === 14 && uniqueServiceImages === SERVICES.length,
+      occurrences: SERVICES.length + 2,
+      detail: `${uniqueServiceImages}/14 visuels métier distincts en loading="lazy"`,
     },
     {
       label: 'Preuves terrain & confiance sous le pli (FAQ + avis + ancrage BE)',
@@ -915,7 +915,7 @@ export function analyzeHomePageSeo(): HomeSeoAnalysis {
 
   const mediaQuality = finalizeMediaAnalysis(
     strategicPhotoCount,
-    '1 hero + grille 12 cartes + 3 preuves/ancrages',
+    '1 hero + grille 16 cartes + 3 preuves/ancrages',
     '1 hero préchargé · grille services, photo FAQ et visuels pied de page en loading="lazy"',
     mediaChecklist
   );

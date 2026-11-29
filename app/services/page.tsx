@@ -32,56 +32,59 @@ import { RegionalCoverageLinks } from '@/components/RegionalCoverageLinks';
 const baseUrl = (process.env.APP_URL || 'https://debouchage-turbo.be').replace(/\/$/, '');
 
 export const metadata: Metadata = {
-  title: 'Nos Services de Débouchage à Bruxelles | Debouchage Turbo',
+  title: 'Nos 14 Services de Débouchage à Bruxelles et Alentours | Turbo',
   description:
-    'Découvrez nos 11 services de débouchage de canalisation, WC, baignoire, sterput, curage haute pression, chemisage sans tranchée, inspection caméra et fosse septique.',
+    'Découvrez nos 14 services à Bruxelles et dans un rayon de 60 km : débouchage canalisation, WC, sterput, curage, pompage cave, détartrage colonne syndic et test Vivaqua.',
   alternates: {
     canonical: `${baseUrl}/services`,
   },
   openGraph: {
-    title: 'Nos Services de Débouchage à Bruxelles | Debouchage Turbo',
+    title: 'Nos 14 Services de Débouchage à Bruxelles et Alentours | Turbo',
     description:
-      'Solutions complètes de débouchage de canalisation, WC, évier, baignoire, sterput, égouts, chemisage, inspection caméra et vidange de fosse septique.',
+      'Solutions complètes de débouchage, hydrocurage, chemisage sans tranchée, pompage cave inondée, détartrage immeuble syndic et certificat d’étanchéité.',
     url: `${baseUrl}/services`,
     type: 'website',
     locale: 'fr_BE',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nos Services de Débouchage à Bruxelles | Debouchage Turbo',
+    title: 'Nos 14 Services de Débouchage à Bruxelles et Alentours | Turbo',
     description:
-      '11 prestations spécialisées en débouchage et assainissement à Bruxelles et en Wallonie 7j/7 – 24h/24. Tarifs annoncés avant départ.',
+      '14 prestations spécialisées en débouchage et assainissement à Bruxelles et alentours (rayon 60 km) 7j/7 – 24h/24. Tarifs annoncés avant départ.',
   },
 };
 
 const INTENT_GUIDES = [
   {
-    title: 'Urgence sanitaire : WC, évier ou refoulement',
+    title: 'Urgence sanitaire : WC, évier, baignoire ou cave inondée',
     description:
-      'Votre cuvette menace de déborder ou votre évier de cuisine refoule lors de la vidange du lave-vaisselle ? Optez pour une intervention rapide sans casse.',
+      'Votre cuvette menace de déborder, votre évier refoule ou les eaux stagnent en sous-sol après un orage ? Intervention rapide 24h/24 sans casse.',
     links: [
       { href: '/services/debouchage-wc', label: 'Débouchage WC' },
       { href: '/services/debouchage-evier', label: 'Débouchage Évier' },
       { href: '/services/debouchage-baignoire-douche', label: 'Baignoire & Douche' },
       { href: '/services/depannage-urgent', label: 'Dépannage Urgent 24/7' },
+      { href: '/services/pompage-eau-inondation-cave', label: 'Pompage Cave Inondée' },
     ],
   },
   {
-    title: 'Canalisations principales, sterput & curage d’égouts',
+    title: 'Canalisations principales, colonnes d’immeuble & égouts',
     description:
-      'Plusieurs sanitaires s’évacuent lentement, votre sterput de cour ou chambre de visite déborde ? L’hydrocurage haute pression jusqu’à 200 bars remet la conduite à neuf.',
+      'Plusieurs sanitaires s’évacuent lentement, votre sterput déborde ou la colonne d’immeuble est entartrée ? Hydrocurage haute pression jusqu’à 200 bars.',
     links: [
       { href: '/services/debouchage-canalisation', label: 'Débouchage de Canalisation' },
       { href: '/services/debouchage-sterput', label: 'Débouchage Sterput & Regard' },
       { href: '/services/curage-egouts', label: 'Curage & Égouts' },
+      { href: '/services/detartrage-colonne-syndic', label: 'Détartrage Colonne Syndic' },
     ],
   },
   {
-    title: 'Diagnostic vidéo, chemisage & réparation',
+    title: 'Diagnostic vidéo, étanchéité Vivaqua, chemisage & plomberie',
     description:
-      'Des bouchons reviennent régulièrement ou une fuite souterraine est suspectée ? Localisez l’anomalie par caméra et réparez par chemisage sans casser votre terrasse.',
+      'Bouchons récurrents, fuite souterraine ou certificat d’étanchéité requis avant raccordement ? Contrôle caméra, test pression et réparation sans tranchée.',
     links: [
       { href: '/services/inspection-camera', label: 'Inspection Caméra' },
+      { href: '/services/test-etancheite-vivaqua', label: 'Test Étanchéité Vivaqua' },
       { href: '/services/chemisage-reparation-egouts', label: 'Chemisage sans Tranchée' },
       { href: '/services/reparation-plomberie', label: 'Réparation plomberie générale' },
     ],
@@ -158,7 +161,7 @@ export default function ServicesHubPage() {
             <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7">
                 <p className="text-xs sm:text-sm font-bold text-[#ef232a]">
-                  Intervention 7j/7 – 24h/24 à Bruxelles et en Belgique
+                  Intervention 7j/7 – 24h/24 à Bruxelles et alentours (rayon 60 km)
                 </p>
 
                 <h1 className="font-display text-[28px] sm:text-[38px] lg:text-[42px] font-extrabold leading-[1.14] tracking-tight text-white mt-2 text-balance">
@@ -166,7 +169,7 @@ export default function ServicesHubPage() {
                 </h1>
 
                 <p className="text-sm sm:text-base text-slate-200 leading-relaxed mt-3.5 max-w-2xl">
-                  Que vous fassiez face à un WC bloqué en pleine nuit, un évier de cuisine engorgé, une colonne d’immeuble obstruée ou une fosse septique à vidanger, Debouchage Turbo déploie l’équipement adapté en moins de 30 minutes partout à Bruxelles.
+                  Que vous fassiez face à un WC bloqué en pleine nuit, une cave inondée, une colonne de copropriété entartrée ou un test d&apos;étanchéité Vivaqua, Debouchage Turbo déploie l&apos;équipement adapté en moins de 30 minutes partout à Bruxelles et alentours.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-5 border-t border-white/10">
@@ -277,13 +280,13 @@ export default function ServicesHubPage() {
           </div>
         </section>
 
-        {/* Complete 11-Service Catalog */}
+        {/* Complete 14-Service Catalog */}
         <section className="py-12 sm:py-16 bg-[#f8fafd]">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <div className="text-center max-w-2xl mx-auto">
               <p className="text-xs sm:text-sm font-bold text-[#dc141b]">Catalogue complet</p>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#041e4d] mt-1.5 text-balance">
-                Nos 11 prestations spécialisées à Bruxelles et en Wallonie
+                Nos {SERVICES.length} prestations spécialisées à Bruxelles et alentours
               </h2>
               <p className="text-sm sm:text-base text-slate-600 mt-2">
                 Consultez le détail technique, la méthode d&apos;intervention et la grille tarifaire de chaque service.

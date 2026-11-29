@@ -281,7 +281,14 @@ export default async function ServiceDetailPage({
                 </div>
 
                 {/* Featured Service Photo (LCP candidate) */}
-                <div className="mt-6 relative h-56 sm:h-72 w-full rounded-xl overflow-hidden border border-white/15 shadow-xl bg-[#021740]">
+                <div
+                  className={
+                    service.id === 'chemisage-reparation-egouts' ||
+                    service.id === 'reparation-plomberie'
+                      ? 'mt-6 relative aspect-video w-full rounded-xl overflow-hidden border border-white/15 shadow-xl bg-[#021740]'
+                      : 'mt-6 relative h-56 sm:h-72 w-full rounded-xl overflow-hidden border border-white/15 shadow-xl bg-[#021740]'
+                  }
+                >
                   <Image
                     src={service.image}
                     alt={service.imageAlt}
@@ -293,7 +300,12 @@ export default async function ServiceDetailPage({
                     placeholder="blur"
                     blurDataURL={NAVY_BLUR_DATA_URL}
                     referrerPolicy="no-referrer"
-                    className="object-cover object-center"
+                    className={
+                      service.id === 'chemisage-reparation-egouts' ||
+                      service.id === 'reparation-plomberie'
+                        ? 'object-contain object-center'
+                        : 'object-cover object-center'
+                    }
                     sizes={SERVICE_IMAGE_SIZES.serviceHero}
                   />
                 </div>
@@ -529,12 +541,12 @@ export default async function ServiceDetailPage({
                     Normes environnementales
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                    Évacuation des boues et hydrocarbures en centre agréé, respect des règlements d&apos;assainissement de Bruxelles-Capitale et de la Région wallonne.
+                    Évacuation des boues et hydrocarbures en centre agréé, respect des règlements d&apos;assainissement de Bruxelles-Capitale, de Wallonie et de Flandre.
                   </p>
                 </div>
                 <div className="mt-4 pt-3 border-t border-slate-200/80 text-xs font-bold text-[#dc141b] flex items-center gap-1.5">
                   <MapPin className="w-4 h-4 shrink-0" />
-                  <span>Agréé Bruxelles &amp; Wallonie</span>
+                  <span>Agréé Bruxelles &amp; Régions belges</span>
                 </div>
               </div>
             </div>
@@ -560,7 +572,7 @@ export default async function ServiceDetailPage({
               <div className="rounded-xl bg-[#f8fafd] border border-slate-200 p-5 sm:p-6">
                 <p className="font-display text-base font-extrabold text-[#041e4d] flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-[#dc141b] shrink-0" />
-                  <span>19 communes de Bruxelles &amp; Wallonie</span>
+                  <span>Bruxelles &amp; rayon de 60 km</span>
                 </p>
                 <div className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs sm:text-sm text-slate-700">
                   {ZONES_CITIES.filter((c) => c.region === 'Bruxelles-Capitale').map((commune) => (
@@ -579,7 +591,7 @@ export default async function ServiceDetailPage({
                     href="/zones-d-intervention"
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#041e4d] hover:text-[#dc141b] transition-colors"
                   >
-                    <span>Voir toutes nos zones (Bruxelles &amp; Wallonie)</span>
+                    <span>Voir toutes nos zones (Bruxelles &amp; Alentours)</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#dc141b]" />
                   </Link>
                 </div>
@@ -598,7 +610,7 @@ export default async function ServiceDetailPage({
                   Nos interventions sur sterput, chambres de visite &amp; bacs à graisse
                 </h2>
                 <p className="text-sm text-slate-600 mt-2">
-                  Aperçu de notre matériel professionnel et de nos interventions en cours à Bruxelles et en Wallonie.
+                  Aperçu de notre matériel professionnel et de nos interventions en cours à Bruxelles et alentours.
                 </p>
               </div>
 

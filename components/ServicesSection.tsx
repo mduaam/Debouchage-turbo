@@ -24,7 +24,7 @@ export function ServicesSection() {
           Des solutions complètes pour votre confort
         </h2>
 
-        {/* Balanced 4x3 Desktop / 2x6 Tablet / 1-col Mobile Service Grid */}
+        {/* Balanced 4x4 Desktop / 2x8 Tablet / 1-col Mobile Service Grid (14 services + 2 utility cards) */}
         <div className="mt-8 sm:mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {SERVICES.map((service) => (
             <article
@@ -73,7 +73,7 @@ export function ServicesSection() {
             </article>
           ))}
 
-          {/* 12th Card: Conseils & Guides pratiques (balances 4x3 desktop grid) */}
+          {/* 15th Card: Conseils & Guides pratiques */}
           <article className="group bg-[#041e4d] text-white rounded-xl border border-[#041e4d] overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col">
             <Link
               href="/conseils"
@@ -110,6 +110,49 @@ export function ServicesSection() {
                   className="inline-flex items-center gap-1.5 text-sm font-bold text-white group-hover:text-[#ef232a] transition-colors"
                 >
                   <span>Consulter les guides</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            </div>
+          </article>
+
+          {/* 16th Card: Tarifs & Devis Dès 75 € (balances 4x4 desktop grid) */}
+          <article className="group bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-200 flex flex-col">
+            <Link
+              href="/tarifs"
+              className="relative h-48 sm:h-52 w-full bg-slate-100 overflow-hidden block"
+            >
+              <Image
+                src="/assets/aistudio/IMG_20261127_162542_296be3a8.png"
+                alt="Tarifs transparents et devis gratuit Debouchage Turbo dès 75 euros HTVA"
+                fill
+                loading="lazy"
+                decoding="async"
+                quality={IMAGE_QUALITY.card}
+                placeholder="blur"
+                blurDataURL={LIGHT_BLUR_DATA_URL}
+                referrerPolicy="no-referrer"
+                className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+                sizes={SERVICE_IMAGE_SIZES.gridCard}
+              />
+            </Link>
+
+            <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 className="font-display text-base sm:text-[17px] font-extrabold text-[#041e4d] group-hover:text-[#dc141b] transition-colors">
+                  <Link href="/tarifs">Tarifs &amp; Devis Dès 75 €</Link>
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Consultez nos forfaits clairs avant départ, taux de TVA réduit à 6 % et grille par prestation à Bruxelles.
+                </p>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-slate-100">
+                <Link
+                  href="/tarifs"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#041e4d] group-hover:text-[#dc141b] transition-colors"
+                >
+                  <span>Voir tous les tarifs</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>

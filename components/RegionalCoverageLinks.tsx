@@ -21,6 +21,7 @@ const PROVINCES: ZoneProvince[] = PROVINCE_FILTERS.filter(
 
 const PROVINCE_SLUG_ANCHORS: Record<ZoneProvince, string> = {
   'Bruxelles-Capitale': 'bruxelles',
+  'Brabant flamand': 'zaventem',
   'Brabant wallon': 'wavre',
   Hainaut: 'charleroi',
   Liège: 'liege',
@@ -71,7 +72,7 @@ export function RegionalCoverageLinks({
             <div className="flex items-center gap-3">
               <span className="w-8 h-px bg-slate-300" aria-hidden="true" />
               <span className="text-xs sm:text-sm font-bold text-[#dc141b]">
-                Bruxelles &amp; Wallonie · 6 provinces desservies
+                Bruxelles &amp; Alentours (rayon 60 km) · {PROVINCES.length} secteurs desservis
               </span>
             </div>
             <h2
@@ -81,7 +82,7 @@ export function RegionalCoverageLinks({
               Provinces et grandes villes d&apos;intervention
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-              Accédez directement à la page locale de votre commune à Bruxelles ou de votre ville en Wallonie pour consulter les délais d&apos;arrivée, tarifs et équipes mobiles disponibles.
+              Accédez directement à la page locale de votre commune à Bruxelles, dans le Brabant wallon, la périphérie flamande ou les axes proches (rayon 60 km) pour consulter les délais et tarifs.
             </p>
           </div>
 

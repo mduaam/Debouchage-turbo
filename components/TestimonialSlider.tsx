@@ -119,7 +119,7 @@ export function TestimonialSlider({ onQuoteClick }: TestimonialSliderProps) {
               id="temoignages-heading"
               className="font-display text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#041e4d] mt-1.5 text-balance"
             >
-              Ils nous font confiance à Bruxelles et en Wallonie
+              Ils nous font confiance à Bruxelles et alentours
             </h2>
 
             <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-slate-600">
@@ -359,7 +359,7 @@ export function TestimonialSlider({ onQuoteClick }: TestimonialSliderProps) {
                 Tarif annoncé avant intervention et travaux garantis 5 ans
               </p>
               <p className="text-xs sm:text-sm text-slate-300 mt-0.5 tabular-nums">
-                Dépannage dès 75 € HTVA · Arrivée ≤ 30 min à Bruxelles et intervention 7j/7 en Wallonie.
+                Dépannage dès 75 € HTVA · Arrivée ≤ 30 min à Bruxelles et intervention 7j/7 dans un rayon de 60 km.
               </p>
             </div>
           </div>

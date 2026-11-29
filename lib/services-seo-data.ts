@@ -48,25 +48,25 @@ export interface ServiceSeoContent {
 export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
   'debouchage-canalisation': {
     slug: 'debouchage-canalisation',
-    metaTitle: 'Débouchage Canalisation Bruxelles 24/7 | Debouchage Turbo',
+    metaTitle: 'Débouchage Canalisation Haute Pression 24/7 | Turbo',
     metaDescription:
-      'Débouchage de canalisation à Bruxelles en moins de 30 min 7j/7. Hydrocurage haute pression jusqu’à 200 bars, tarif transparent et travail garanti 5 ans.',
+      'Débouchage de canalisation par hydrocurage haute pression 200 bars 7j/7. Intervention rapide à Bruxelles et alentours sans casse ni acide, garantie 5 ans.',
     primaryKeyword: 'débouchage de canalisation',
     secondaryKeywords: [
-      'débouchage canalisation Bruxelles',
+      'débouchage canalisation sans acide',
       'hydrocurage haute pression',
       'canalisation bouchée urgence',
       'curage conduite évacuation',
     ],
     searchIntent: 'Transactionnelle & Urgence',
-    h1: 'Débouchage de Canalisation à Bruxelles et en Belgique',
+    h1: 'Débouchage de Canalisation par Hydrocurage Haute Pression',
     heroBadge: 'Intervention urgence ≤ 30 min · 7j/7 – 24h/24',
     heroLead:
       'Eau stagnante, refoulement ou mauvaise odeur ? Nos camions hydrocureurs interviennent jour et nuit pour tout débouchage de canalisation sans casse ni produit corrosif.',
     introHeading: 'Pourquoi faire appel à un spécialiste du débouchage de canalisation ?',
     introParagraphs: [
       'Lorsqu’une conduite d’évacuation se bouche, les solutions chimiques vendues dans le commerce attaquent les joints en caoutchouc, fragilisent le PVC ou la fonte ancienne et ne dissolvent que partiellement le bouchon. Avec le temps, les dépôts de graisse figée, de calcaire, de savon ou de lingettes forment un amas compact qui bloque l’écoulement de l’ensemble du logement ou de l’immeuble.',
-      'Chez Debouchage Turbo, chaque débouchage de canalisation à Bruxelles est exécuté avec du matériel professionnel adapté au diamètre et à la nature de vos tuyaux. Nous combinons le furet mécanique à tête rotative pour les conduites intérieures et l’hydrocurage haute pression jusqu’à 200 bars pour les colonnes principales et raccordements extérieurs.',
+      'Chez Debouchage Turbo, chaque débouchage de canalisation sans acide est exécuté avec du matériel professionnel adapté au diamètre et à la nature de vos tuyaux. Nous combinons le furet mécanique à tête rotative pour les conduites intérieures et l’hydrocurage haute pression jusqu’à 200 bars pour les colonnes principales et raccordements extérieurs.',
       'Notre objectif ne se limite pas à percer un passage temporaire dans l’obstruction : nous nettoyons intégralement la paroi interne de la conduite afin de restaurer son diamètre utile et de prévenir toute récidive. Chaque intervention est couverte par une garantie écrite de 5 ans.',
     ],
     symptomsHeading: 'Signes qu’un débouchage de canalisation devient urgent',
@@ -96,7 +96,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
     ],
     processHeading: 'Notre méthode d’intervention en 4 étapes',
     processIntro:
-      'Nos techniciens bruxellois suivent un protocole rigoureux pour garantir un débouchage propre, rapide et durable.',
+      'Nos techniciens suivent un protocole rigoureux pour garantir un curage de conduite d’évacuation propre, rapide et durable.',
     processSteps: [
       {
         step: '01',
@@ -143,15 +143,15 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         price: 'À partir de 95 € HTVA',
       },
       {
-        label: 'Déplacement d’urgence Bruxelles (19 communes)',
+        label: 'Déplacement d’urgence Bruxelles & périphérie',
         detail: 'Arrivée ≤ 30 min avec véhicule hydrocureur équipé',
         price: 'Inclus dans le forfait annoncé',
       },
     ],
-    localHeading: 'Débouchage de canalisation dans les 19 communes de Bruxelles et en Belgique',
+    localHeading: 'Rayon d’intervention autour de Bruxelles (60 km)',
     localParagraphs: [
-      'Les immeubles bruxellois — maisons de maître à Ixelles, appartements à Schaerbeek, bâtisses anciennes à Saint-Gilles ou résidences à Uccle et Woluwe — présentent souvent des réseaux mixtes combinant fonte, grès et PVC. Nos camions hydrocureurs compacts sont spécialement dimensionnés pour accéder aux rues étroites, cours intérieures et parkings souterrains de la Région de Bruxelles-Capitale.',
-      'Nous intervenons également chaque jour dans le Brabant wallon (Waterloo, Wavre, Nivelles, Braine-l’Alleud) et le Brabant flamand (Dilbeek, Zaventem, Vilvoorde, Grimbergen, Rhode-Saint-Genèse) ainsi que dans les grandes agglomérations belges.',
+      'Au départ de notre base centrale, nos camions hydrocureurs compacts interviennent en urgence dans les 19 communes de Bruxelles-Capitale où les maisons de maître et copropriétés combinent souvent fonte, grès et PVC.',
+      'Nous couvrons également un rayon naturel de 60 km via le Ring R0 et les axes E19, E40 et E411, englobant le Brabant wallon (Waterloo, Wavre, Nivelles, Braine-l’Alleud) et la périphérie flamande (Zaventem, Vilvoorde, Dilbeek, Grimbergen, Rhode-Saint-Genèse, Halle, Tervuren).',
     ],
     faqHeading: 'Questions fréquentes sur le débouchage de canalisation',
     faqs: [
@@ -176,25 +176,27 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
 
   'debouchage-wc': {
     slug: 'debouchage-wc',
-    metaTitle: 'Débouchage WC Bruxelles Urgent ≤ 30 min | Debouchage Turbo',
+    metaTitle: 'Débouchage WC & Sanibroyeur Urgent ≤ 30 min | Turbo',
     metaDescription:
-      'WC bouché à Bruxelles ? Débouchage toilettes classiques, WC suspendus et sanibroyeurs sans démontage ni rayure. Intervention 7j/7 – 24h/24, garantie 5 ans.',
+      'WC bouché ou toilette qui déborde ? Débouchage toilettes classiques, WC suspendus et sanibroyeurs sans rayure à Bruxelles et alentours dès 75 €, garantie 5 ans.',
     primaryKeyword: 'débouchage WC',
     secondaryKeywords: [
-      'WC bouché Bruxelles',
+      'WC bouché urgent',
       'débouchage toilette suspendue',
       'débouchage sanibroyeur',
       'toilette qui déborde urgence',
+      'impossible de déboucher les toilettes',
+      'eau qui remonte WC',
     ],
     searchIntent: 'Transactionnelle & Urgence',
-    h1: 'Débouchage WC à Bruxelles : toilettes, WC suspendus et broyeurs',
-    heroBadge: 'WC bouché ? Arrivée ≤ 30 min à Bruxelles',
+    h1: 'Débouchage WC : toilettes, WC suspendus et sanibroyeurs',
+    heroBadge: 'WC bouché ? Arrivée ≤ 30 min · 7j/7',
     heroLead:
-      'Cuvette qui menace de déborder ou chasse bloquée ? Nos techniciens assurent un débouchage WC propre, rapide et sans rayure de la porcelaine, 24h/24.',
+      'Cuvette qui menace de déborder, eau qui remonte ou chasse bloquée ? Nos techniciens assurent un débouchage WC urgent propre, rapide et sans rayure de la porcelaine, 24h/24.',
     introHeading: 'Un débouchage WC maîtrisé sans démontage ni dégâts',
     introParagraphs: [
-      'Des toilettes bouchées paralyseront rapidement le quotidien d’un foyer, d’un bureau ou d’un restaurant. Tenter de forcer l’évacuation avec un cintre métallique ou verser de l’acide chlorhydrique risque de rayer l’émail de la cuvette, de brûler les joints du bâti-support ou de bloquer la turbine d’un sanibroyeur.',
-      'Debouchage Turbo réalise votre débouchage WC à Bruxelles à l’aide de pompes à pression manuelles calibrées, de cannes flexibles gainées anti-rayures et, si le bouchon est logé plus loin dans la colonne de chute, d’un furet électrique ou d’un hydrocureur compact.',
+      'Des toilettes bouchées paralysent rapidement le quotidien d’un foyer, d’un bureau ou d’un restaurant. Lorsqu’il devient impossible de déboucher les toilettes avec une simple ventouse, forcer l’évacuation avec un cintre métallique ou verser de l’acide chlorhydrique risque de rayer l’émail de la cuvette, de brûler les joints du bâti-support ou de bloquer la turbine d’un sanibroyeur.',
+      'Debouchage Turbo réalise votre débouchage WC à l’aide de pompes à pression manuelles calibrées, de cannes flexibles gainées anti-rayures et, si le bouchon est logé plus loin dans la colonne de chute, d’un furet électrique ou d’un hydrocureur compact.',
       'Que vous disposiez d’un WC classique au sol, d’un WC suspendu Geberit encastré ou d’un broyeur sanitaire, nous intervenons sans démolition inutile du coffrage et rétablissons une chasse fluide dès le premier passage.',
     ],
     symptomsHeading: 'Pourquoi vos toilettes se bouchent-elles ?',
@@ -207,9 +209,9 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
           'Lorsque les selles ne s’évacuent pas ou que le niveau monte dès la première chasse, un amas de papier, de lingettes ou de tartre obstrue le col de cygne ou le premier coude à 90°.',
       },
       {
-        title: 'Toilette qui fait glouglou ou niveau d’eau instable',
+        title: 'Eau qui remonte ou toilette qui fait glouglou',
         description:
-          'Des gargouillements dans la cuvette lorsque le lavabo ou la douche se vide signalent une poche d’air bloquée dans la colonne de chute ou un début d’engorgement général.',
+          'Une eau qui remonte dans la cuvette ou des gargouillements lorsque le lavabo ou la douche se vide signalent une poche d’air bloquée dans la colonne de chute ou un début d’engorgement général.',
       },
       {
         title: 'Chute accidentelle d’objet dans la cuvette',
@@ -272,14 +274,14 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       },
       {
         label: 'Dépannage WC urgence dimanche / nuit / férié',
-        detail: 'Intervention 24h/24 à Bruxelles et en Wallonie',
+        detail: 'Intervention 24h/24 à Bruxelles et dans un rayon de 60 km',
         price: 'Devis annoncé avant départ',
       },
     ],
-    localHeading: 'Intervention WC en urgence partout à Bruxelles et en Wallonie',
+    localHeading: 'Intervention WC en urgence à Bruxelles et alentours',
     localParagraphs: [
-      'Un WC bouché un dimanche ou en pleine nuit ne peut pas attendre le lundi, surtout dans un logement ne comportant qu’une seule toilette ou dans un établissement recevant du public. Nos dépanneurs quadrillent Bruxelles-Capitale et les grands axes wallons afin de garantir une arrivée rapide.',
-      'Nous intervenons aussi bien pour les particuliers (locataires et propriétaires) que pour les syndics d’immeubles, commerces Horeca, bureaux et écoles.',
+      'Un WC bouché un dimanche ou en pleine nuit ne peut pas attendre le lundi, surtout dans un logement ne comportant qu’une seule toilette ou dans un commerce Horeca. Nos dépanneurs partent de Bruxelles pour intervenir rapidement dans les 19 communes ainsi qu’en Brabant wallon et périphérie flamande (rayon de 60 km).',
+      'Nous intervenons aussi bien pour les particuliers (locataires et propriétaires) que pour les syndics d’immeubles, restaurants, bureaux et écoles.',
     ],
     faqHeading: 'Questions fréquentes sur le débouchage WC',
     faqs: [
@@ -303,27 +305,32 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         answer:
           'Dans 90 % des cas, non. Nos outils flexibles gainés passent directement par le siphon de la cuvette ou par un raccord de visite sans toucher au carrelage ni au bâti-support.',
       },
+      {
+        question: 'Que faire quand il est impossible de déboucher les toilettes soi-même ?',
+        answer:
+          'Si malgré la ventouse il reste impossible de déboucher les toilettes et que l’eau qui remonte menace de déborder, le bouchon est bloqué plus loin dans la colonne de chute ou dans le sterput extérieur. Stoppez les chasses d’eau et demandez un hydrocurage haute pression.',
+      },
     ],
     relatedSlugs: ['debouchage-canalisation', 'debouchage-baignoire-douche', 'depannage-urgent'],
   },
 
   'debouchage-evier': {
     slug: 'debouchage-evier',
-    metaTitle: 'Débouchage Évier & Lavabo Bruxelles 24/7 | Debouchage Turbo',
+    metaTitle: 'Débouchage Évier & Lavabo Sans Produit Corrosif | Turbo',
     metaDescription:
-      'Évier de cuisine ou lavabo bouché à Bruxelles ? Élimination rapide des graisses, savon et bouchons de siphon par furet ou hydrocurage. Devis clair dès 75 €.',
+      'Évier de cuisine ou lavabo bouché ? Élimination rapide des graisses, savon et bouchons de siphon par furet ou hydrocurage à Bruxelles et alentours dès 75 €.',
     primaryKeyword: 'débouchage évier',
     secondaryKeywords: [
-      'évier bouché Bruxelles',
+      'évier bouché cuisine',
       'débouchage lavabo',
       'débouchage siphon cuisine',
       'évacuation cuisine bouchée graisse',
     ],
     searchIntent: 'Transactionnelle & Urgence',
-    h1: 'Débouchage Évier et Lavabo à Bruxelles : cuisine et salle de bain',
+    h1: 'Débouchage Évier et Lavabo : cuisine et salle de bain',
     heroBadge: 'Intervention propre sans odeur · 7j/7',
     heroLead:
-      'Eau qui stagne dans le bac, lave-vaisselle qui refoule ou siphon obstrué ? Nous assurons le débouchage évier et lavabo en profondeur jusqu’à la colonne.',
+      'Eau qui stagne dans le bac, lave-vaisselle qui refoule ou évier bouché en cuisine ? Nous assurons le débouchage évier et lavabo en profondeur jusqu’à la colonne.',
     introHeading: 'Pourquoi un évier de cuisine se bouche-t-il si fréquemment ?',
     introParagraphs: [
       'Les canalisations d’évier et de lavabo ont un diamètre réduit (généralement 40 mm ou 50 mm) et subissent quotidiennement l’accumulation de graisses de cuisson, marc de café, restes alimentaires, dentifrice et cheveux. En refroidissant dans la conduite horizontale après le siphon, les huiles se solidifient contre la paroi comme de la cire.',
@@ -404,9 +411,9 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         price: 'À partir de 125 € HTVA',
       },
     ],
-    localHeading: 'Débouchage évier rapide à Bruxelles et Brabant',
+    localHeading: 'Intervention rapide à Bruxelles, Brabant wallon et périphérie flamande',
     localParagraphs: [
-      'Nos véhicules d’intervention sillonnent en permanence Bruxelles-Ville, Anderlecht, Forest, Molenbeek, Jette, Etterbeek et Woluwe pour dépanner votre évier ou lavabo en moins de 30 minutes.',
+      'Nos véhicules d’intervention sillonnent en permanence les 19 communes de Bruxelles ainsi que la périphérie proche (Dilbeek, Zaventem, Waterloo, Wavre, Rhode-Saint-Genèse) pour dépanner votre évier ou lavabo sans délai.',
       'Nous travaillons également auprès des restaurants, boulangeries et cuisines collectives bruxelloises pour l’entretien régulier des évacuations et bacs à graisse.',
     ],
     faqHeading: 'Questions fréquentes sur le débouchage d’évier',
@@ -427,21 +434,21 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
 
   'depannage-urgent': {
     slug: 'depannage-urgent',
-    metaTitle: 'Dépannage Urgent 24/7 Bruxelles | Debouchage Turbo',
+    metaTitle: 'Dépannage Débouchage Urgent 24/7 ≤ 30 min | Turbo',
     metaDescription:
-      'Urgence canalisation ou WC bouché 24h/24 et 7j/7 à Bruxelles ? Arrivée en ≤ 30 min même les dimanches et jours fériés. Appelez le 02 899 04 17.',
+      'Urgence canalisation, fuite ou WC bouché 24h/24 et 7j/7 à Bruxelles et alentours ? Arrivée en ≤ 30 min dimanches et jours fériés inclus. Appelez le 02 899 04 17.',
     primaryKeyword: 'dépannage urgent',
     secondaryKeywords: [
-      'plombier déboucheur urgence Bruxelles',
+      'plombier déboucheur urgence',
       'débouchage 24h/24 7j/7',
       'urgence fuite canalisation nuit',
       'débouchage dimanche jour férié',
     ],
     searchIntent: 'Transactionnelle & Urgence',
-    h1: 'Dépannage Urgent 24/7 à Bruxelles : intervention en moins de 30 min',
+    h1: 'Dépannage Urgent 24/7 : intervention en moins de 30 min',
     heroBadge: 'Astreinte réelle 24h/24 · Dimanches & Jours fériés',
     heroLead:
-      'Débordement en pleine nuit, cave inondée ou égout bloqué le week-end ? Notre plombier déboucheur de garde démarre immédiatement vers votre adresse.',
+      'Débordement en pleine nuit, cave inondée ou égout bloqué le week-end ? Notre plombier déboucheur d’urgence démarre immédiatement vers votre adresse.',
     introHeading: 'Une vraie garde d’urgence disponible à toute heure',
     introParagraphs: [
       'Un dégât des eaux ou un refoulement d’égout ne prévient jamais et survient bien souvent en soirée, le week-end ou un jour férié. Chaque minute d’attente augmente le risque de dégradation des parquets, plinthes, plafonds voisins et installations électriques.',
@@ -522,10 +529,10 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         price: 'Devis clair avant départ',
       },
     ],
-    localHeading: 'Dépannage urgent partout à Bruxelles-Capitale',
+    localHeading: 'Dépannage urgent à Bruxelles et dans un rayon de 60 km',
     localParagraphs: [
-      'Nos équipes couvrent l’ensemble des 19 communes bruxelloises de jour comme de nuit : Bruxelles-Ville, Ixelles, Uccle, Anderlecht, Schaerbeek, Etterbeek, Saint-Gilles, Forest, Jette, Molenbeek, Woluwe-Saint-Lambert, Woluwe-Saint-Pierre, Auderghem, Watermael-Boitsfort, Evere, Saint-Josse, Berchem-Sainte-Agathe, Ganshoren et Koekelberg.',
-      'Nous assurons également des déplacements rapides en périphérie et dans tout le Brabant.',
+      'Nos équipes d’astreinte couvrent les 19 communes bruxelloises en ≤ 30 min ainsi que le Brabant flamand (Zaventem, Vilvoorde, Dilbeek, Grimbergen, Halle, Tervuren) et le Brabant wallon (Waterloo, Wavre, Nivelles, Braine-l’Alleud).',
+      'Depuis Bruxelles, nous rejoignons également rapidement les axes Namur, Gembloux, Charleroi, La Louvière et Leuven dans un rayon de 60 km. Chaque intervention en logement privé de plus de 10 ans bénéficie de la TVA réduite à 6 % et d’une garantie de 5 ans.',
     ],
     faqHeading: 'Questions fréquentes sur le dépannage urgent',
     faqs: [
@@ -539,24 +546,32 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         answer:
           'En situation d’urgence, notre délai moyen d’arrivée est inférieur ou égal à 30 minutes dans les 19 communes bruxelloises.',
       },
+      {
+        question: 'Comment connaître le prix d’un dépannage urgent avant votre arrivée ?',
+        answer:
+          'Dès votre appel au 02 899 04 17, notre technicien établit un diagnostic rapide et vous annonce le forfait applicable par téléphone avant tout départ de camion.',
+      },
     ],
     relatedSlugs: ['debouchage-canalisation', 'debouchage-wc', 'vidange-fosse-septique'],
   },
 
   'curage-egouts': {
     slug: 'curage-egouts',
-    metaTitle: 'Curage d’Égouts Haute Pression Bruxelles | Debouchage Turbo',
+    metaTitle: 'Curage d’Égouts Haute Pression 200 Bars | Turbo',
     metaDescription:
-      'Curage d’égouts et hydrocurage haute pression à Bruxelles. Élimination du calcaire, graisses et racines dans vos canalisations extérieures. Devis gratuit.',
+      'Curage d’égouts et hydrocurage haute pression 200 bars à Bruxelles et alentours. Élimination du calcaire, graisses et racines dans vos canalisations. Devis gratuit.',
     primaryKeyword: 'curage et débouchage d’égouts',
     secondaryKeywords: [
-      'hydrocurage Bruxelles',
+      'hydrocurage haute pression',
       'nettoyage égout haute pression',
       'curage préventif canalisation',
       'chambre de visite bouchée',
+      'travaux d’égouttage',
+      'nettoyage gouttières et descente pluviale',
+      'curage canalisations immeuble copropriété',
     ],
     searchIntent: 'Commerciale & Locale',
-    h1: 'Curage d’égouts à Bruxelles : hydrocurage haute pression durable',
+    h1: 'Curage d’égouts : hydrocurage haute pression durable',
     heroBadge: 'Hydrocurage jusqu’à 200 bars · Particuliers & Syndics',
     heroLead:
       'Chambre de visite engorgée, racines dans les conduits ou entretien préventif d’immeuble ? Notre curage haute pression remet vos égouts à neuf.',
@@ -564,7 +579,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
     introParagraphs: [
       'Un débouchage ponctuel libère le passage de l’eau, mais laisse souvent des croûtes de tartre, des sédiments sablonneux ou des plaques de graisse collées sur les parois de la conduite. Au bout de quelques mois, les résidus s’y accrochent à nouveau et reforment un bouchon.',
       'Le curage d’égouts par hydrocurage haute pression propulse de l’eau claire à très haute vélocité grâce à des buses arrière orientées à 35°. La buse avance d’elle-même dans la canalisation jusqu’à 60 mètres tout en décapant à 360° la totalité du conduit en PVC, grès vitrifié ou béton.',
-      'Chez Debouchage Turbo, nous recommandons un curage préventif tous les 2 à 3 ans pour les immeubles à appartements, restaurants Horeca et maisons bordées d’arbres afin d’éviter tout refoulement imprévu.',
+      'Chez Debouchage Turbo, nous assurons aussi bien le curage des canalisations d’immeuble en copropriété, le nettoyage des gouttières et de chaque descente pluviale que la préparation de vos travaux d’égouttage préventifs ou curatifs.',
     ],
     symptomsHeading: 'Quand programmer un curage haute pression des égouts ?',
     symptomsIntro:
@@ -583,12 +598,12 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       {
         title: 'Gouttières et descentes d’eaux pluviales obstruées',
         description:
-          'Nettoyage des gouttières encombrées de feuilles et curage des descentes pluviales raccordées au réseau d’égouttage pour éviter l’infiltration en façade.',
+          'Nettoyage des gouttières encombrées de feuilles et curage de chaque descente pluviale raccordée au réseau d’égouttage pour éviter l’infiltration en façade.',
       },
       {
-        title: 'Entretien préventif pour copropriétés et syndics',
+        title: 'Curage canalisations immeuble pour copropriété et syndic',
         description:
-          'Curage périodique des collecteurs communs, colonnes de chute et regards de cave afin de prévenir tout sinistre collectif en immeuble.',
+          'Entretien périodique des collecteurs communs, colonnes de chute et regards de cave afin de prévenir tout sinistre collectif en copropriété.',
       },
     ],
     processHeading: 'Notre procédure d’hydrocurage en 4 étapes',
@@ -645,10 +660,10 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         price: 'À partir de 160 € HTVA',
       },
     ],
-    localHeading: 'Curage d’égouts à Bruxelles et en Wallonie',
+    localHeading: 'Curage d’égouts à Bruxelles et dans un rayon de 60 km',
     localParagraphs: [
-      'À Bruxelles et dans les centres anciens wallons, de nombreux quartiers disposent de canalisations en grès raccordées à des chambres de visite en brique ou béton. Nos techniciens adaptent précisément la pression de travail afin de nettoyer efficacement ces réseaux sans jamais fragiliser les joints historiques.',
-      'Nous intervenons le jour même sur Bruxelles et partout en Wallonie pour les particuliers, syndics de copropriétés, gérants d’immeubles et commerces.',
+      'À Bruxelles et dans les localités voisines du Brabant wallon et du Brabant flamand, de nombreux quartiers disposent de canalisations en grès raccordées à des chambres de visite en brique ou béton. Nos techniciens adaptent la pression de travail pour décaper efficacement ces réseaux sans fragiliser les joints anciens.',
+      'Nous intervenons le jour même sur Bruxelles-Capitale et dans un rayon de 60 km pour les particuliers, syndics de copropriétés, gérants d’immeubles et commerces.',
     ],
     faqHeading: 'Questions fréquentes sur le curage d’égouts',
     faqs: [
@@ -665,7 +680,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       {
         question: 'Proposez-vous des contrats d’entretien pour copropriétés et syndics ?',
         answer:
-          'Oui, nous établissons des contrats annuels ou semestriels pour les syndics et restaurants à Bruxelles et en Wallonie, incluant curage préventif et intervention prioritaire.',
+          'Oui, nous établissons des contrats annuels ou semestriels pour les syndics et restaurants à Bruxelles et alentours, incluant curage préventif et intervention prioritaire.',
       },
     ],
     relatedSlugs: ['debouchage-sterput', 'inspection-camera', 'chemisage-reparation-egouts'],
@@ -681,17 +696,18 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       'caméra égout Bruxelles',
       'passage caméra canalisation prix',
       'recherche fuite canalisation encastrée',
+      'détection de fuites canalisation enterrée',
       'détection racines égout',
     ],
     searchIntent: 'Diagnostic & Technique',
     h1: 'Inspection Caméra de Canalisation à Bruxelles : diagnostic vidéo HD',
     heroBadge: 'Caméra endoscopique HD + Sonde de repérage',
     heroLead:
-      'Bouchons à répétition, humidité suspecte ou achat immobilier ? Visualisez l’intérieur exact de vos canalisations sans démolir ni creuser inutilement.',
+      'Bouchons à répétition, humidité suspecte ou achat immobilier ? Visualisez l’intérieur exact de chaque canalisation enterrée sans démolir ni creuser inutilement.',
     introHeading: 'Pourquoi réaliser une inspection caméra de vos canalisations ?',
     introParagraphs: [
       'Lorsqu’une canalisation se bouche régulièrement malgré plusieurs passages de furet, ou lorsqu’une trace d’humidité apparaît le long d’un mur porteur, casser le carrelage ou creuser le jardin à l’aveugle coûte cher et génère des travaux lourds.',
-      'L’inspection caméra endoscopique permet d’explorer jusqu’à 60 mètres de réseau souterrain (diamètres de 40 mm à 300 mm) en direct sur écran haute définition. La tête de caméra orientable, dotée d’un éclairage LED puissant et d’un compteur métrique, révèle au centimètre près la nature du défaut : écrasement de tuyau, joint déboîté, présence de racines, poche de contre-pente ou amas de calcaire.',
+      'L’inspection caméra endoscopique permet d’explorer jusqu’à 60 mètres de canalisation enterrée (diamètres de 40 mm à 300 mm) en direct sur écran haute définition. La tête de caméra orientable, dotée d’un éclairage LED puissant et d’un compteur métrique, assure la détection de fuites, d’écrasement de tuyau, de joint déboîté, de racines, de contre-pente ou d’amas de calcaire.',
       'Grâce à l’émetteur radio intégré dans la tête de la caméra, notre technicien localise depuis la surface l’endroit exact et la profondeur à laquelle se trouve l’anomalie, vous faisant économiser des milliers d’euros en terrassement.',
     ],
     symptomsHeading: 'Dans quels cas demander un passage caméra ?',
@@ -714,9 +730,9 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
           'Contrôle complet de l’état du réseau d’égouttage d’une maison à Bruxelles ou en Wallonie avant signature du compromis ou pose d’une terrasse.',
       },
       {
-        title: 'Détection de fuites et affaissement sans destruction',
+        title: 'Détection de fuites sur canalisation enterrée',
         description:
-          'Repérage par sonde de détection d’une fuite souterraine, d’un raccord déboîté ou d’un regard caché sous une dalle sans sondage destructif.',
+          'Repérage par sonde de détection de fuites sur canalisation enterrée, d’un raccord déboîté ou d’un regard caché sous une dalle sans sondage destructif.',
       },
     ],
     processHeading: 'Déroulement de notre inspection caméra en 4 étapes',
@@ -768,9 +784,9 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         price: 'Inclus ou option 35 € HTVA',
       },
     ],
-    localHeading: 'Diagnostic vidéo des réseaux à Bruxelles et en Wallonie',
+    localHeading: 'Diagnostic vidéo des réseaux à Bruxelles et alentours',
     localParagraphs: [
-      'Debouchage Turbo réalise des inspections caméra pour particuliers, acheteurs immobiliers, architectes, experts en sinistres et syndics à Bruxelles et dans toute la Wallonie.',
+      'Debouchage Turbo réalise des inspections caméra pour particuliers, acheteurs immobiliers, architectes, experts en sinistres et syndics à Bruxelles et dans un rayon de 60 km (Brabant wallon, Brabant flamand et axes proches).',
       'Nos rapports détaillés sont reconnus par les compagnies d’assurances belges dans le cadre de déclarations de sinistre et de recherches de fuites sur canalisations encastrées.',
     ],
     faqHeading: 'Questions fréquentes sur l’inspection caméra',
@@ -796,18 +812,18 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
 
   'reparation-plomberie': {
     slug: 'reparation-plomberie',
-    metaTitle: 'Réparation Plomberie Générale Bruxelles | Debouchage Turbo',
+    metaTitle: 'Réparation Plomberie Générale Garantie 5 Ans | Turbo',
     metaDescription:
-      'Réparation de canalisations, remplacement de siphons, pose de clapet anti-retour et plomberie générale à Bruxelles et en Wallonie. Garantie 5 ans.',
+      'Réparation de canalisations, remplacement de siphons, pose de clapet anti-retour et plomberie générale à Bruxelles et alentours (rayon 60 km). Garantie 5 ans.',
     primaryKeyword: 'réparation plomberie générale',
     secondaryKeywords: [
-      'réparation plomberie générale bruxelles',
+      'réparation plomberie garantie 5 ans',
       'remplacement tuyau évacuation',
       'pose clapet anti-retour',
       'réparation fuite siphon',
     ],
     searchIntent: 'Commerciale & Locale',
-    h1: 'Réparation Plomberie Générale à Bruxelles et en Wallonie',
+    h1: 'Réparation Plomberie Générale : siphons, conduites & clapets',
     heroBadge: 'Travail garanti 5 ans · Pièces certifiées',
     heroLead:
       'Tuyau fissuré, siphon qui fuit, douche à l’italienne mal évacuée ou besoin d’un clapet anti-retour ? Nos techniciens réparent et sécurisent vos évacuations.',
@@ -891,9 +907,9 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         price: 'Sur devis gratuit',
       },
     ],
-    localHeading: 'Plomberie et réparation de conduites à Bruxelles',
+    localHeading: 'Plomberie et réparation de conduites à Bruxelles et alentours',
     localParagraphs: [
-      'Nos équipes interviennent dans tout Bruxelles-Capitale et en Wallonie aussi bien pour une petite réparation de siphon en urgence que pour la remise en conformité complète des évacuations d’une salle de bain ou d’une cave.',
+      'Nos équipes interviennent à Bruxelles-Capitale et dans un rayon de 60 km (Brabant wallon, périphérie flamande) aussi bien pour une petite réparation de siphon en urgence que pour la remise en conformité complète des évacuations d’une salle de bain ou d’une cave.',
       'Avant chaque remplacement de tronçon ou pose de clapet anti-retour certifié, nous vérifions la pente d’écoulement et l’étanchéité de la jonction jusqu’à la chambre de visite avec garantie de 5 ans pièces et main-d’œuvre.',
     ],
     faqHeading: 'Questions fréquentes sur la réparation de plomberie',
@@ -908,31 +924,36 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         answer:
           'Oui, toutes nos interventions de réparation de conduites et de plomberie bénéficient de notre garantie de 5 ans pièces et main-d’œuvre.',
       },
+      {
+        question: 'La TVA réduite à 6 % s’applique-t-elle sur vos réparations sanitaires en Belgique ?',
+        answer:
+          'Oui. Pour toute habitation privée de plus de 10 ans en Belgique, nos réparations de conduites, remplacements de siphons et poses de clapets anti-retour bénéficient directement du taux de TVA réduit à 6 % sur simple attestation.',
+      },
     ],
     relatedSlugs: ['inspection-camera', 'debouchage-evier', 'debouchage-canalisation'],
   },
 
   'vidange-fosse-septique': {
     slug: 'vidange-fosse-septique',
-    metaTitle: 'Vidange & Pose Fosse Septique Bruxelles & Wallonie | Turbo',
+    metaTitle: 'Vidange & Pose Fosse Septique Bruxelles & Alentours | Turbo',
     metaDescription:
-      'Vidange de fosse septique (1 à 10 m³), vidange dégraisseur, pose et raccordement de fosse septique en Wallonie et à Bruxelles. Certificat agréé.',
+      'Vidange de fosse septique (1 à 10 m³), vidange dégraisseur, pose et raccordement dans un rayon de 60 km autour de Bruxelles. Certificat agréé.',
     primaryKeyword: 'vidange fosse septique',
     secondaryKeywords: [
       'vidange fosse septique prix m3',
       'pose fosse septique wallonie',
       'raccordement fosse septique',
-      'vidange dégraisseur et bac à graisse',
+      'vidange de dégraisseurs et bac à graisse',
     ],
     searchIntent: 'Commerciale & Locale',
-    h1: 'Vidange, Pose & Raccordement de Fosse Septique à Bruxelles et en Wallonie',
+    h1: 'Vidange, Pose & Raccordement de Fosse Septique à Bruxelles et Alentours',
     heroBadge: 'Camion hydrocureur · Vidange agréée 1 à 10 m³',
     heroLead:
-      'Fosse septique saturée, dégraisseur obstrué ou projet de pose et raccordement de fosse septique ? Pompage intégral, curage et évacuation en centre agréé.',
+      'Fosse septique saturée, dégraisseur obstrué ou projet de pose et raccordement de fosse septique ? Pompage intégral, vidange de dégraisseurs et évacuation en centre agréé.',
     introHeading: 'Vidange, entretien du dégraisseur et pose conforme en Wallonie et à Bruxelles',
     introParagraphs: [
       'Avec les années, les matières solides et les graisses s’accumulent au fond et en surface de votre fosse septique jusqu’à dépasser 50 % du volume utile. Lorsque la couche de boue atteint la conduite de sortie ou le préfiltre, elle colmate le dégraisseur ou l’égouttage, provoquant des refoulements dans la maison et de fortes nuisances olfactives.',
-      'Une vidange fosse septique effectuée tous les 3 à 4 ans prolonge la durée de vie de votre installation. Debouchage Turbo intervient avec des camions hydrocureurs combinés capables à la fois d’aspirer les boues (de 1 m³ à plus de 10 m³) et de nettoyer sous haute pression les parois, le préfiltre, le dégraisseur et les tuyaux d’entrée/sortie.',
+      'Une vidange fosse septique effectuée tous les 3 à 4 ans prolonge la durée de vie de votre installation. Debouchage Turbo intervient avec des camions hydrocureurs combinés pour aspirer les boues (de 1 m³ à plus de 10 m³), assurer la vidange de dégraisseurs et nettoyer sous haute pression les parois, le préfiltre et les tuyaux d’entrée/sortie.',
       'Nous accompagnons également les propriétaires en Wallonie et en périphérie bruxelloise pour la pose, le remplacement et le raccordement de fosse septique ou de micro-station d’épuration, avec remise systématique du certificat officiel de vidange et de traitement.',
     ],
     symptomsHeading: 'Interventions sur fosse septique, dégraisseur et égouttage',
@@ -940,9 +961,9 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       'Des solutions complètes du pompage d’urgence jusqu’à l’installation et au raccordement.',
     symptoms: [
       {
-        title: 'Vidange fosse septique et dégraisseur saturé',
+        title: 'Vidange de fosse septique et de dégraisseurs saturés',
         description:
-          'Pompage complet des boues et croûtes flottantes dans votre fosse septique et dégraisseur avec nettoyage haute pression du préfiltre.',
+          'Pompage complet des boues et croûtes flottantes dans votre fosse septique et vidange de dégraisseurs avec nettoyage haute pression du préfiltre.',
       },
       {
         title: 'Pose et remplacement de fosse septique',
@@ -1019,9 +1040,9 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         price: 'Sur devis gratuit',
       },
     ],
-    localHeading: 'Vidange et pose de fosse septique en Wallonie et à Bruxelles',
+    localHeading: 'Vidange et pose de fosse septique autour de Bruxelles (60 km)',
     localParagraphs: [
-      'Nos camions hydrocureurs sillonnent quotidiennement le Brabant wallon (Wavre, Waterloo, Nivelles, Éghezée, Grez-Doiceau, Perwez), le Hainaut (Charleroi, Mons, Fleurus, Courcelles, Tournai), Namur, Liège (Amay, Huy, Waremme) et les communes vertes de Bruxelles (Uccle, Watermael-Boitsfort, Auderghem, Anderlecht).',
+      'Nos camions hydrocureurs sillonnent quotidiennement le Brabant wallon (Wavre, Waterloo, Nivelles, Grez-Doiceau, Chaumont-Gistoux), la périphérie flamande (Dilbeek, Rhode-Saint-Genèse, Overijse, Tervuren, Grimbergen, Beersel), les axes proches de Wallonie et les communes vertes de Bruxelles (Uccle, Watermael-Boitsfort, Auderghem, Anderlecht).',
       'Nos tuyaux d’aspiration grande longueur atteignent sans difficulté les fosses et dégraisseurs situés à l’arrière d’une maison mitoyenne ou au fond d’un jardin sans abîmer vos allées.',
     ],
     faqHeading: 'Questions fréquentes sur la fosse septique et le dégraisseur',
@@ -1052,21 +1073,22 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       'Sterput bouché, odeur d’égout ou bac à graisse saturé à Bruxelles et en Wallonie ? Nettoyage haute pression de sterput, avaloir et chambre de visite dès 95 €.',
     primaryKeyword: 'débouchage sterput',
     secondaryKeywords: [
-      'nettoyer sterput',
-      'chambre de visite bouchée',
-      'nettoyage bac à graisse bruxelles',
+      'nettoyer sterput extérieur',
+      'débouchage chambre de visite',
+      'nettoyage et débouchage bac à graisse bruxelles',
       'curage avaloir',
+      'sterput extérieur ou sterpute',
     ],
     searchIntent: 'Commerciale & Locale',
     h1: 'Débouchage de Sterput, Chambre de Visite et Bac à Graisse',
     heroBadge: 'Nettoyage complet siphon de cour, avaloir & Horeca',
     heroLead:
-      'Eau qui déborde par le sterput de la cour, mauvaise odeur persistante en cave ou bac à graisse saturé ? Nettoyage haute pression et pompage sur place dès 95 € HTVA.',
+      'Eau qui déborde par le sterput extérieur de la cour, mauvaise odeur persistante en cave ou bac à graisse saturé ? Nettoyage haute pression et pompage sur place dès 95 € HTVA.',
     introHeading: 'Qu’est-ce qu’un sterput et pourquoi faut-il le curer régulièrement ?',
     introParagraphs: [
-      'En Belgique, un sterput (ou siphon de sol extérieur/cave) joue le rôle essentiel de coupe-odeur entre les évacuations de votre maison et le réseau d’égouttage public. Grâce à sa cloche immergée, l’eau retenue au fond bloque la remontée des gaz d’égout tout en retenant les boues, feuilles, graisses et sédiments.',
-      'Lorsque le sterput, l’avaloir de garage ou une chambre de visite bouchée s’encrasse, la cloche se colmate ou se désamorce : l’eau de pluie ou des sanitaires refoule dans la cour, le sous-sol ou la buanderie, et des odeurs nauséabondes envahissent l’habitation.',
-      'Debouchage Turbo réalise le nettoyage et le débouchage complet de votre sterput, chambre de visite, avaloir et bac à graisse Horeca ou domestique par aspiration des boues et hydrocurage haute pression à 200 bars jusqu’au collecteur de rue.',
+      'En Belgique, un sterput extérieur ou de cave — parfois orthographié sterpute ou sterfput dans le langage courant — joue le rôle essentiel de coupe-odeur entre les évacuations de votre maison et le réseau d’égouttage public. Grâce à sa cloche immergée, l’eau retenue au fond bloque la remontée des gaz d’égout tout en retenant les boues, feuilles, graisses et sédiments.',
+      'Lorsque le sterput, le curage d’avaloir de garage ou le débouchage d’une chambre de visite bouchée tarde trop, la cloche se colmate ou se désamorce : l’eau de pluie ou des sanitaires refoule dans la cour, le sous-sol ou la buanderie, et des odeurs nauséabondes envahissent l’habitation.',
+      'Debouchage Turbo réalise le nettoyage et le débouchage du bac à graisse à Bruxelles, du sterput extérieur, de l’avaloir et de la chambre de visite par aspiration des boues et hydrocurage haute pression à 200 bars jusqu’au collecteur de rue.',
     ],
     symptomsHeading: 'Signes qu’un nettoyage de sterput ou bac à graisse est nécessaire',
     symptomsIntro:
@@ -1142,10 +1164,10 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         price: 'À partir de 145 € HTVA',
       },
     ],
-    localHeading: 'Intervention sterput et bac à graisse à Bruxelles et en Wallonie',
+    localHeading: 'Intervention sterput et bac à graisse à Bruxelles et alentours',
     localParagraphs: [
       'À Bruxelles, presque toutes les maisons mitoyennes anciennes disposent d’un sterput en cour arrière ou en cave. Nos camions compacts interviennent dans les 19 communes pour nettoyer rapidement vos regards et supprimer définitivement les odeurs d’égout.',
-      'Nous assurons également l’entretien périodique des bacs à graisse pour restaurants, hôtels, cantines et commerces alimentaires à Bruxelles et dans toute la Wallonie.',
+      'Nous assurons également l’entretien périodique des bacs à graisse pour restaurants, hôtels, cantines et commerces alimentaires dans un rayon de 60 km autour de Bruxelles (Brabant wallon, Brabant flamand et grands axes).',
     ],
     faqHeading: 'Questions fréquentes sur le sterput et le bac à graisse',
     faqs: [
@@ -1170,18 +1192,18 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
 
   'debouchage-baignoire-douche': {
     slug: 'debouchage-baignoire-douche',
-    metaTitle: 'Débouchage Baignoire & Douche Bruxelles Dès 75 € | Turbo',
+    metaTitle: 'Débouchage Baignoire & Douche Italienne Dès 75 € | Turbo',
     metaDescription:
-      'Baignoire ou douche bouchée ? Débouchage rapide de bonde, siphon encastré et douche à l’italienne à Bruxelles et en Wallonie sans produit corrosif. Dès 75 €.',
+      'Baignoire ou douche bouchée ? Débouchage rapide de bonde, siphon encastré et douche à l’italienne à Bruxelles et alentours sans produit corrosif. Dès 75 € HTVA.',
     primaryKeyword: 'débouchage baignoire et douche',
     secondaryKeywords: [
       'déboucher baignoire',
-      'débouchage baignoire bruxelles',
-      'douche italienne bouchée',
-      'comment déboucher une baignoire sans trappe',
+      'débouchage baignoire douche',
+      'débouchage douche italienne bouchée',
+      'comment déboucher une baignoire rapidement sans trappe',
     ],
     searchIntent: 'Transactionnelle & Urgence',
-    h1: 'Débouchage Baignoire et Douche à Bruxelles et en Wallonie',
+    h1: 'Débouchage Baignoire et Douche à l’Italienne dès 75 €',
     heroBadge: 'Sans casse · Respect total du PVC et des receveurs',
     heroLead:
       'Eau qui stagne aux chevilles sous la douche ou baignoire impossible à vider sans trappe de visite ? Nous libérons la bonde et la conduite dès 75 € HTVA.',
@@ -1265,17 +1287,17 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         price: 'À partir de 85 € HTVA',
       },
     ],
-    localHeading: 'Débouchage baignoire & douche à Bruxelles et en Wallonie',
+    localHeading: 'Débouchage baignoire & douche à Bruxelles et alentours',
     localParagraphs: [
-      'Nos dépanneurs interviennent tous les jours en moins de 30 minutes à Bruxelles et rapidement en Wallonie pour libérer votre douche ou baignoire sans endommager votre salle de bain.',
+      'Nos dépanneurs interviennent tous les jours en moins de 30 minutes à Bruxelles et dans un rayon de 60 km (Brabant wallon et périphérie flamande) pour libérer votre douche ou baignoire sans endommager votre salle de bain.',
       'Chaque intervention est couverte par notre garantie de 5 ans et n’utilise jamais d’acide nocif pour vos tuyaux PVC.',
     ],
     faqHeading: 'Questions fréquentes sur le débouchage de baignoire et douche',
     faqs: [
       {
-        question: 'Comment déboucher une baignoire sans trappe de visite ?',
+        question: 'Comment déboucher une baignoire rapidement sans trappe de visite ?',
         answer:
-          'Évitez de dévisser la vis centrale de la bonde si vous n’avez pas d’accès par dessous (le siphon pourrait tomber sous la baignoire). Testez la ventouse en bouchant le trop-plein, ou faites appel à un furet professionnel souple.',
+          'Évitez de dévisser la vis centrale de la bonde si vous n’avez pas d’accès par dessous (le siphon pourrait tomber sous la baignoire). Testez rapidement la ventouse en bouchant le trop-plein avec un chiffon humide, ou faites appel à notre furet professionnel souple.',
       },
       {
         question: 'Puis-je utiliser du bicarbonate et du vinaigre dans une douche à l’italienne ?',
@@ -1288,7 +1310,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
           'Nos interventions de débouchage de baignoire ou douche démarrent à 75 € HTVA, avec tarif confirmé par téléphone avant notre déplacement.',
       },
     ],
-    relatedSlugs: ['debouchage-evier', 'debouchage-wc', 'entretien-plomberie'],
+    relatedSlugs: ['debouchage-evier', 'debouchage-wc', 'reparation-plomberie'],
   },
 
   'chemisage-reparation-egouts': {
@@ -1302,6 +1324,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       'chemisage canalisation prix',
       'réparation canalisations sans tranchée',
       'raccordement égout belgique',
+      'travaux d’égouttage',
     ],
     searchIntent: 'Commerciale & Locale',
     h1: 'Chemisage de Canalisation, Réparation et Raccordement d’Égouts',
@@ -1312,7 +1335,7 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
     introParagraphs: [
       'Lorsqu’une inspection caméra révèle une fissure longitudinale, un joint ouvert laissant pénétrer des racines ou une corrosion sur une conduite en grès ou fonte passant sous un hall d’immeuble, un salon carrelé ou une terrasse, ouvrir une tranchée représente un chantier lourd, long et très onéreux.',
       'Le chemisage de canalisation (réhabilitation sans tranchée) permet de recréer un tuyau neuf, parfaitement étanche et lisse directement à l’intérieur de l’ancienne conduite. Une gaine souple imprégnée de résine époxy est introduite depuis une chambre de visite puis polymérisée sur place, épousant la forme exacte du conduit existant.',
-      'Debouchage Turbo prend également en charge les travaux de réparation ponctuelle par manchette (patch), le remplacement de tronçons effondrés et le raccordement conforme au réseau d’égout public à Bruxelles et en Wallonie.',
+      'Debouchage Turbo prend également en charge vos travaux d’égouttage complets, la réparation ponctuelle par manchette (patch), le remplacement de tronçons effondrés et le raccordement conforme au réseau d’égout public à Bruxelles et en Wallonie.',
     ],
     symptomsHeading: 'Quand recourir au chemisage ou au raccordement d’égouts ?',
     symptomsIntro:
@@ -1388,9 +1411,9 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
         price: 'Sur devis gratuit',
       },
     ],
-    localHeading: 'Chemisage et réparation d’égouts à Bruxelles et en Wallonie',
+    localHeading: 'Chemisage et réparation d’égouts à Bruxelles et alentours (60 km)',
     localParagraphs: [
-      'À Bruxelles comme dans les centres urbains wallons (Liège, Namur, Charleroi, Mons, Wavre), de nombreuses maisons mitoyennes ont leur égouttage qui traverse directement le rez-de-chaussée sous carrelage. Le chemisage vous évite d’ouvrir votre maison tout en offrant une durée de vie supérieure à 50 ans.',
+      'À Bruxelles comme en Brabant wallon et périphérie flamande (Wavre, Waterloo, Zaventem, Dilbeek, Vilvoorde, Namur), de nombreuses maisons mitoyennes ont leur égouttage qui traverse directement le rez-de-chaussée sous carrelage. Le chemisage vous évite d’ouvrir votre maison tout en offrant une durée de vie supérieure à 50 ans.',
       'Nous fournissons des devis comparatifs clairs pour votre copropriété ou votre compagnie d’assurance en cas de sinistre.',
     ],
     faqHeading: 'Questions fréquentes sur le chemisage et la réparation d’égouts',
@@ -1412,6 +1435,375 @@ export const SERVICE_SEO_CONTENT: Record<string, ServiceSeoContent> = {
       },
     ],
     relatedSlugs: ['inspection-camera', 'curage-egouts', 'reparation-plomberie'],
+  },
+
+  'pompage-eau-inondation-cave': {
+    slug: 'pompage-eau-inondation-cave',
+    metaTitle: 'Pompage d’Eau & Inondation Cave Bruxelles 24/7 | Turbo',
+    metaDescription:
+      'Cave ou garage inondé à Bruxelles et alentours ? Pompage d’eau d’urgence 24/7 dès 135 € HTVA, assèchement technique, curage du sterput et rapport assurance.',
+    primaryKeyword: 'pompage eau inondation cave',
+    secondaryKeywords: [
+      'pompage cave inondée Bruxelles',
+      'inondation sous-sol urgence',
+      'assèchement cave garage',
+      'refoulement égout cave',
+    ],
+    searchIntent: 'Transactionnelle & Urgence',
+    h1: 'Pompage d’Eau et Inondation de Cave à Bruxelles 24/7',
+    heroBadge: 'Pompage sous-sol 24/7 · Arrivée ≤ 30 min',
+    heroLead:
+      'Sous-sol submergé après un orage, refoulement d’égout en cave ou fuite de chaufferie ? Nos équipes réalisent le pompage d’eau en urgence et le curage du sterput dès 135 € HTVA.',
+    introHeading: 'Pourquoi agir immédiatement lors d’une inondation de cave ?',
+    introParagraphs: [
+      'Lorsqu’une cave, un souplex ou un parking souterrain se remplit d’eau suite à une averse intense, à une nappe phréatique haute ou à un refoulement d’égout, chaque heure d’attente aggrave les dégâts sur les chaudières, tableaux électriques, maçonneries et biens entreposés.',
+      'Un simple vide-cave domestique ne suffit pas lorsque l’eau contient des boues, des sédiments ou des eaux usées : il se colmate rapidement et laisse la cause du blocage intacte. Debouchage Turbo déploie des pompes submersibles à grand débit ainsi que des camions hydrocureurs aspirateurs capables d’évacuer plusieurs mètres cubes à la minute.',
+      'Au-delà du pompage eau inondation cave, notre plombier déboucheur inspecte systématiquement votre sterput, votre chambre de visite et votre clapet anti-retour afin que le sinistre ne se reproduise pas dès la prochaine pluie. Chaque intervention inclut un devis clair avant départ et une garantie 5 ans sur les réparations d’évacuation.',
+    ],
+    symptomsHeading: 'Situations d’inondation prises en charge en urgence',
+    symptomsIntro:
+      'Nos unités mobiles interviennent pour évacuer aussi bien l’eau claire que les eaux chargées ou boueuses.',
+    symptoms: [
+      {
+        title: 'Refoulement d’égout par le sterput de cave',
+        description:
+          'Lorsqu’un collecteur sature ou qu’un bouchon obstrue la sortie vers la rue, les eaux usées remontent par le point bas du sous-sol.',
+      },
+      {
+        title: 'Cave ou garage inondé après orage',
+        description:
+          'Accumulation rapide d’eau de ruissellement par une rampe de garage, un avaloir bouché ou une cour anglaise mal évacuée.',
+      },
+      {
+        title: 'Fosse d’ascenseur ou local chaufferie submergé',
+        description:
+          'Pompage sécurisé et assèchement de locaux techniques en copropriété ou bâtiment commercial sans abîmer les équipements.',
+      },
+      {
+        title: 'Rupture de conduite ou fuite sur raccord principal',
+        description:
+          'Évacuation de l’eau stagnante, mise en sécurité immédiate du réseau et réparation durable du tronçon endommagé.',
+      },
+    ],
+    processHeading: 'Notre protocole de pompage et sécurisation en 4 étapes',
+    processIntro:
+      'Une prise en charge complète : évacuer l’eau, supprimer la cause et documenter le dossier assurance.',
+    processSteps: [
+      {
+        step: '01',
+        title: 'Mise en sécurité et évaluation du niveau d’eau',
+        description:
+          'Vérification des risques électriques, repérage de l’origine de l’eau (pluviale, nappe ou égout) et confirmation du devis.',
+      },
+      {
+        step: '02',
+        title: 'Pompage grand débit des eaux et boues',
+        description:
+          'Mise en œuvre de motopompes et flexibles d’aspiration camion jusqu’à évacuation complète des eaux stagnantes.',
+      },
+      {
+        step: '03',
+        title: 'Curage du sterput et contrôle du clapet',
+        description:
+          'Hydrocurage à 200 bars du sterput, de l’avaloir de garage et de la conduite vers la chambre de visite publique.',
+      },
+      {
+        step: '04',
+        title: 'Rinçage, assèchement et rapport assurance',
+        description:
+          'Nettoyage haute pression du sol souillé et remise d’une facture détaillée conforme pour votre compagnie d’assurance.',
+      },
+    ],
+    pricingHeading: 'Tarifs pour pompage de cave inondée à Bruxelles et alentours',
+    pricingIntro:
+      'Forfaits transparents communiqués par téléphone avant le départ de notre camion pompeur.',
+    pricingRows: [
+      {
+        label: 'Pompage d’urgence cave / sous-sol (jusqu’à 20 cm d’eau)',
+        detail: 'Motopompe grand débit et dégagement du sterput ou avaloir',
+        price: 'À partir de 135 € HTVA',
+      },
+      {
+        label: 'Pompage camion aspirateur + hydrocurage égout',
+        detail: 'Refoulement d’eaux chargées, curage 200 bars et désinfection',
+        price: 'À partir de 210 € HTVA',
+      },
+      {
+        label: 'Pose ou remplacement de clapet anti-retour en cave',
+        detail: 'Protection préventive certifiée garantie 5 ans (TVA 6 % > 10 ans)',
+        price: 'Sur devis gratuit',
+      },
+    ],
+    localHeading: 'Pompage de cave inondée à Bruxelles et dans un rayon de 60 km',
+    localParagraphs: [
+      'Dans plusieurs secteurs bas de Bruxelles-Capitale (Molenbeek, Forest, Saint-Gilles, Anderlecht, Schaerbeek, Uccle, Laeken), les souplex et caves anciennes subissent de plein fouet les orages estivaux et les saturations du réseau d’égouttage.',
+      'Nos équipes d’astreinte basées à Bruxelles rejoignent votre commune en ≤ 30 min ainsi que le Brabant wallon et la périphérie flamande (Halle, Beersel, Vilvoorde, Zaventem, Waterloo, Wavre) dans un rayon de 60 km.',
+    ],
+    faqHeading: 'Questions fréquentes sur le pompage de cave inondée',
+    faqs: [
+      {
+        question: 'L’assurance habitation rembourse-t-elle le pompage d’une cave inondée ?',
+        answer:
+          'Dans la majorité des contrats incendie / dégât des eaux belges, les frais d’intervention d’urgence (pompage et recherche de cause) sont pris en charge selon votre franchise. Nous vous remettons une facture détaillée BCE.',
+      },
+      {
+        question: 'Faut-il installer un clapet anti-retour après un refoulement en sous-sol ?',
+        answer:
+          'Oui, lorsque l’inondation provient d’une montée de l’égout public lors de fortes pluies, un clapet anti-retour entretenu bloque mécaniquement tout retour vers votre cave.',
+      },
+      {
+        question: 'Combien de temps dure le pompage complet d’une cave ou d’un garage ?',
+        answer:
+          'Selon la surface et la hauteur d’eau, un pompage suivi du curage du sterput prend généralement entre 45 et 90 minutes.',
+      },
+    ],
+    relatedSlugs: ['depannage-urgent', 'debouchage-sterput', 'reparation-plomberie'],
+  },
+
+  'detartrage-colonne-syndic': {
+    slug: 'detartrage-colonne-syndic',
+    metaTitle: 'Détartrage Colonne Immeuble & Syndic Bruxelles | Turbo',
+    metaDescription:
+      'Détartrage de colonne d’immeuble à Bruxelles dès 190 € HTVA. Fraisage chaînes rotatives, hydrocurage ACP et contrat syndic avec rapport vidéo HD et TVA 6 %.',
+    primaryKeyword: 'détartrage colonne immeuble',
+    secondaryKeywords: [
+      'détartrage colonne syndic Bruxelles',
+      'curage colonne copropriété',
+      'colonne chute fonte calcaire',
+      'contrat entretien syndic ACP',
+    ],
+    searchIntent: 'Commerciale & Locale',
+    h1: 'Détartrage de Colonne d’Immeuble pour Syndic à Bruxelles',
+    heroBadge: 'Spécial ACP, Syndics & Immeubles de rapport',
+    heroLead:
+      'Écoulements ralentis sur plusieurs étages, colonne en fonte entartrée ou refoulement récurrent au rez-de-chaussée ? Fraisage rotatif, curage haute pression et rapport syndic dès 190 € HTVA.',
+    introHeading: 'Pourquoi les colonnes verticales d’immeubles s’entartrent-elles à Bruxelles ?',
+    introParagraphs: [
+      'Dans les immeubles bruxellois à plusieurs étages et les maisons de maître divisées en appartements, les colonnes de chute verticales en fonte, en grès ou en PVC subissent quotidiennement l’accumulation de calcaire très dur, de graisses de cuisine et de résidus savonneux. Progressivement, une croûte minérale réduit le diamètre interne de la conduite de 100 mm à moins de 40 mm.',
+      'Un simple furet ou un débouchage depuis un appartement ne fait que percer un passage provisoire dans ce tartre compact. Pour retrouver un débit durable sans devoir remplacer les colonnes encastrées dans les gaines techniques, un détartrage de colonne d’immeuble par chaînes rotatives suivi d’un hydrocurage à 200 bars est indispensable.',
+      'Debouchage Turbo accompagne votre association de copropriétaires (ACP), votre régie immobilière ou votre syndic à Bruxelles et dans sa couronne pour des interventions curatives d’urgence ou un contrat entretien syndic annuel avec devis clair et garantie 5 ans.',
+    ],
+    symptomsHeading: 'Signes qu’une colonne commune doit être détartrée',
+    symptomsIntro:
+      'Des signaux répétés chez plusieurs copropriétaires annoncent une colonne de chute proche de la saturation.',
+    symptoms: [
+      {
+        title: 'Refoulement au rez-de-chaussée ou au premier étage',
+        description:
+          'Lorsqu’un occupant des étages supérieurs tire sa chasse ou vide son évier, l’eau souillée remonte par la douche ou le WC du lot inférieur.',
+      },
+      {
+        title: 'Bruits de glouglou sur toute la hauteur de l’immeuble',
+        description:
+          'Le rétrécissement par le tartre crée des dépressions d’air qui désamorcent les siphons de plusieurs appartements en cascade.',
+      },
+      {
+        title: 'Odeurs d’égout dans les communs et caves',
+        description:
+          'Une colonne encrassée ou un collecteur horizontal de sous-sol saturé provoque des émanations persistantes dans la cage d’escalier et les caves.',
+      },
+      {
+        title: 'Engorgements fréquents malgré des passages individuels',
+        description:
+          'Lorsque deux ou trois débouchages ponctuels par an deviennent nécessaires, seul un détartrage mécanique complet rétablit la situation.',
+      },
+    ],
+    processHeading: 'Notre intervention en copropriété en 4 étapes',
+    processIntro:
+      'Organisation fluide avec le concierge ou le syndic, information des occupants et chantier propre.',
+    processSteps: [
+      {
+        step: '01',
+        title: 'Inspection des colonnes et collecteurs de cave',
+        description:
+          'Repérage des tés de visite en cave, identification des colonnes en fonte ou PVC concernées et validation du devis syndic.',
+      },
+      {
+        step: '02',
+        title: 'Détartrage mécanique par chaînes rotatives',
+        description:
+          'Passage de têtes désintégratrices adaptées au matériau (fonte, grès ou PVC) pour pulvériser les concrétions de calcaire à 360°.',
+      },
+      {
+        step: '03',
+        title: 'Rinçage haute pression à 200 bars',
+        description:
+          'Hydrocurage à haute vélocité vers la chambre de visite et récupération des débris calcaires pour éviter tout bouchon en pied de colonne.',
+      },
+      {
+        step: '04',
+        title: 'Contrôle caméra et rapport écrit pour l’ACP',
+        description:
+          'Vérification visuelle post-détartrage et transmission à votre syndic d’un procès-verbal technique avec photos pour votre assemblée générale.',
+      },
+    ],
+    pricingHeading: 'Tarifs indicatifs pour syndics et copropriétés (ACP)',
+    pricingIntro:
+      'Facturation claire au nom de la copropriété avec application du taux de TVA réduit (6 % si immeuble résidentiel > 10 ans).',
+    pricingRows: [
+      {
+        label: 'Détartrage & curage d’une colonne verticale + pied de chute',
+        detail: 'Fraisage rotatif du tartre, hydrocurage 200 bars et nettoyage du regard',
+        price: 'À partir de 190 € HTVA',
+      },
+      {
+        label: 'Curage complet des collecteurs communs en cave + sterputs',
+        detail: 'Remise au diamètre d’origine jusqu’à la chambre de visite voirie',
+        price: 'À partir de 260 € HTVA',
+      },
+      {
+        label: 'Contrat entretien syndic annuel (préventif ACP)',
+        detail: 'Passage planifié annuel + priorité d’intervention 24/7 + vidéo',
+        price: 'Sur devis gratuit',
+      },
+    ],
+    localHeading: 'Entretien et détartrage de colonnes à Bruxelles et alentours',
+    localParagraphs: [
+      'Nos camions hydrocureurs compacts accèdent aisément aux cours intérieures, entrées cochères et parkings souterrains des copropriétés à Bruxelles-Ville, Ixelles, Uccle, Schaerbeek, Etterbeek, Saint-Gilles et Woluwe.',
+      'Nous assurons également le curage de colonnes et collecteurs d’immeubles dans un rayon de 60 km (Waterloo, Wavre, Ottignies-LLN, Zaventem, Vilvoorde, Dilbeek, Leuven) pour les syndics multi-sites.',
+    ],
+    faqHeading: 'Questions fréquentes des syndics et copropriétaires',
+    faqs: [
+      {
+        question: 'Le détartrage par chaînes risque-t-il de percer une vieille colonne en fonte ?',
+        answer:
+          'Avant tout fraisage agressif, nous évaluons l’épaisseur et l’état de la fonte par caméra. En cas de fonte fragilisée, nous privilégions des chaînes souples calibrées ou un hydrocurage modulé sans choc brutal.',
+      },
+      {
+        question: 'Faut-il couper l’eau de tout l’immeuble pendant le détartrage ?',
+        answer:
+          'Nous demandons uniquement aux occupants raccordés à la colonne traitée de ne pas utiliser leurs sanitaires durant 45 à 90 minutes. Un avis de passage peut être transmis au syndic pour affichage dans le hall.',
+      },
+      {
+        question: 'À qui revient la facture : au syndic (ACP) ou au copropriétaire ?',
+        answer:
+          'Le détartrage d’une colonne commune verticale ou d’un collecteur de cave relève des charges communes de la copropriété (ACP). Notre facture précise clairement la localisation commune ou privative constatée.',
+      },
+    ],
+    relatedSlugs: ['curage-egouts', 'inspection-camera', 'debouchage-canalisation'],
+  },
+
+  'test-etancheite-vivaqua': {
+    slug: 'test-etancheite-vivaqua',
+    metaTitle: 'Test Étanchéité & Certificat Égout Vivaqua Bruxelles',
+    metaDescription:
+      'Test d’étanchéité de canalisation et certificat raccordement égout Vivaqua à Bruxelles dès 165 € HTVA. Épreuve pression, fumigène et contrôle séparation eaux.',
+    primaryKeyword: 'test étanchéité raccordement égout',
+    secondaryKeywords: [
+      'certificat raccordement Vivaqua Bruxelles',
+      'test fumigène canalisation',
+      'contrôle séparation eaux usées pluviales',
+      'épreuve pression égouttage',
+    ],
+    searchIntent: 'Diagnostic & Technique',
+    h1: 'Test d’Étanchéité et Certificat Raccordement Égout Vivaqua à Bruxelles',
+    heroBadge: 'Conformité Vivaqua & Permis d’urbanisme',
+    heroLead:
+      'Besoin d’un contrôle de conformité avant raccordement Vivaqua, permis d’urbanisme ou réception de travaux ? Tests fumigène, épreuve à l’eau/air et rapport certifié dès 165 € HTVA.',
+    introHeading: 'Pourquoi réaliser un test d’étanchéité et un contrôle de raccordement Vivaqua ?',
+    introParagraphs: [
+      'Lors d’une construction neuve, d’une rénovation lourde ou d’une division d’immeuble à Bruxelles, la réglementation impose un réseau d’égouttage privatif parfaitement étanche et conforme, distinguant clairement les eaux usées des eaux pluviales selon le permis et les exigences du gestionnaire public.',
+      'De même, en cas d’odeurs persistantes d’égout dans une maison sans fuite d’eau visible, seul un test fumigène canalisation (injection de fumée blanche alimentaire non toxique sous légère pression) permet de localiser une micro-fissure, un joint sec ou un mauvais raccordement sans démolir les cloisons.',
+      'Debouchage Turbo effectue votre test étanchéité raccordement égout et remet un procès-verbal technique complet avec relevés de pression, traçage couleur/fumigène et vidéo HD. Chaque intervention est précédée d’un devis transparent et couverte par notre garantie 5 ans si des réparations ou chemisages sont exécutés par nos équipes.',
+    ],
+    symptomsHeading: 'Types de contrôles et certifications réalisés sur votre réseau',
+    symptomsIntro:
+      'Des épreuves normées pour entrepreneurs, architectes, notaires, syndics et particuliers.',
+    symptoms: [
+      {
+        title: 'Test fumigène pour localisation d’odeurs ou mauvais branchement',
+        description:
+          'Injection de fumée dense inodore et inoffensive révélant instantanément fissures, siphons désamorcés ou erreurs de raccordement entre logements.',
+      },
+      {
+        title: 'Épreuve d’étanchéité à l’air ou à l’eau sous pression',
+        description:
+          'Obturation des regards par ballons gonflables et mesure manométrique de la tenue de pression sur les conduites neuves ou chemisées.',
+      },
+      {
+        title: 'Contrôle séparation eaux usées et eaux pluviales',
+        description:
+          'Tests aux colorants fluorescents (fluorescéine) et caméra HD pour vérifier le raccordement conforme des descentes de toiture et sanitaires.',
+      },
+      {
+        title: 'Dossier technique préalable au raccordement Vivaqua',
+        description:
+          'Vérification de la chambre de visite de façade, du clapet anti-retour et de la pente avant passage des services communaux.',
+      },
+    ],
+    processHeading: 'Déroulement du test d’étanchéité en 4 étapes',
+    processIntro:
+      'Une méthode normalisée fournissant des preuves mesurées et exploitables administrativement.',
+    processSteps: [
+      {
+        step: '01',
+        title: 'Relevé du schéma d’égouttage et accès aux regards',
+        description:
+          'Ouverture des chambres de visite, sterputs et points de contrôle pour isoler les tronçons à tester.',
+      },
+      {
+        step: '02',
+        title: 'Tests au colorant, fumigène ou mise en pression',
+        description:
+          'Application de l’épreuve adaptée (fumée blanche, fluorescéine ou ballons obturateurs avec manomètre calibré).',
+      },
+      {
+        step: '03',
+        title: 'Validation caméra des jonctions et pentes',
+        description:
+          'Si un défaut apparaît, inspection endoscopique immédiate pour situer et mesurer l’anomalie au centimètre près.',
+      },
+      {
+        step: '04',
+        title: 'Rédaction du rapport et attestation technique',
+        description:
+          'Remise du dossier PDF illustré (mesures, schémas, photos et vidéos HD) pour votre architecte, entrepreneur ou dossier Vivaqua.',
+      },
+    ],
+    pricingHeading: 'Tarifs pour tests d’étanchéité et contrôles de conformité',
+    pricingIntro:
+      'Forfaits clairs adaptés aux maisons unifamiliales, immeubles à appartements et chantiers neufs.',
+    pricingRows: [
+      {
+        label: 'Test fumigène ou traçage colorant (odeur / séparation EU-EP)',
+        detail: 'Contrôle complet du bâtiment avec rapport photo',
+        price: 'À partir de 165 € HTVA',
+      },
+      {
+        label: 'Épreuve d’étanchéité par mise en pression + rapport',
+        detail: 'Obturation par ballons, test pression eau/air et procès-verbal',
+        price: 'À partir de 220 € HTVA',
+      },
+      {
+        label: 'Pack complet conformité (Caméra HD + Test étanchéité)',
+        detail: 'Idéal dossier raccordement Vivaqua, réception chantier ou vente',
+        price: 'À partir de 275 € HTVA',
+      },
+    ],
+    localHeading: 'Contrôles Vivaqua et étanchéité à Bruxelles et alentours (60 km)',
+    localParagraphs: [
+      'Nous réalisons nos tests de conformité dans les 19 communes de Bruxelles-Capitale pour des immeubles en cours de réception, des transformations de maisons en copropriétés et des commerces Horeca soumis aux contrôles Vivaqua ou communaux.',
+      'Nos équipes interviennent également dans un rayon de 60 km (Brabant wallon : in BW, Waterloo, Wavre, Nivelles ; Brabant flamand : De Watergroep, Zaventem, Dilbeek, Vilvoorde, Rhode-Saint-Genèse) pour les mêmes épreuves d’étanchéité avant raccordement.',
+    ],
+    faqHeading: 'Questions fréquentes sur le test d’étanchéité et Vivaqua',
+    faqs: [
+      {
+        question: 'Le test à la fumée présente-t-il un danger pour les occupants ?',
+        answer:
+          'Non, la fumée utilisée est purement alimentaire, non toxique, sans résidu sur les murs ou meubles et s’évacue en quelques minutes par simple aération.',
+      },
+      {
+        question: 'Que se passe-t-il si une fuite ou non-conformité est détectée pendant le test ?',
+        answer:
+          'Nous marquons immédiatement le point exact de la fuite ou de l’inversion eaux usées / eaux pluviales et vous proposons sur place un devis de réparation ciblée ou de chemisage sans tranchée.',
+      },
+      {
+        question: 'Quand faut-il commander le test avant l’inspection Vivaqua ?',
+        answer:
+          'Idéalement 1 à 2 semaines avant le passage du contrôleur ou la fermeture des chapes et terrasses, afin de valider chaque raccordement en amont.',
+      },
+    ],
+    relatedSlugs: ['inspection-camera', 'chemisage-reparation-egouts', 'curage-egouts'],
   },
 };
 

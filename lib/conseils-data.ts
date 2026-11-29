@@ -49,9 +49,9 @@ export const CONSEILS_GUIDES: ConseilGuide[] = [
     keywords: [
       'débouchage canalisation qui paie locataire ou propriétaire',
       'wc bouché locataire ou propriétaire belgique',
-      'canalisation bouchée qui paie bruxelles wallonie',
-      'vidange fosse septique locataire ou propriétaire belgique',
-      'colonne commune bouchée syndic propriétaire',
+      'évier bouché locataire ou propriétaire',
+      'douche bouchée locataire ou propriétaire',
+      'regard ou égout bouché qui paye',
     ],
     categoryLabel: 'Droits & Bail Belgique (Bruxelles & Wallonie)',
     h1: 'Débouchage de canalisation : qui paie en Belgique, locataire ou propriétaire ?',
@@ -113,10 +113,16 @@ export const CONSEILS_GUIDES: ConseilGuide[] = [
           'Entretien d’usage à charge du locataire, si la fosse a été livrée vidangée à l’entrée.',
       },
       {
-        situation: 'Sterput de cave ou chambre de visite privative encrassé',
+        situation: 'Sterput de cave, regard extérieur ou chambre de visite privative encrassé',
         responsibleOrSafe: 'Partagé selon cause',
         explanation:
-          'Nettoyage de surface pour le locataire ; casse ou vice caché pour le propriétaire.',
+          'Nettoyage de surface pour le locataire ; casse, affaissement ou vice caché pour le propriétaire.',
+      },
+      {
+        situation: 'Évier de cuisine ou douche bouchée en cours de bail (graisses ou cheveux)',
+        responsibleOrSafe: 'Locataire',
+        explanation:
+          'Un évier ou une douche bouchée par des dépôts ménagers relève de l’entretien privatif courant.',
       },
     ],
     stepsHeading: 'Comment procéder pour ne pas payer à tort lors d’une urgence ?',
@@ -164,6 +170,16 @@ export const CONSEILS_GUIDES: ConseilGuide[] = [
         question: 'Qui paie la vidange de fosse septique en location en Wallonie ?',
         answer:
           'La vidange d’entretien de fosse septique est à la charge de l’occupant pendant le bail. Toutefois, si la fosse est pleine dès l’état des lieux d’entrée, les frais incombent au bailleur.',
+      },
+      {
+        question: 'Évier ou douche bouchée : qui paie entre locataire et propriétaire ?',
+        answer:
+          'En cours de bail, un évier bouché par les graisses ou une douche bouchée par les cheveux incombe au locataire. En revanche, si le bouchon provient d’une contre-pente ou d’un défaut constaté dès l’entrée, c’est au propriétaire de payer.',
+      },
+      {
+        question: 'Regard ou égout bouché : qui paye l’intervention en Belgique ?',
+        answer:
+          'Si le regard ou l’égout privatif est obstrué par un défaut structurel, des racines ou une colonne commune d’immeuble, le propriétaire ou le syndic règle la facture. Un simple encrassement de grille privative reste à charge de l’occupant.',
       },
       {
         question: 'Comment prouver qu’un vice caché est responsable du bouchon ?',
@@ -516,6 +532,339 @@ export const CONSEILS_GUIDES: ConseilGuide[] = [
       },
     ],
     relatedServiceSlugs: ['vidange-fosse-septique', 'debouchage-canalisation', 'curage-egouts'],
+  },
+  {
+    slug: 'wc-impossible-a-deboucher-que-faire',
+    metaTitle: 'WC Impossible à Déboucher ? Selles & Refoulement | Turbo',
+    metaDescription:
+      'Toilettes bouchées par des excréments, eau qui remonte ou WC impossible à déboucher ? Gestes sûrs, causes cachées et intervention dès 75 € en Belgique.',
+    keywords: [
+      'impossible de déboucher les toilettes',
+      'toilettes bouchées excréments',
+      'selles qui ne s’évacuent pas des toilettes',
+      'toilette bouchée eau qui remonte',
+      'dissoudre selles wc sans acide',
+    ],
+    categoryLabel: 'Urgence Sanitaire · WC & Chute',
+    h1: 'Impossible de déboucher vos toilettes (selles, eau qui remonte) : que faire ?',
+    heroLead:
+      'Lorsque les selles ne s’évacuent plus et que l’eau remonte dans la cuvette malgré la ventouse, le bouchon dépasse le simple siphon. Voici comment agir calmement sans inonder votre logement à Bruxelles ou en Wallonie.',
+    readingTime: '4 min de lecture',
+    updatedLabel: 'Mis à jour · Protocole d’urgence 2026',
+    introHeading: 'Pourquoi vos toilettes résistent-elles à la ventouse et aux produits ?',
+    introParagraphs: [
+      'Face à des toilettes bouchées par des excréments ou du papier compacté, le premier réflexe consiste souvent à actionner la chasse une deuxième fois. Malheureusement, cet apport d’eau supplémentaire fait monter le niveau jusqu’au bord de la cuvette.',
+      'Si plusieurs essais à la ventouse restent sans effet, l’obstruction se situe presque toujours au-delà du col de cygne, dans le coude à 90° ou sur la conduite principale en PVC ou en grès.',
+      'Dans les immeubles de Bruxelles et de Wallonie, une accumulation de lingettes dites biodégradables, un bloc désodorisant tombé ou un dépôt de tartre réduit le passage utile. Les produits pour dissoudre les matières dans un WC stagnant chauffent le conduit sans détruire un bouchon compact.',
+      'Plutôt que d’endommager l’émail ou le bâti-support d’un WC suspendu, nos techniciens interviennent avec une pompe à haute dépression ou une canne gainée dès 75 € HTVA avec garantie 5 ans.',
+    ],
+    comparisonHeading: 'Diagnostic rapide : où se situe le blocage de vos toilettes ?',
+    comparisonIntro:
+      'Observez le comportement de l’eau et des autres sanitaires pour identifier la gravité du bouchon.',
+    comparisonCol1: 'Symptôme constaté',
+    comparisonCol2: 'Localisation probable',
+    comparisonCol3: 'Solution adaptée et sécurisée',
+    comparisonRows: [
+      {
+        situation: 'Selles qui ne s’évacuent pas après une chasse copieuse',
+        responsibleOrSafe: 'Col de cygne',
+        explanation:
+          'Bouchon organique ou papier tassé à la sortie immédiate de la cuvette : une pompe à pression manuelle suffit souvent.',
+      },
+      {
+        situation: 'Eau qui remonte lentement puis descend après 15 minutes',
+        responsibleOrSafe: 'Coude d’évacuation',
+        explanation:
+          'Obstruction partielle de papier, tartre ou lingettes nécessitant un passage au furet gainé anti-rayures.',
+      },
+      {
+        situation: 'WC bouché et eau qui remonte dans la douche voisine',
+        responsibleOrSafe: 'Colonne ou égout',
+        explanation:
+          'Blocage sur la conduite collective ou la chambre de visite : seul un hydrocurage haute pression à 200 bars libère le conduit.',
+      },
+      {
+        situation: 'Toilettes qui se bouchent souvent malgré le furet',
+        responsibleOrSafe: 'Défaut structurel',
+        explanation:
+          'Contre-pente, tartre ancien ou fosse septique pleine exigeant une inspection caméra HD pour diagnostic.',
+      },
+    ],
+    stepsHeading: 'Les 4 bons réflexes quand un WC est impossible à déboucher',
+    stepsIntro:
+      'Suivez ces étapes simples pour sécuriser la salle de bain avant toute intervention mécanique.',
+    steps: [
+      {
+        step: '01',
+        title: 'Coupez le robinet d’arrêt et stoppez les chasses',
+        description:
+          'Fermez la petite vanne latérale du réservoir pour éviter qu’une nouvelle chasse ne fasse déborder la cuvette.',
+      },
+      {
+        step: '02',
+        title: 'Bannissez l’acide chlorhydrique et les cintres métalliques',
+        description:
+          'Les acides brûlent les joints d’étanchéité du bâti et provoquent des vapeurs irritantes, tandis que le métal raye la porcelaine.',
+      },
+      {
+        step: '03',
+        title: 'Testez une fois avec de l’eau chaude et du liquide vaisselle',
+        description:
+          'Un seau d’eau chaude à 60 °C avec savon lubrifie un bouchon mou récent, à condition que la cuvette ne soit pas déjà pleine à ras bord.',
+      },
+      {
+        step: '04',
+        title: 'Sollicitez un déboucheur équipé avant le dégât des eaux',
+        description:
+          'Demandez un devis gratuit par téléphone : un plombier déboucheur intervient en 30 minutes avec pompe pro ou hydrocureur.',
+      },
+    ],
+    legalOrSafetyBoxTitle: 'À retenir en cas d’urgence WC à Bruxelles et en Wallonie',
+    legalOrSafetyBoxPoints: [
+      'Ne mélangez jamais javel et acide dans une cuvette stagnante : le dégagement de chlore gazeux est dangereux.',
+      'Combien coûte un plombier pour déboucher les toilettes ? Chez Debouchage Turbo, le forfait démarre à 75 € HTVA (TVA 6 % si logement de plus de 10 ans).',
+      'Si vous êtes locataire et que l’eau remonte depuis la colonne commune, prévenez le bailleur ou le syndic et conservez la facture détaillée.',
+    ],
+    faqs: [
+      {
+        question: 'Comment dissoudre des selles ou du papier coincés dans un WC sans abîmer le PVC ?',
+        answer:
+          'Versez une bonne dose de liquide vaisselle suivie d’eau chaude non bouillante pour lubrifier le passage, puis laissez agir 20 minutes avant d’utiliser une ventouse adaptée aux WC.',
+      },
+      {
+        question: 'Pourquoi l’eau de mes toilettes remonte-t-elle quand j’utilise le lavabo ou la machine ?',
+        answer:
+          'Cette remontée prouve que le bouchon se trouve après le raccordement commun entre vos appareils et l’égout. Un curage haute pression jusqu’à la chambre de visite s’impose.',
+      },
+      {
+        question: 'Quel est le prix pour faire déboucher des toilettes par un professionnel ?',
+        answer:
+          'Un débouchage de WC classique par pompe à vide ou canne gainée démarre à 75 € HTVA avec tarif confirmé avant notre déplacement en Belgique.',
+      },
+    ],
+    relatedServiceSlugs: ['debouchage-wc', 'debouchage-canalisation', 'depannage-urgent'],
+  },
+  {
+    slug: 'sterput-chambre-de-visite-nettoyage-entretien',
+    metaTitle: 'Sterput & Chambre de Visite : Définition et Nettoyage | Turbo',
+    metaDescription:
+      'Qu’est-ce qu’un sterput extérieur (parfois écrit sterpute) ou une chambre de visite en Belgique ? Méthode pour nettoyer un sterput bouché dès 95 € HTVA.',
+    keywords: [
+      'sterput extérieur définition',
+      'nettoyer sterput bouché',
+      'sterpute belge',
+      'débouchage chambre de visite',
+      'curage avaloir et odeurs',
+    ],
+    categoryLabel: 'Lexique & Entretien Égouttage Belgique',
+    h1: 'Sterput extérieur et chambre de visite : définition, rôle et nettoyage complet',
+    heroLead:
+      'Typiquement belge, le sterput protège votre habitation contre les odeurs d’égout et les bouchons extérieurs. Découvrez comment identifier, nettoyer un sterput ou entretenir une chambre de visite sans casse.',
+    readingTime: '4 min de lecture',
+    updatedLabel: 'Référence Belgique · Bruxelles & Wallonie',
+    introHeading: 'Définition : qu’est-ce qu’un sterput et quelle différence avec une chambre de visite ?',
+    introParagraphs: [
+      'En Belgique, on appelle sterput (aussi écrit sterfput ou parfois orthographié sterpute dans les recherches courantes) un siphon de sol maçonné ou en PVC placé dans une cour, une allée, un garage ou une cave.',
+      'Sa fonction repose sur une cloche amovible qui plonge dans une réserve d’eau permanente. Cette garde hydraulique bloque efficacement les odeurs d’égout tout en captant le sable, les feuilles et les graisses avant le tuyau de rue.',
+      'De son côté, la chambre de visite est un regard technique étanche sans cloche, installé devant la façade ou dans le jardin pour inspecter et curer directement la conduite d’égouttage vers le collecteur communal.',
+      'Lorsqu’un sterput ou un avaloir déborde par temps d’orage ou lors d’une lessive, le curage haute pression garantit le rétablissement durable du débit avec devis clair dès 95 € HTVA.',
+    ],
+    comparisonHeading: 'Comparatif : Sterput extérieur vs Chambre de visite vs Avaloir',
+    comparisonIntro:
+      'Identifiez précisément l’équipement présent devant votre maison à Bruxelles ou en Wallonie.',
+    comparisonCol1: 'Équipement belge',
+    comparisonCol2: 'Présence d’odeurs si sec',
+    comparisonCol3: 'Rôle principal et fréquence d’entretien',
+    comparisonRows: [
+      {
+        situation: 'Sterput de cour ou sterput extérieur avec cloche',
+        responsibleOrSafe: 'Oui (garde d’eau)',
+        explanation:
+          'Recueille les eaux de pluie ou de sol tout en bloquant les gaz ; à vider manuellement tous les 6 à 12 mois.',
+      },
+      {
+        situation: 'Chambre de visite en façade ou jardin',
+        responsibleOrSafe: 'Non (couvercle étanche)',
+        explanation:
+          'Donne accès au collecteur principal pour hydrocurage et inspection caméra ; contrôle conseillé tous les 2 à 3 ans.',
+      },
+      {
+        situation: 'Avaloir de garage ou grille caniveau d’allée',
+        responsibleOrSafe: 'Selon siphon intégré',
+        explanation:
+          'Capte boues, graviers et eaux pluviales devant les portes de garage ; curage nécessaire avant l’automne.',
+      },
+      {
+        situation: 'Bac à graisse (dégraisseur) domestique ou Horeca',
+        responsibleOrSafe: 'Très fréquentes si plein',
+        explanation:
+          'Retient huiles et graisses figées ; vidange recommandée tous les 3 à 6 mois en Horeca et tous les 1 à 2 ans en maison.',
+      },
+    ],
+    stepsHeading: 'Comment nettoyer un sterput bouché en 4 étapes sans se tromper',
+    stepsIntro:
+      'Un entretien simple permet d’éviter la majorité des débordements dans votre cour ou sous-sol.',
+    steps: [
+      {
+        step: '01',
+        title: 'Soulevez la grille et retirez la cloche coupe-odeur',
+        description:
+          'Enfilez des gants épais, dégagez les feuilles mortes puis soulevez la cloche centrale pour accéder au fond de la cuve.',
+      },
+      {
+        step: '02',
+        title: 'Éliminez les boues et sédiments accumulés',
+        description:
+          'Retirez à l’aide d’une petite pelle ou d’un seau la couche de vase et de graisses durcies qui obstrue la sortie.',
+      },
+      {
+        step: '03',
+        title: 'Rincez la cuve et vérifiez l’écoulement vers la rue',
+        description:
+          'Faites couler un tuyau d’arrosage directement dans le conduit aval : si le niveau monte, le tuyau vers l’égout est bouché.',
+      },
+      {
+        step: '04',
+        title: 'Replacez la cloche et remplissez d’eau claire',
+        description:
+          'Remettez la cloche bien droite dans son logement et versez de l’eau propre pour rétablir le siphon anti-odeur.',
+      },
+    ],
+    legalOrSafetyBoxTitle: 'Points d’attention en copropriété et bail belge',
+    legalOrSafetyBoxPoints: [
+      'Un sterput sec après une canicule laisse remonter les odeurs d’égout : un simple seau d’eau claire suffit alors à réamorcer la cloche.',
+      'Si l’eau stagne même sans cloche, ne versez pas d’acide : demandez un hydrocurage haute pression jusqu’à la chambre de visite (garantie 5 ans).',
+      'En location, le nettoyage de surface du sterput revient à l’occupant, tandis qu’un affaissement de chambre de visite relève du propriétaire ou du syndic.',
+    ],
+    faqs: [
+      {
+        question: 'Pourquoi écrit-on parfois sterpute au lieu de sterput en Belgique ?',
+        answer:
+          'Le mot vient du néerlandais « sterfput » (puits perdu ou siphon de cour). En français de Belgique, l’orthographe officielle est sterput (ou sterfput), mais de nombreux habitants recherchent « sterpute » phonétiquement.',
+      },
+      {
+        question: 'Qui paye le débouchage d’un regard ou d’une chambre de visite en location ?',
+        answer:
+          'Le locataire assure le curage superficiel des grilles et cloches accessibles ; en revanche, une conduite cassée, des racines ou une colonne commune obstruée restent à charge du propriétaire.',
+      },
+      {
+        question: 'Quel est le prix d’un nettoyage professionnel de sterput ou chambre de visite ?',
+        answer:
+          'Chez Debouchage Turbo, le débouchage complet d’un sterput démarre à 95 € HTVA et l’hydrocurage d’une chambre de visite jusqu’à l’égout démarre à 120 € HTVA.',
+      },
+    ],
+    relatedServiceSlugs: ['debouchage-sterput', 'curage-egouts', 'inspection-camera'],
+  },
+  {
+    slug: 'deboucher-douche-baignoire-evier-vidange-lente',
+    metaTitle: 'Déboucher Douche, Baignoire & Évier Vidange Lente | Turbo',
+    metaDescription:
+      'Comment déboucher une baignoire rapidement, une douche à l’italienne ou un évier à vidange lente sans produit chimique ? Ventouse, siphon et solutions pro dès 75 €.',
+    keywords: [
+      'comment déboucher une baignoire rapidement',
+      'comment déboucher une douche',
+      'déboucher baignoire ventouse',
+      'nettoyer un évier à vidange lente',
+      'bouchon cheveux savon graisse',
+    ],
+    categoryLabel: 'Salle de Bain & Cuisine · Gestes Sûrs',
+    h1: 'Comment déboucher une douche, une baignoire ou un évier à vidange lente ?',
+    heroLead:
+      'Eau qui stagne aux chevilles dans la douche à l’italienne, baignoire sans trappe d’accès ou évier de cuisine à vidange lente ? Voici les techniques mécaniques efficaces qui préservent vos tuyaux PVC.',
+    readingTime: '4 min de lecture',
+    updatedLabel: 'Conseils pratiques · Zéro acide corrosif',
+    introHeading: 'Pourquoi l’eau ralentit-elle dans vos bondes et siphons de 40 mm ?',
+    introParagraphs: [
+      'Contrairement aux WC raccordés en 90 ou 110 mm, la douche, la baignoire et l’évier évacuent par des conduites étroites de 40 mm posées sous le receveur ou dans le mur.',
+      'Dans la salle de bain, les cheveux s’emmêlent autour de la grille et captent les graisses de savon pour créer un bouchon compact. En cuisine, les huiles de cuisson figent progressivement et provoquent un évier à vidange lente.',
+      'Sur une baignoire sans trappe de visite, démonter la vis centrale de la bonde est une erreur classique : le siphon se détache sous la cuve et provoque une fuite invisible.',
+      'L’action mécanique douce à la ventouse, le nettoyage ciblé du siphon ou un débouchage professionnel dès 75 € HTVA en Belgique assure un écoulement fluide et garanti 5 ans sans jamais brûler le PVC.',
+    ],
+    comparisonHeading: 'Quelle solution choisir selon l’appareil concerné ?',
+    comparisonIntro:
+      'Adaptez toujours le geste au type de bonde pour éviter tout déboîtement de siphon caché.',
+    comparisonCol1: 'Équipement concerné',
+    comparisonCol2: 'Erreur à éviter',
+    comparisonCol3: 'Méthode mécanique recommandée',
+    comparisonRows: [
+      {
+        situation: 'Baignoire classique ou sans trappe de visite',
+        responsibleOrSafe: 'Dévisser la bonde',
+        explanation:
+          'Obturez le trop-plein avec un linge humide puis pompez fermement à la ventouse pour créer un effet piston.',
+      },
+      {
+        situation: 'Douche à l’italienne avec caniveau extra-plat',
+        responsibleOrSafe: 'Soude caustique en gel',
+        explanation:
+          'Soulevez la réglette inox, retirez la cloche amovible et extrayez les cheveux à la main ou au petit crochet.',
+      },
+      {
+        situation: 'Évier de cuisine à vidange lente (graisses)',
+        responsibleOrSafe: 'Marc de café et huiles',
+        explanation:
+          'Démontez le siphon sous le meuble, nettoyez les joints et rincez ensuite à l’eau chaude savonneuse.',
+      },
+      {
+        situation: 'Évier avec broyeur alimentaire ou lave-vaisselle',
+        responsibleOrSafe: 'Objets durs / acide',
+        explanation:
+          'Coupez l’alimentation électrique avant contrôle du rotor et privilégiez le furet rotatif sur le raccord mural.',
+      },
+    ],
+    stepsHeading: 'Déboucher une baignoire ou douche rapidement à la ventouse en 4 étapes',
+    stepsIntro:
+      'Une ventouse bien utilisée crée une onde de pression hydraulique suffisante pour libérer le premier mètre de tuyau.',
+    steps: [
+      {
+        step: '01',
+        title: 'Retirez les cheveux visibles sur le panier de bonde',
+        description:
+          'Dégagez la grille supérieure sans jamais dévisser le corps complet d’une bonde scellée sous baignoire ou receveur.',
+      },
+      {
+        step: '02',
+        title: 'Bouchez hermétiquement le trop-plein avec un chiffon humide',
+        description:
+          'Sans obturer cette prise d’air haute, la pression de la ventouse s’échappe par le trop-plein et reste totalement inefficace.',
+      },
+      {
+        step: '03',
+        title: 'Pompez à la ventouse dans quelques centimètres d’eau',
+        description:
+          'Recouvrez la bonde sous un léger fond d’eau et effectuez dix mouvements vifs de haut en bas pour décoller l’amas.',
+      },
+      {
+        step: '04',
+        title: 'Rincez à l’eau chaude ou demandez un furet rotatif',
+        description:
+          'Si l’eau stagne encore après deux séries, le bouchon se situe plus loin dans la chape : appelez notre équipe au 02 899 04 17.',
+      },
+    ],
+    legalOrSafetyBoxTitle: 'Prévention et tarifs clairs à Bruxelles et en Wallonie',
+    legalOrSafetyBoxPoints: [
+      'Posez une grille fine anti-cheveux sur la bonde de douche : ce geste simple élimine la majorité des engorgements de salle de bain.',
+      'Pour un évier à vidange lente, essuyez vos poêles au papier absorbant avant lavage plutôt que de jeter les graisses dans la cuve.',
+      'Si l’eau remonte dans la douche quand le lave-linge ou le WC fonctionne, un déboucheur professionnel rétablit la colonne dès 75 € HTVA après devis gratuit.',
+    ],
+    faqs: [
+      {
+        question: 'Comment déboucher une baignoire rapidement quand on n’a pas de trappe de visite ?',
+        answer:
+          'Bouchez le trop-plein avec un chiffon mouillé, maintenez un fond d’eau sur la bonde et actionnez une ventouse par pressions sèches. Si le bouchon est plus loin dans le tuyau de 40 mm, un furet souple professionnel évite toute fuite sous tablier.',
+      },
+      {
+        question: 'Pourquoi mon évier a-t-il une vidange lente malgré un siphon propre ?',
+        answer:
+          'Les huiles et résidus savonneux figent plusieurs mètres après le siphon dans le mur. Un passage au furet électrique rotatif ou à la micro-buse haute pression décape toute la longueur.',
+      },
+      {
+        question: 'Quel est le prix pour déboucher une douche ou une baignoire en Belgique ?',
+        answer:
+          'Le forfait de base démarre à 75 € HTVA pour un siphon ou une bonde classique, et à 95 € HTVA pour une conduite encastrée sous douche à l’italienne.',
+      },
+    ],
+    relatedServiceSlugs: ['debouchage-baignoire-douche', 'debouchage-evier', 'debouchage-canalisation'],
   },
 ];
 

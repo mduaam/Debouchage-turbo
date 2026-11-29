@@ -17,7 +17,7 @@ export default function NotFound() {
             Page introuvable
           </h1>
           <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-            La page que vous recherchez n&apos;existe plus ou a été déplacée. Nos équipes interviennent 7j/7 à Bruxelles et en Wallonie.
+            La page que vous recherchez n&apos;existe plus ou a été déplacée. Nos équipes interviennent 7j/7 à Bruxelles et alentours (rayon 60 km).
           </p>
 
           <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">

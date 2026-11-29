@@ -6,13 +6,13 @@ import { Footer } from '@/components/Footer';
 import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/hydroheat-data';
 
 export const metadata: Metadata = {
-  title: 'À Propos | Debouchage Turbo – Experts en Plomberie & Débouchage en Belgique',
+  title: 'À Propos | Debouchage Turbo – Débouchage à Bruxelles et Alentours',
   description:
-    'Découvrez Debouchage Turbo : entreprise agréée leader en débouchage de canalisation, curage haute pression et inspection par caméra à Bruxelles et en Wallonie. 15 ans d’expérience, intervention en 30 min 7j/7.',
+    'Découvrez Debouchage Turbo : entreprise agréée en débouchage de canalisation, curage haute pression et caméra à Bruxelles et dans un rayon de 60 km. Intervention en ≤ 30 min 7j/7.',
   openGraph: {
-    title: 'À Propos | Debouchage Turbo – Experts en Plomberie & Débouchage en Belgique',
+    title: 'À Propos | Debouchage Turbo – Débouchage à Bruxelles et Alentours',
     description:
-      'Découvrez Debouchage Turbo : entreprise agréée leader en débouchage de canalisation, curage haute pression et inspection par caméra à Bruxelles et en Wallonie. 15 ans d’expérience, intervention en 30 min 7j/7.',
+      'Découvrez Debouchage Turbo : entreprise agréée en débouchage de canalisation, curage haute pression et caméra à Bruxelles et dans un rayon de 60 km. Intervention en ≤ 30 min 7j/7.',
     siteName: 'Debouchage Turbo',
     type: 'website',
     locale: 'fr_BE',
@@ -36,7 +36,7 @@ export default function AboutPage() {
               À Propos de <span className="text-[#ef232a]">Debouchage Turbo</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed">
-              Depuis plus de 15 ans, notre équipe d’artisans plombiers et déboucheurs qualifiés intervient 7j/7 et 24h/24 pour résoudre tous vos problèmes de canalisations à Bruxelles et dans toute la Wallonie.
+              Depuis plus de 15 ans, notre équipe d&apos;artisans plombiers et déboucheurs qualifiés intervient 7j/7 et 24h/24 pour résoudre tous vos problèmes de canalisations à Bruxelles et dans un rayon de 60 km alentour.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
               <a
@@ -68,7 +68,7 @@ export default function AboutPage() {
                 Intervention en 30 Minutes
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Grâce à notre flotte de véhicules répartis stratégiquement à Bruxelles et dans les grandes villes wallonnes (Liège, Namur, Charleroi, Mons, Wavre), nous arrivons chez vous en moins de 30 minutes en cas d’urgence.
+                Grâce à notre flotte de véhicules positionnés à Bruxelles et aux portes du Brabant (Waterloo, Wavre, Zaventem, Dilbeek, Namur), nous arrivons chez vous en moins de 30 minutes sur le secteur bruxellois.
               </p>
             </div>
 
@@ -89,10 +89,10 @@ export default function AboutPage() {
                 <MapPin className="w-6 h-6 text-[#dc141b]" />
               </div>
               <h3 className="font-display text-xl font-bold text-[#041e4d] mb-3">
-                Couverture 100% Belgique
+                Bruxelles &amp; Rayon de 60 km
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Présents dans les 19 communes de Bruxelles et couvrant plus de 64 localités en Wallonie (Brabant wallon, Hainaut, Namur, Liège, Luxembourg), aucun secteur ne nous échappe.
+                Présents dans les 19 communes de Bruxelles, le Brabant flamand (Rand), le Brabant wallon et les axes wallons proches, nous intervenons sur plus de 100 localités belges.
               </p>
             </div>
           </div>
@@ -174,7 +174,7 @@ export default function AboutPage() {
               Besoin d&apos;un dépannage urgent ou d&apos;un devis gratuit ?
             </h2>
             <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">
-              Nos techniciens sont en route près de chez vous à Bruxelles et en Wallonie. Contactez-nous dès maintenant pour une intervention immédiate.
+              Nos techniciens sont en route près de chez vous à Bruxelles et alentours (rayon 60 km). Contactez-nous dès maintenant pour une intervention immédiate.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <a

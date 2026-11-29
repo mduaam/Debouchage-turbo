@@ -31,7 +31,7 @@ export default function ContactPage() {
               Contactez <span className="text-[#ef232a]">Debouchage Turbo</span>
             </h1>
             <p className="text-sm sm:text-base text-slate-200 max-w-xl mx-auto leading-relaxed">
-              Une canalisation bouchée, un WC engorgé ou une urgence de plomberie ? Nos équipes se déplacent en moins de 30 minutes à Bruxelles et dans toute la Wallonie.
+              Une canalisation bouchée, un WC engorgé ou une cave inondée ? Nos équipes se déplacent en moins de 30 minutes à Bruxelles et dans un rayon de 60 km alentour.
             </p>
           </div>
         </section>
@@ -104,7 +104,7 @@ export default function ContactPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#15803d]" />
-                    <span>Wallonie (64+ localités)</span>
+                    <span>Rayon 60 km (Brabant &amp; alentours)</span>
                   </div>
                 </div>
               </div>
@@ -232,6 +232,9 @@ export default function ContactPage() {
                       <option value="evier">Évier / Douche / Baignoire</option>
                       <option value="egout">Égout principal / Colonne</option>
                       <option value="curage">Curage haute pression</option>
+                      <option value="pompage">Pompage d&apos;eau / cave inondée</option>
+                      <option value="syndic">Détartrage colonne immeuble syndic</option>
+                      <option value="vivaqua">Test d&apos;étanchéité / certificat Vivaqua</option>
                       <option value="camera">Inspection par caméra</option>
                       <option value="autre">Autre urgence plomberie</option>
                     </select>
@@ -270,7 +273,7 @@ export default function ContactPage() {
             Découvrez nos engagements et notre équipe
           </h3>
           <p className="text-sm text-slate-600 mt-2 max-w-xl mx-auto">
-            15 ans d&apos;expérience, garantie 5 ans et transparence tarifaire totale à Bruxelles et en Wallonie.
+            15 ans d&apos;expérience, garantie 5 ans et transparence tarifaire totale à Bruxelles et alentours (rayon 60 km).
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <Link

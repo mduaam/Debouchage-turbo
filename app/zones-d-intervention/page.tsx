@@ -21,22 +21,23 @@ import { BrusselsCoverageMap } from '@/components/BrusselsCoverageMap';
 const baseUrl = (process.env.APP_URL || 'https://debouchage-turbo.be').replace(/\/$/, '');
 
 export const metadata: Metadata = {
-  title: 'Zones d’Intervention Bruxelles & Wallonie | Debouchage Turbo',
+  title: 'Zones d’Intervention Bruxelles & Alentours (60 km) | Turbo',
   description:
-    'Débouchage de canalisation, WC et égouts dans les 19 communes de Bruxelles et les grandes villes de Wallonie (Namur, Liège, Charleroi, Mons, Wavre) 24/7.',
+    'Débouchage de canalisation dans les 19 communes de Bruxelles et un rayon de 60 km : Brabant wallon, Brabant flamand (Zaventem, Dilbeek, Vilvorde) et axes proches 24/7.',
   keywords: [
     'zones intervention débouchage bruxelles',
-    'débouchage canalisation wallonie',
-    'déboucheur brabant wallon hainaut liège namur',
+    'débouchage canalisation brabant wallon',
+    'débouchage canalisation brabant flamand',
+    'déboucheur zaventem dilbeek waterloo wavre',
     'dépannage plomberie 19 communes bruxelles',
   ],
   alternates: {
     canonical: `${baseUrl}/zones-d-intervention`,
   },
   openGraph: {
-    title: 'Zones d’Intervention Bruxelles & Wallonie | Debouchage Turbo',
+    title: 'Zones d’Intervention Bruxelles & Alentours (60 km) | Turbo',
     description:
-      'Camions hydrocureurs 24/7 dans les 19 communes de Bruxelles (dont Laeken) et 72 villes et entités majeures de Wallonie. Intervention rapide dès 75 € HTVA.',
+      `Camions hydrocureurs 24/7 dans les 19 communes de Bruxelles et ${ZONES_CITIES.length} localités desservies dans un rayon de 60 km. Intervention rapide dès 75 € HTVA.`,
     url: `${baseUrl}/zones-d-intervention`,
     siteName: 'Debouchage Turbo',
     type: 'website',
@@ -44,9 +45,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zones d’Intervention Bruxelles & Wallonie | Debouchage Turbo',
+    title: 'Zones d’Intervention Bruxelles & Alentours (60 km) | Turbo',
     description:
-      'Consultez nos secteurs couverts à Bruxelles et en Wallonie avec délai d’arrivée estimé et devis gratuit.',
+      'Consultez nos secteurs couverts à Bruxelles, en périphérie flamande, dans le Brabant wallon et sur les axes proches avec délai estimé.',
   },
 };
 
@@ -113,17 +114,17 @@ export default function ZonesHubPage() {
             <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-7">
                 <p className="text-xs sm:text-sm font-bold text-[#ef232a]">
-                  Flotte mobile 24/7 · Bruxelles &amp; Wallonie
+                  Flotte mobile 24/7 · Bruxelles &amp; Alentours (60 km)
                 </p>
 
                 <h1 className="font-display text-[28px] sm:text-[38px] lg:text-[42px] font-extrabold leading-[1.14] tracking-tight text-white mt-2 text-balance">
-                  Nos Zones d&apos;Intervention à Bruxelles et en Wallonie
+                  Nos Zones d&apos;Intervention à Bruxelles et Alentours
                 </h1>
 
                 <p className="text-sm sm:text-base text-slate-200 leading-relaxed mt-3.5 max-w-2xl">
-                  Nos techniciens en débouchage et curage haute pression sillonnent en permanence les{' '}
-                  <strong className="text-white">19 communes de Bruxelles-Capitale</strong> et l&apos;ensemble des{' '}
-                  <strong className="text-white">provinces wallonnes</strong> pour intervenir chez vous sans délai excessif.
+                  Nos camions hydrocureurs sillonnent en permanence les{' '}
+                  <strong className="text-white">19 communes de Bruxelles-Capitale</strong> et rayonnent dans un périmètre de{' '}
+                  <strong className="text-white">60 km alentour</strong> (Brabant wallon, périphérie flamande et axes wallons) sans frais de déplacement cachés.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 py-3.5 border-y border-white/10">
@@ -137,8 +138,8 @@ export default function ZonesHubPage() {
                   <div className="flex items-center gap-2.5">
                     <MapPin className="w-5 h-5 text-emerald-400 shrink-0" />
                     <div>
-                      <p className="text-[11px] text-slate-300">Couverture Wallonie</p>
-                      <p className="text-sm font-bold text-white tabular-nums">5 provinces 7j/7</p>
+                      <p className="text-[11px] text-slate-300">Rayon 60 km</p>
+                      <p className="text-sm font-bold text-white tabular-nums">Brabant &amp; axes proches</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2.5">
@@ -185,7 +186,7 @@ export default function ZonesHubPage() {
             <div className="max-w-2xl mb-7">
               <p className="text-xs sm:text-sm font-bold text-[#dc141b]">Annuaire des secteurs</p>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#041e4d] mt-1.5 text-balance">
-                Trouvez votre commune à Bruxelles ou votre ville en Wallonie
+                Trouvez votre commune à Bruxelles, en périphérie ou en Wallonie
               </h2>
               <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
                 Sélectionnez une province ou saisissez votre code postal pour consulter les délais d&apos;intervention, les spécificités locales du réseau et les coordonnées d&apos;urgence.
@@ -233,8 +234,8 @@ export default function ZonesHubPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  <strong className="text-[#041e4d]">Votre village wallon ne figure pas dans la liste ?</strong>{' '}
-                  Nos équipes basées à Wavre, Nivelles, Charleroi, Mons, Namur, Liège et Arlon desservent également toutes les communes avoisinantes sans surcoût caché.
+                  <strong className="text-[#041e4d]">Votre commune ne figure pas dans la liste ?</strong>{' '}
+                  Nos équipes basées à Bruxelles rayonnent dans un rayon de 60 km (Zaventem, Dilbeek, Waterloo, Wavre, Nivelles, Namur, Charleroi…) ainsi que vers nos autres pôles belges sans surcoût caché.
                 </p>
               </div>
               <a

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { BarChart3, CheckCircle2, AlertCircle, ChevronDown } from 'lucide-react';
 import type { ServiceSeoContent } from '@/lib/services-seo-data';
 import { analyzeServiceSeo } from '@/lib/seo-analyzer';
+import { useRecordPageLoad } from '@/lib/use-page-load-tracker';
 
 interface ServiceReadabilityAndLsiWidgetProps {
   seo: ServiceSeoContent;
@@ -12,6 +13,7 @@ interface ServiceReadabilityAndLsiWidgetProps {
 export function ServiceReadabilityAndLsiWidget({ seo }: ServiceReadabilityAndLsiWidgetProps) {
   const [expanded, setExpanded] = useState(true);
   const analysis = analyzeServiceSeo(seo);
+  useRecordPageLoad(`/services/${seo.slug}`);
 
   return (
     <section

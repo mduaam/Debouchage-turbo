@@ -62,7 +62,7 @@ export interface CityEnrichmentData {
 export interface BaseCityInput {
   slug: string;
   name: string;
-  region: 'Bruxelles-Capitale' | 'Wallonie';
+  region: 'Bruxelles-Capitale' | 'Brabant flamand' | 'Wallonie';
   province: ZoneProvince;
   postalCodes: string[];
   etaRange: string;
@@ -93,6 +93,15 @@ export const TIER_1_SLUGS = new Set<string>([
   'woluwe-saint-pierre',
   'auderghem',
   'watermael-boitsfort',
+  // Périphérie flamande (Brabant flamand ≤ 60 km)
+  'zaventem',
+  'vilvoorde',
+  'dilbeek',
+  'grimbergen',
+  'halle',
+  'tervuren',
+  'rhode-saint-genese',
+  'leuven',
   // Grands pôles wallons
   'waterloo',
   'wavre',
@@ -155,6 +164,20 @@ export const CITY_COORDINATES: Record<string, CityCoordinates> = {
   'woluwe-saint-pierre': { lat: 50.8286, lng: 4.4426 },
   auderghem: { lat: 50.8168, lng: 4.4272 },
   'watermael-boitsfort': { lat: 50.7985, lng: 4.4165 },
+  // Brabant flamand (Rand & axe ≤ 60 km)
+  zaventem: { lat: 50.8833, lng: 4.4667 },
+  vilvoorde: { lat: 50.9281, lng: 4.4294 },
+  dilbeek: { lat: 50.8482, lng: 4.2597 },
+  grimbergen: { lat: 50.934, lng: 4.372 },
+  halle: { lat: 50.7339, lng: 4.2345 },
+  tervuren: { lat: 50.8241, lng: 4.5137 },
+  'rhode-saint-genese': { lat: 50.7468, lng: 4.3547 },
+  overijse: { lat: 50.7745, lng: 4.5349 },
+  kraainem: { lat: 50.8617, lng: 4.4694 },
+  'wezembeek-oppem': { lat: 50.8396, lng: 4.4945 },
+  beersel: { lat: 50.766, lng: 4.3005 },
+  wemmel: { lat: 50.9086, lng: 4.3055 },
+  leuven: { lat: 50.8798, lng: 4.7005 },
   // Brabant wallon
   waterloo: { lat: 50.7147, lng: 4.3991 },
   wavre: { lat: 50.7172, lng: 4.6014 },
@@ -290,6 +313,12 @@ function getWaterAuthority(city: BaseCityInput): { name: string; note: string } 
       note: `À ${city.name}, la voirie publique dépend de Vivaqua, mais toute canalisation entre votre bâtiment et la chambre de visite de façade reste sous responsabilité privée.`,
     };
   }
+  if (city.province === 'Brabant flamand') {
+    return {
+      name: 'De Watergroep & Aquafin',
+      note: `Sur le territoire de ${city.name} (${city.postalCodes[0]}), l’alimentation et les collecteurs d’égouttage relèvent de De Watergroep, Farys ou Aquafin selon la commune ; toute conduite privative, sterput et chambre de visite avant la voirie reste à charge du propriétaire ou de l’occupant.`,
+    };
+  }
   if (city.province === 'Brabant wallon') {
     return {
       name: 'in BW & SWDE',
@@ -372,7 +401,9 @@ export function getCityEnrichment(city: BaseCityInput): CityEnrichmentData {
   const travelFeeNote =
     city.region === 'Bruxelles-Capitale'
       ? `Déplacement inclus dans le forfait annoncé pour les 19 communes bruxelloises (${city.name} ${mainCp}), sans supplément kilométrique.`
-      : `Déplacement transparent annoncé par téléphone avant le départ de notre unité mobile ${city.province} vers ${city.name} (${mainCp}).`;
+      : city.region === 'Brabant flamand'
+        ? `Déplacement inclus depuis notre pôle bruxellois vers ${city.name} (${mainCp}) via le Ring R0, sans supplément kilométrique imprévu.`
+        : `Déplacement transparent annoncé par téléphone avant le départ de notre unité mobile ${city.province} vers ${city.name} (${mainCp}).`;
 
   const vatNote =
     'TVA réduite à 6 % applicable pour toute habitation privée de plus de 10 ans en Belgique (21 % pour commerces/Horeca et bâti récent).';
@@ -458,7 +489,7 @@ export function getCityEnrichment(city: BaseCityInput): CityEnrichmentData {
       coordinates,
       waterAuthority: authority.name,
       waterAuthorityNote: authority.note,
-      pipeProfile: `Les villas et habitations arborées de ${city.name} (${districtList}) disposent fréquemment de longs raccordements privatifs enterrés sous allées vers la voirie.`,
+      pipeProfile: `Les villas et habitations arborées de ${city.name} (${districtList}) disposent fréquemment de longs raccordements privatifs enterrés sous allées vers le collecteur communal de la voirie. Ces conduites anciennes en grès ou fonte requièrent un diagnostic régulier avant engorgement.`,
       seasonalTrigger: `De septembre à novembre puis au printemps, la chute des feuilles et la poussée des racines d’arbres créent des bouchons tenaces dans les regards extérieurs et conduites en grès entre ${mainDistrict}, ${secondaryDistrict} et ${thirdDistrict}.`,
       accessAndPreventionNote: `Dans les quartiers résidentiels verts de ${city.name} (${mainCp} : ${districtList}), ${teamLabel} accède aux allées privatives avec buses coupe-racines et caméra localisatrice sans abîmer vos revêtements extérieurs. Un passage vidéo préventif tous les 2 à 3 ans sécurise les raccordements anciens entre votre parcelle et le réseau ${authority.name} avant toute fissure structurelle.`,
       travelFeeNote,
@@ -496,8 +527,8 @@ export function getCityEnrichment(city: BaseCityInput): CityEnrichmentData {
       coordinates,
       waterAuthority: authority.name,
       waterAuthorityNote: authority.note,
-      pipeProfile: `En zone de vallée et sur les coteaux autour de ${city.name} (${districtList}), les réseaux alternent fortes pentes et paliers plats propices au dépôt de sédiments, boues et calcaire.`,
-      seasonalTrigger: `Les épisodes pluvieux intenses sollicitent fortement les avaloirs et conduites entre ${mainDistrict} et ${thirdDistrict} (${mainCp}) ; sans clapet anti-retour entretenu, les caves et rez-de-chaussée bas risquent le refoulement.`,
+      pipeProfile: `En zone de vallée et sur les coteaux autour de ${city.name} (${districtList}), les réseaux alternent fortes pentes et paliers plats propices au dépôt de sédiments, boues et calcaire vers les collecteurs de voirie.`,
+      seasonalTrigger: `Les épisodes pluvieux intenses sollicitent fortement les avaloirs, sterputs et conduites entre ${mainDistrict}, ${secondaryDistrict} et ${thirdDistrict} (${mainCp}) ; sans clapet anti-retour entretenu, les caves et rez-de-chaussée bas risquent le refoulement.`,
       accessAndPreventionNote: `Nos camions hydrocureurs desservent rapidement les rues en pente comme les fonds de vallée de ${city.name} (${mainCp} : ${districtList}) grâce à ${teamLabel}. Après chaque épisode d’orage ou curage d’urgence, nous contrôlons la pente d’écoulement et la jonction avec le réseau ${authority.name} depuis vos chambres de visite.`,
       travelFeeNote,
       vatNote,
@@ -534,8 +565,8 @@ export function getCityEnrichment(city: BaseCityInput): CityEnrichmentData {
       coordinates,
       waterAuthority: authority.name,
       waterAuthorityNote: authority.note,
-      pipeProfile: `À ${city.name} et dans les entités de ${districtList}, une part importante du parc immobilier associe réseaux en pierre ou grès soumis à l’eau calcaire et systèmes d’épuration individuelle.`,
-      seasonalTrigger: `En période hivernale, les graisses figent plus vite dans les longs raccordements enterrés autour de ${secondaryDistrict} (${mainCp}), tandis que les fosses septiques saturées révèlent des odeurs dès les redoux humides.`,
+      pipeProfile: `À ${city.name} et dans les entités de ${districtList}, une part importante du parc immobilier associe réseaux en pierre ou grès soumis à l’eau calcaire et systèmes d’épuration individuelle raccordés en façade.`,
+      seasonalTrigger: `En période hivernale, les graisses figent plus vite dans les longs raccordements enterrés autour de ${mainDistrict} et ${secondaryDistrict} (${mainCp}), tandis que les fosses septiques saturées révèlent des odeurs dès les redoux humides.`,
       accessAndPreventionNote: `Pour couvrir les habitations isolées, fermettes et lotissements de ${city.name} (${mainCp} : ${districtList}), ${teamLabel} intervient avec flexibles grande longueur jusqu’à 70 mètres. Une vidange planifiée tous les 3 à 4 ans préserve votre champ d’épandage, garantit la conformité ${authority.name} et évite le colmatage du préfiltre.`,
       travelFeeNote,
       vatNote,
@@ -580,8 +611,8 @@ export function getCityEnrichment(city: BaseCityInput): CityEnrichmentData {
     localCaseStudy: {
       district: mainDistrict,
       title: `Détartrage haute pression et débouchage sanitaire à ${mainDistrict}`,
-      problem: `WC et évier bloqués simultanément dans une habitation mitoyenne de ${city.name} près de ${mainDistrict} (${mainCp}) suite à un colmatage calcaire sur la conduite commune.`,
-      solution: `Hydrocurage progressif jusqu’au collecteur principal, contrôle complet du bon écoulement des sanitaires à ${mainDistrict} et nettoyage de la chambre de visite avec garantie 5 ans sur ${city.name} (${mainCp}).`,
+      problem: `WC et évier bloqués simultanément dans une habitation mitoyenne de ${city.name} près de ${mainDistrict} (${mainCp}) suite à un colmatage calcaire et graisseux sur la conduite commune vers la rue.`,
+      solution: `Hydrocurage progressif jusqu’au collecteur principal, contrôle complet du bon écoulement des sanitaires à ${mainDistrict} et nettoyage complet de la chambre de visite extérieure avec garantie 5 ans sur ${city.name} (${mainCp}).`,
       duration: '35 min sur place',
       priceRange: '85 € – 135 € HTVA',
     },

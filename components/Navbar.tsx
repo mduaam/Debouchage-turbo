@@ -16,13 +16,13 @@ const FEATURED_ZONES = [
   { slug: 'schaerbeek', label: 'Schaerbeek (1030)' },
   { slug: 'uccle', label: 'Uccle (1180)' },
   { slug: 'anderlecht', label: 'Anderlecht (1070)' },
+  { slug: 'zaventem', label: 'Zaventem (1930)' },
+  { slug: 'dilbeek', label: 'Dilbeek (1700)' },
   { slug: 'waterloo', label: 'Waterloo (1410)' },
   { slug: 'wavre', label: 'Wavre (1300)' },
   { slug: 'ottignies-louvain-la-neuve', label: 'Ottignies-LLN (1348)' },
-  { slug: 'charleroi', label: 'Charleroi (6000)' },
-  { slug: 'mons', label: 'Mons (7000)' },
-  { slug: 'liege', label: 'Liège (4000)' },
   { slug: 'namur', label: 'Namur (5000)' },
+  { slug: 'charleroi', label: 'Charleroi (6000)' },
 ];
 
 export function Navbar({ onSelectCommune: _onSelectCommune }: NavbarProps) {
@@ -91,7 +91,7 @@ export function Navbar({ onSelectCommune: _onSelectCommune }: NavbarProps) {
                   className="w-full px-3 py-2 mb-2 rounded-lg bg-[#f1f5fb] hover:bg-[#e4ecf9] flex items-center justify-between gap-2 transition-colors"
                 >
                   <span className="text-xs font-bold text-[#041e4d]">
-                    Voir nos 11 services &amp; tarifs indicatifs
+                    Voir nos {SERVICES.length} services &amp; tarifs indicatifs
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#dc141b] shrink-0" />
                 </Link>
@@ -140,7 +140,7 @@ export function Navbar({ onSelectCommune: _onSelectCommune }: NavbarProps) {
                   className="w-full px-3 py-2 mb-1.5 rounded-lg bg-[#f1f5fb] hover:bg-[#e4ecf9] flex items-center justify-between gap-2 transition-colors"
                 >
                   <span className="text-xs font-bold text-[#041e4d]">
-                    Toutes nos zones (Bruxelles &amp; Wallonie)
+                    Toutes nos zones (Bruxelles &amp; Alentours)
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#dc141b] shrink-0" />
                 </Link>
@@ -292,7 +292,7 @@ export function Navbar({ onSelectCommune: _onSelectCommune }: NavbarProps) {
                   }}
                   className="w-full min-h-[40px] text-left px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-white bg-white/10 hover:bg-white/15 flex items-center justify-between"
                 >
-                  <span>Toutes nos zones (Bruxelles &amp; Wallonie)</span>
+                  <span>Toutes nos zones (Bruxelles &amp; Alentours)</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#ef232a] shrink-0" />
                 </Link>
                 <div className="grid grid-cols-2 gap-1">

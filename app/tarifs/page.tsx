@@ -22,26 +22,26 @@ import { TarifsInteractiveView } from '@/components/TarifsInteractiveView';
 const baseUrl = (process.env.APP_URL || 'https://debouchage-turbo.be').replace(/\/$/, '');
 
 export const metadata: Metadata = {
-  title: 'Tarifs Débouchage Canalisation Dès 75 € | Debouchage Turbo',
+  title: 'Tarifs Débouchage Bruxelles & Alentours Dès 75 € | Turbo',
   description:
-    'Prix transparents pour débouchage canalisation, WC (dès 75 €), sterput (dès 95 €), curage haute pression (dès 120 €), chemisage et fosse septique à Bruxelles, Liège, Mons et Wallonie.',
+    'Prix transparents à Bruxelles et rayon 60 km : débouchage WC dès 75 €, sterput dès 95 €, curage dès 120 €, pompage cave dès 135 €, détartrage syndic dès 190 € et test Vivaqua.',
   keywords: [
-    'débouchage canalisation prix',
-    'tarif plombier wc bouché',
-    'prix débouchage canalisation belgique',
+    'tarif débouchage bruxelles',
     'débouchage canalisation prix bruxelles',
-    'débouchage canalisation liège prix',
-    'prix débouchage canalisation mons',
-    'vidange fosse septique et bac à graisse prix',
-    'tarif hydrocurage bruxelles',
+    'tarif plombier wc bouché',
+    'prix débouchage haute pression',
+    'prix pompage cave inondée bruxelles',
+    'tarif détartrage colonne immeuble syndic',
+    'prix test étanchéité vivaqua',
+    'chemisage canalisation prix',
   ],
   alternates: {
     canonical: `${baseUrl}/tarifs`,
   },
   openGraph: {
-    title: 'Tarifs Débouchage Canalisation Dès 75 € | Debouchage Turbo',
+    title: 'Tarifs Débouchage Bruxelles & Alentours Dès 75 € | Turbo',
     description:
-      'Consultez nos forfaits transparents annoncés avant départ à Bruxelles et en Wallonie : débouchage WC dès 75 €, évier dès 75 €, hydrocurage dès 120 €.',
+      'Consultez nos forfaits transparents annoncés avant départ à Bruxelles et alentours (rayon 60 km) : débouchage WC dès 75 €, hydrocurage dès 120 €, pompage dès 135 €.',
     url: `${baseUrl}/tarifs`,
     siteName: 'Debouchage Turbo',
     type: 'website',
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tarifs Débouchage Canalisation Dès 75 € | Debouchage Turbo',
+    title: 'Tarifs Débouchage Bruxelles & Alentours Dès 75 € | Turbo',
     description:
-      'Forfaits clairs dès 75 € HTVA à Bruxelles et en Wallonie. Devis gratuit par téléphone et garantie 5 ans.',
+      'Forfaits clairs dès 75 € HTVA à Bruxelles et alentours (Brabant wallon & périphérie flamande). Devis gratuit et garantie 5 ans.',
   },
 };
 
@@ -101,7 +101,7 @@ export default function TarifsPage() {
   const offerCatalogJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
-    name: 'Grille tarifaire Debouchage Turbo — Bruxelles & Wallonie',
+    name: 'Grille tarifaire Debouchage Turbo — Bruxelles & Alentours (60 km)',
     itemListElement: TARIFF_ITEMS.map((item) => ({
       '@type': 'Offer',
       name: item.title,
@@ -162,7 +162,7 @@ export default function TarifsPage() {
                 </p>
 
                 <h1 className="font-display text-[28px] sm:text-[38px] lg:text-[42px] font-extrabold leading-[1.14] tracking-tight text-white mt-2 text-balance">
-                  Tarifs de Débouchage de Canalisation à Bruxelles et en Wallonie
+                  Tarifs de Débouchage à Bruxelles et Alentours
                 </h1>
 
                 <p className="text-sm sm:text-base text-slate-200 leading-relaxed mt-3.5 max-w-2xl">
@@ -276,10 +276,10 @@ export default function TarifsPage() {
                   Tarification locale · Déplacement inclus
                 </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#041e4d] mt-1.5 text-balance">
-                  Tarifs par ville à Bruxelles et en Wallonie
+                  Tarifs par secteur à Bruxelles et alentours
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 mt-2">
-                  Nos forfaits restent identiques et transparents dans les grandes agglomérations wallonnes et les 19 communes bruxelloises.
+                  Nos forfaits restent identiques et transparents dans les 19 communes bruxelloises, le Brabant wallon, la périphérie flamande et les villes proches (rayon 60 km).
                 </p>
               </div>
               <nav aria-label="Accès rapide par ville" className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs sm:text-sm font-bold text-[#041e4d]">

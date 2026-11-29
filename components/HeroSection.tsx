@@ -219,13 +219,13 @@ export function HeroSection({
 
             {/* Hero Headline */}
             <h1 className="font-display text-[28px] sm:text-[40px] lg:text-[46px] font-extrabold leading-[1.12] tracking-tight text-white mt-3.5 sm:mt-4 text-balance">
-              Débouchage de Canalisation à{' '}
-              <span className="text-[#ef232a]">Bruxelles</span> et en Wallonie
+              Débouchage Urgent à{' '}
+              <span className="text-[#ef232a]">Bruxelles</span> et Alentours
             </h1>
 
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed mt-3 max-w-xl">
-              Débouchage canalisation, WC, évier, sterput, curage haute pression et vidange de fosse septique{' '}
-              <strong className="text-white tabular-nums">dès 75 € HTVA</strong>. Intervention rapide avec tarif annoncé avant départ.
+              Débouchage canalisation, WC, évier, sterput, curage haute pression et pompage cave{' '}
+              <strong className="text-white tabular-nums">dès 75 € HTVA</strong> dans les 19 communes bruxelloises et un rayon de 60 km (Brabant wallon &amp; périphérie flamande).
             </p>
 
             {/* 3 Trust KPIs */}

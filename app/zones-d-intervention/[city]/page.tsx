@@ -46,6 +46,7 @@ const baseUrl = (process.env.APP_URL || 'https://debouchage-turbo.be').replace(/
 
 const PROVINCE_REVIEW_KEYWORDS: Record<string, string[]> = {
   'Bruxelles-Capitale': ['bruxelles', 'ixelles', 'uccle', 'schaerbeek', 'etterbeek', 'anderlecht'],
+  'Brabant flamand': ['uccle', 'ixelles', 'bruxelles', 'schaerbeek'],
   'Brabant wallon': ['waterloo', 'wavre', 'ixelles', 'uccle'],
   Hainaut: ['charleroi', 'mons'],
   Liège: ['liège', 'liege', 'namur'],
@@ -86,7 +87,7 @@ export async function generateMetadata({
 
   if (!city) {
     return {
-      title: 'Zones d’Intervention Bruxelles & Wallonie | Debouchage Turbo',
+      title: 'Zones d’Intervention Bruxelles & Alentours | Debouchage Turbo',
       alternates: {
         canonical: `${baseUrl}/zones-d-intervention`,
       },

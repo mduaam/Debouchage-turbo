@@ -9,6 +9,7 @@ import {
 
 export type ZoneProvince =
   | 'Bruxelles-Capitale'
+  | 'Brabant flamand'
   | 'Brabant wallon'
   | 'Hainaut'
   | 'Liège'
@@ -18,7 +19,7 @@ export type ZoneProvince =
 export interface BaseZoneCity {
   slug: string;
   name: string;
-  region: 'Bruxelles-Capitale' | 'Wallonie';
+  region: 'Bruxelles-Capitale' | 'Brabant flamand' | 'Wallonie';
   province: ZoneProvince;
   postalCodes: string[];
   etaRange: string;
@@ -52,6 +53,7 @@ export interface ZoneCity extends BaseZoneCity {
 export const PROVINCE_FILTERS: ('Toutes' | ZoneProvince)[] = [
   'Toutes',
   'Bruxelles-Capitale',
+  'Brabant flamand',
   'Brabant wallon',
   'Hainaut',
   'Liège',
@@ -347,6 +349,203 @@ const RAW_ZONES_CITIES: BaseZoneCity[] = [
     nearbySlugs: ['auderghem', 'uccle', 'ixelles'],
   },
 
+  // ===================== BRABANT FLAMAND / PÉRIPHÉRIE FLAMANDE ≤ 60 KM =====================
+  {
+    slug: 'zaventem',
+    name: 'Zaventem',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['1930', '1932', '1933'],
+    etaRange: '20–30 min',
+    activeTeams: 2,
+    districts: ['Zaventem Centre', 'Sint-Stevens-Woluwe', 'Nossegem', 'Sterrebeek', 'Zone Aéroport'],
+    housingProfile:
+      'Zones résidentielles à Sterrebeek et Nossegem, immeubles à appartements le long du Ring R0 et bâtiments tertiaires autour de Brussels Airport.',
+    localChallenge:
+      'Hydrocurage haute pression des bacs à graisse, colonnes collectives et séparateurs d’hydrocarbures ou sterputs de voirie privée.',
+    nearbySlugs: ['kraainem', 'evere', 'woluwe-saint-lambert'],
+  },
+  {
+    slug: 'vilvoorde',
+    name: 'Vilvoorde',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['1800'],
+    etaRange: '20–30 min',
+    activeTeams: 2,
+    districts: ['Centre Vilvorde', 'Koningslo', 'Peutie', 'Houtem', 'Quartier Canal'],
+    housingProfile:
+      'Maisons de rangée du centre-ville (Vilvorde), nouveaux quartiers le long du canal et lotissements familiaux à Koningslo ou Peutie.',
+    localChallenge:
+      'Détartrage de conduites anciennes en grès ou fonte, curage de chambres de visite et protection contre les remontées en zone basse.',
+    nearbySlugs: ['grimbergen', 'bruxelles', 'evere'],
+  },
+  {
+    slug: 'dilbeek',
+    name: 'Dilbeek',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['1700', '1701', '1702', '1703'],
+    etaRange: '18–28 min',
+    activeTeams: 2,
+    districts: ['Dilbeek Centre', 'Groot-Bijgaarden', 'Itterbeek', 'Schepdaal', 'Sint-Ulriks-Kapelle'],
+    housingProfile:
+      'Villas quatre façades, fermettes rénovées et quartiers résidentiels à Groot-Bijgaarden et Itterbeek dans la proche périphérie ouest.',
+    localChallenge:
+      'Longs raccordements privatifs vers l’égout public, coupe-racines hydraulique et vidange de fosses septiques en secteurs ruraux.',
+    nearbySlugs: ['anderlecht', 'berchem-sainte-agathe', 'molenbeek-saint-jean'],
+  },
+  {
+    slug: 'grimbergen',
+    name: 'Grimbergen',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['1850', '1851', '1852', '1853'],
+    etaRange: '20–30 min',
+    activeTeams: 1,
+    districts: ['Grimbergen Centre', 'Strombeek-Bever', 'Humbeek', 'Beigem', 'Borght'],
+    housingProfile:
+      'Habitations familiales à Strombeek-Bever proche du Heysel, villas arborées et maisons rurales vers Humbeek et Beigem.',
+    localChallenge:
+      'Engorgement de sterputs extérieurs, racines dans les conduites enterrées et entretien périodique de fosses septiques et citernes.',
+    nearbySlugs: ['vilvoorde', 'wemmel', 'laeken'],
+  },
+  {
+    slug: 'halle',
+    name: 'Halle',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['1500', '1501', '1502'],
+    etaRange: '25–35 min',
+    activeTeams: 1,
+    districts: ['Halle Centre', 'Buizingen', 'Lembeek', 'Essenbeek', 'Sinte-Rochus'],
+    housingProfile:
+      'Maisons mitoyennes du centre historique (Hal), quartiers pavés le long de la Senne et maisons quatre façades à Buizingen et Lembeek.',
+    localChallenge:
+      'Débouchage d’égouts après fortes pluies en vallée de la Senne, pose de clapets anti-retour et détartrage de colonnes sanitaires.',
+    nearbySlugs: ['beersel', 'tubize', 'anderlecht'],
+  },
+  {
+    slug: 'tervuren',
+    name: 'Tervuren',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['3080'],
+    etaRange: '20–30 min',
+    activeTeams: 1,
+    districts: ['Tervuren Centre', 'Vossem', 'Duisburg', 'Moorsel', 'Vier Armen'],
+    housingProfile:
+      'Villas résidentielles en bordure de la Forêt de Soignes et habitations villageoises à Vossem, Duisburg et Moorsel.',
+    localChallenge:
+      'Infiltration de racines sous allées privatives, curage haute pression sans dégâts et inspection caméra HD avec repérage par sonde.',
+    nearbySlugs: ['wezembeek-oppem', 'overijse', 'woluwe-saint-pierre'],
+  },
+  {
+    slug: 'rhode-saint-genese',
+    name: 'Rhode-Saint-Genèse',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['1640'],
+    etaRange: '20–30 min',
+    activeTeams: 2,
+    districts: ['Grande Espinette', 'Petite Espinette', 'De Hoek', 'Middenhut', 'Centre'],
+    housingProfile:
+      'Villas sur grands terrains boisés (Sint-Genesius-Rode) le long de l’axe Uccle–Waterloo et habitations familiales près du centre.',
+    localChallenge:
+      'Conduites enterrées de grande longueur, bouchons de graisse ou de racines et vidange de fosses septiques en zone verte.',
+    nearbySlugs: ['uccle', 'waterloo', 'beersel'],
+  },
+  {
+    slug: 'overijse',
+    name: 'Overijse',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['3090'],
+    etaRange: '25–35 min',
+    activeTeams: 1,
+    districts: ['Overijse Centre', 'Jezus-Eik', 'Maleizen', 'Eizer', 'Terlanen'],
+    housingProfile:
+      'Villas résidentielles autour de Jezus-Eik et Maleizen le long de la E411 ainsi que propriétés rurales en pente.',
+    localChallenge:
+      'Curage haute pression de raccordements en pente, entretien de bacs à graisse et inspection vidéo pré-achat.',
+    nearbySlugs: ['tervuren', 'auderghem', 'rixensart'],
+  },
+  {
+    slug: 'kraainem',
+    name: 'Kraainem',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['1950'],
+    etaRange: '18–25 min',
+    activeTeams: 1,
+    districts: ['Quartier Stockel', 'Crainhem Centre', 'Quatre-Bras', 'Patronage'],
+    housingProfile:
+      'Maisons familiales, villas jumelées et immeubles résidentiels en continuité directe avec Woluwe-Saint-Lambert et Stockel.',
+    localChallenge:
+      'Débouchage de WC suspendus, éviers de cuisine, sterputs de cour et diagnostic par caméra sans ouvrir la terrasse.',
+    nearbySlugs: ['woluwe-saint-lambert', 'wezembeek-oppem', 'zaventem'],
+  },
+  {
+    slug: 'wezembeek-oppem',
+    name: 'Wezembeek-Oppem',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['1970'],
+    etaRange: '18–25 min',
+    activeTeams: 1,
+    districts: ['Oppem', 'Wezembeek Centre', 'Ban-Eik', 'Quatre-Bras'],
+    housingProfile:
+      'Quartiers résidentiels calmes, villas familiales et résidences proches de Tervuren et Woluwe-Saint-Pierre.',
+    localChallenge:
+      'Détartrage de conduites privatives, nettoyage de chambres de visite et prévention contre les refoulements d’orage.',
+    nearbySlugs: ['kraainem', 'tervuren', 'woluwe-saint-pierre'],
+  },
+  {
+    slug: 'beersel',
+    name: 'Beersel',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['1650', '1651', '1652', '1653', '1654'],
+    etaRange: '22–32 min',
+    activeTeams: 1,
+    districts: ['Beersel', 'Lot', 'Alsemberg', 'Dworp', 'Huizingen'],
+    housingProfile:
+      'Habitations familiales en flanc de colline à Alsemberg et Dworp, maisons de rangée à Lot et zones industrielles.',
+    localChallenge:
+      'Gestion des eaux pluviales et sterputs en fond de vallée, hydrocurage 200 bars et vidange de fosses à Dworp.',
+    nearbySlugs: ['rhode-saint-genese', 'halle', 'uccle'],
+  },
+  {
+    slug: 'wemmel',
+    name: 'Wemmel',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['1780'],
+    etaRange: '18–25 min',
+    activeTeams: 1,
+    districts: ['Wemmel Centre', 'Markt', 'Maalbeek', 'Frontière Jette'],
+    housingProfile:
+      'Maisons bel-étage, villas résidentielles et petits immeubles en bordure immédiate de Jette et du Heysel.',
+    localChallenge:
+      'Débouchage sanitaire rapide (WC, évier, douche) et curage haute pression des raccordements avant le Ring R0.',
+    nearbySlugs: ['jette', 'grimbergen', 'ganshoren'],
+  },
+  {
+    slug: 'leuven',
+    name: 'Leuven',
+    region: 'Brabant flamand',
+    province: 'Brabant flamand',
+    postalCodes: ['3000', '3001', '3010', '3012', '3018'],
+    etaRange: '30–40 min',
+    activeTeams: 2,
+    districts: ['Leuven Centre', 'Heverlee', 'Kessel-Lo', 'Wilsele', 'Wijgmaal'],
+    housingProfile:
+      'Kots étudiants du centre historique (Louvain), immeubles universitaires à Heverlee et habitations familiales à Kessel-Lo.',
+    localChallenge:
+      'Débouchage express de sanitaires collectifs, colonnes d’immeubles, bacs à graisse Horeca et chambres de visite.',
+    nearbySlugs: ['zaventem', 'tervuren', 'wavre'],
+  },
+
   // ===================== BRABANT WALLON (10 VILLES) =====================
   {
     slug: 'waterloo',
@@ -600,9 +799,9 @@ const RAW_ZONES_CITIES: BaseZoneCity[] = [
     activeTeams: 2,
     districts: ['Centre', 'Houdeng-Goegnies', 'Strépy-Bracquegnies', 'Maurage', 'Besonrieux'],
     housingProfile:
-      'Maisons de rangée traditionnelles du Centre, cités ouvrières rénovées et lotissements familiaux.',
+      'Maisons de rangée traditionnelles du Centre autour de La Louvière, cités ouvrières rénovées vers Houdeng-Goegnies et Maurage, ainsi que lotissements familiaux à Strépy-Bracquegnies et Besonrieux.',
     localChallenge:
-      'Conduites communes entre habitations mitoyennes, bouchons de graisse/calcaire et réparations de siphons ou tuyaux fissurés.',
+      'Conduites communes anciennes en grès entre habitations mitoyennes, bouchons de graisse ou de calcaire dans les colonnes de cuisine et réparations de siphons, sterputs ou tuyaux fissurés.',
     nearbySlugs: ['mons', 'charleroi', 'braine-le-comte'],
   },
   {
@@ -660,9 +859,9 @@ const RAW_ZONES_CITIES: BaseZoneCity[] = [
     activeTeams: 1,
     districts: ['Centre', 'Hennuyères', 'Henripont', 'Ronquières', 'Steenkerque'],
     housingProfile:
-      'Maisons familiales de centre-bourg et habitations rurales réparties entre Ronquières et Steenkerque.',
+      'Maisons familiales urbaines de Braine-le-Comte Centre, fermettes et habitations rurales verdoyantes réparties vers Hennuyères, Henripont, Ronquières et Steenkerque.',
     localChallenge:
-      'Vidange de fosses septiques, dégorgement de canalisations obstruées et débouchage d’éviers.',
+      'Vidange agréée de fosses septiques et bacs à graisse, curage haute pression de canalisations obstruées, inspection caméra et débouchage rapide d’éviers ou toilettes.',
     nearbySlugs: ['tubize', 'nivelles', 'la-louviere'],
   },
   {
@@ -1506,7 +1705,7 @@ export function getCityMetaDescription(city: ZoneCity): string {
 
 export function getCityDirectSummary(city: ZoneCity): string {
   const sectors = city.districts.slice(0, 3).join(', ');
-  return `À ${city.name} (${city.postalCodes.join(', ')}), votre plombier déboucheur agréé Debouchage Turbo intervient en ${city.etaRange} 24h/24, dimanches et jours fériés inclus (${sectors}). Tarifs annoncés dès 75 € HTVA après devis gratuit, avec TVA à 6 % (logement de plus de 10 ans), hydrocurage à 200 bars, inspection caméra HD et coordination avec ${city.waterAuthority}.`;
+  return `À ${city.name} (${city.postalCodes.join(', ')}), votre plombier déboucheur près de chez vous intervient en urgence en ${city.etaRange} 24h/24, dimanches et jours fériés inclus (${sectors}). Tarifs annoncés dès 75 € HTVA après devis gratuit, avec TVA à 6 %, curage de canalisation à 200 bars, inspection caméra HD et coordination avec ${city.waterAuthority}.`;
 }
 
 export interface CityServiceHighlight {
@@ -1576,6 +1775,21 @@ export function getCityServiceSections(city: ZoneCity): CityServiceHighlight[] {
       heading: `Pose de clapet anti-retour et réparations à ${city.name}`,
       description: `Sécurisation de vos caves et sous-sols à ${city.name} contre les refoulements du réseau ${city.waterAuthority} et remplacement durable de siphons ou tronçons fissurés.`,
     },
+    'pompage-eau-inondation-cave': {
+      slug: 'pompage-eau-inondation-cave',
+      heading: `Pompage d’eau et cave inondée à ${city.name}`,
+      description: `Pompage rapide d’eaux claires ou usées en cave, garage et sous-sol à ${city.name} (${cp}) suivi du curage du sterput et de l’égouttage pour éviter toute récidive.`,
+    },
+    'detartrage-colonne-syndic': {
+      slug: 'detartrage-colonne-syndic',
+      heading: `Détartrage de colonne d’immeuble et contrat syndic à ${city.name}`,
+      description: `Fraisage par chaînes rotatives et hydrocurage des colonnes communes en copropriété (ACP) à ${city.name} (${cp}) avec rapport technique pour le syndic.`,
+    },
+    'test-etancheite-vivaqua': {
+      slug: 'test-etancheite-vivaqua',
+      heading: `Test d’étanchéité et contrôle raccordement égout à ${city.name}`,
+      description: `Test de mise en pression, épreuve fumigène et dossier de conformité de votre raccordement d’égout à ${city.name} (${cp}) avant réception, vente ou contrôle communal.`,
+    },
   };
 
   const uniqueSlugs = Array.from(new Set(city.priorityServiceSlugs));
@@ -1591,16 +1805,16 @@ export function getCityFaqs(city: ZoneCity) {
 
   const baseFaqs = [
     {
-      question: `Quel est votre délai d'intervention réel à ${city.name} (${cp}), même le dimanche ?`,
-      answer: `Notre société de débouchage arrive en moyenne en ${city.etaRange} à ${city.name} (${sectors}), 24h/24, de nuit, le dimanche et les jours fériés. Grâce à ${city.activeTeams} ${city.activeTeams > 1 ? 'véhicules mobilisables' : 'véhicule mobilisable'} dans le secteur ${city.province}, vous recevez un délai précis dès votre appel au 02 899 04 17.`,
+      question: `Quel est votre délai d'intervention en urgence à ${city.name} (${cp}), même le dimanche ?`,
+      answer: `Notre société de débouchage près de chez vous arrive en moyenne en ${city.etaRange} à ${city.name} (${sectors}), 24h/24, de nuit, le dimanche et les jours fériés. Grâce à ${city.activeTeams} ${city.activeTeams > 1 ? 'véhicules mobilisables' : 'véhicule mobilisable'} dans le secteur ${city.province}, vous recevez un délai précis dès votre appel au 02 899 04 17.`,
     },
     {
       question: `Quels sont vos tarifs, devis gratuit et TVA pour une toilette bouchée ou un sterput à ${city.name} ?`,
-      answer: `Après devis gratuit par téléphone, le débouchage sanitaire (toilette bouchée, WC, évier, douche) démarre à 75 € HTVA, le nettoyage de sterput (sterfput) à 95 € HTVA et l'hydrocurage complet à 120 € HTVA. ${city.travelFeeNote} Pour les logements privés de plus de 10 ans à ${city.name}, la TVA réduite à 6 % s'applique directement.`,
+      answer: `Après devis gratuit par téléphone, le débouchage sanitaire (toilette bouchée, WC, évier, douche) démarre à 75 € HTVA, le nettoyage de sterput (sterfput) à 95 € HTVA et le curage de canalisation à 120 € HTVA. ${city.travelFeeNote} Pour les logements privés de plus de 10 ans à ${city.name}, la TVA réduite à 6 % s'applique directement.`,
     },
     {
       question: `Odeur d'égout ou refoulement à ${city.name} : réseau ${city.waterAuthority} ou installation privée ?`,
-      answer: `${city.waterAuthorityNote} En cas de glouglous dans les tuyaux, de mauvaise odeur ou d'eau qui remonte, notre caméra d'inspection localise le défaut dans la chambre de visite ou le regard d'égout avant toute démarche.`,
+      answer: `${city.waterAuthorityNote} En cas de glouglous dans les tuyaux, de mauvaise odeur ou d'eau qui remonte, notre inspection caméra localise le défaut dans la chambre de visite ou le regard d'égout avant toute démarche.`,
     },
     {
       question: isSepticZone

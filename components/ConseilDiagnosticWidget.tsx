@@ -26,6 +26,15 @@ export function ConseilDiagnosticWidget({ slug }: ConseilDiagnosticWidgetProps) 
   if (slug === 'comment-savoir-si-fosse-septique-est-pleine') {
     return <FosseDiagnosticChecker />;
   }
+  if (slug === 'wc-impossible-a-deboucher-que-faire') {
+    return <WcBlockedChecker />;
+  }
+  if (slug === 'sterput-chambre-de-visite-nettoyage-entretien') {
+    return <SterputDiagnosticChecker />;
+  }
+  if (slug === 'deboucher-douche-baignoire-evier-vidange-lente') {
+    return <ShowerBathSlowChecker />;
+  }
   return <NaturalVsAcidChecker />;
 }
 
@@ -592,6 +601,321 @@ function FosseDiagnosticChecker() {
           >
             <Phone className="w-4 h-4 shrink-0" />
             <span>Devis vidange : {PHONE_DISPLAY}</span>
+          </a>
+          <Link
+            href={current.ctaHref}
+            className="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-[#041e4d] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg border border-slate-200 transition-colors"
+          >
+            <span>{current.ctaText}</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#dc141b]" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WcBlockedChecker() {
+  const [wcState, setWcState] = useState<'selles' | 'ventouse' | 'remonte' | 'recurrent'>('selles');
+
+  const adviceMap = {
+    selles: {
+      badge: 'Bouchon col de cygne',
+      title: 'Ne tirez plus la chasse — lubrifiez puis pompez doucement',
+      description:
+        'Un amas de selles ou de papier bloque la sortie immédiate. Ajoutez du liquide vaisselle avec de l’eau chaude non bouillante et laissez agir 20 minutes avant d’utiliser la ventouse.',
+      ctaText: 'Débouchage WC dès 75 € HTVA',
+      ctaHref: '/services/debouchage-wc',
+    },
+    ventouse: {
+      badge: 'Bouchon hors d’atteinte manuelle',
+      title: 'La canne gainée ou pompe haute dépression s’impose',
+      description:
+        'Si plusieurs passages à la ventouse échouent, le bouchon dépasse le siphon dans le coude à 90°. Évitez l’acide et les cintres métalliques qui rayent l’émail.',
+      ctaText: 'Intervention WC sans rayure',
+      ctaHref: '/services/debouchage-wc',
+    },
+    remonte: {
+      badge: 'Obstruction sur colonne commune',
+      title: 'Hydrocurage haute pression jusqu’à la chambre de visite',
+      description:
+        'L’eau qui remonte dans la douche ou le lavabo voisin signale un blocage sur la conduite principale. Un camion hydrocureur libère tout le collecteur.',
+      ctaText: 'Dépannage urgent 24/7',
+      ctaHref: '/services/depannage-urgent',
+    },
+    recurrent: {
+      badge: 'Soupçon de défaut structurel',
+      title: 'Contrôle par caméra HD recommandé après dégorgement',
+      description:
+        'Des WC qui se bouchent souvent révèlent parfois une contre-pente, un joint déboîté ou une fosse septique pleine en Wallonie.',
+      ctaText: 'Inspection caméra canalisation',
+      ctaHref: '/services/inspection-camera',
+    },
+  };
+
+  const current = adviceMap[wcState];
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-[#f8fafd] p-6 shadow-xs">
+      <div className="flex items-center gap-2">
+        <AlertTriangle className="w-5 h-5 text-[#dc141b]" />
+        <h3 className="font-display text-lg font-bold text-[#041e4d]">
+          Diagnostic WC bouché : que faire maintenant ?
+        </h3>
+      </div>
+      <p className="text-xs text-slate-600 mt-1">
+        Sélectionnez le comportement observé dans votre cuvette pour connaître le bon réflexe.
+      </p>
+
+      <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {[
+          { id: 'selles', label: 'Selles / papier bloqués après une chasse' },
+          { id: 'ventouse', label: 'Impossible à déboucher à la ventouse' },
+          { id: 'remonte', label: 'L’eau remonte dans la douche ou l’évier' },
+          { id: 'recurrent', label: 'Mes toilettes se bouchent très souvent' },
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setWcState(item.id as typeof wcState)}
+            className={`text-left p-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+              wcState === item.id
+                ? 'bg-[#041e4d] text-white border-[#041e4d]'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-[#041e4d]/40'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-5 rounded-xl p-4 border bg-amber-50 border-amber-200 text-amber-950">
+        <div className="flex items-start gap-2.5">
+          <CheckCircle2 className="w-5 h-5 text-[#dc141b] shrink-0 mt-0.5" />
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wide">{current.badge}</p>
+            <p className="font-display text-base font-extrabold mt-0.5">{current.title}</p>
+            <p className="text-xs sm:text-sm opacity-90 mt-1 leading-relaxed">{current.description}</p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-col sm:flex-row gap-2.5">
+          <a
+            href={PHONE_HREF}
+            className="inline-flex items-center justify-center gap-2 bg-[#dc141b] hover:bg-[#b91016] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-colors tabular-nums"
+          >
+            <Phone className="w-4 h-4 shrink-0" />
+            <span>Urgence WC : {PHONE_DISPLAY}</span>
+          </a>
+          <Link
+            href={current.ctaHref}
+            className="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-[#041e4d] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg border border-slate-200 transition-colors"
+          >
+            <span>{current.ctaText}</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#dc141b]" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SterputDiagnosticChecker() {
+  const [issue, setIssue] = useState<'odeur' | 'deborde' | 'graisse' | 'chambre'>('odeur');
+
+  const adviceMap = {
+    odeur: {
+      badge: 'Cloche désamorcée ou sèche',
+      title: 'Remettez la cloche droite et remplissez d’eau claire',
+      description:
+        'Lorsque le niveau d’eau baisse dans le sterput par temps sec, les gaz d’égout remontent dans la cour ou la cave. Un seau d’eau rétablit la barrière anti-odeur.',
+      ctaText: 'Nettoyage sterput dès 95 € HTVA',
+      ctaHref: '/services/debouchage-sterput',
+    },
+    deborde: {
+      badge: 'Sortie vers la voirie bouchée',
+      title: 'Hydrocurage haute pression jusqu’au collecteur communal',
+      description:
+        'Si l’eau déborde par la grille même après avoir retiré la cloche et les boues de surface, le tuyau entre votre sterput et la rue est obstrué.',
+      ctaText: 'Débouchage sterput & avaloir',
+      ctaHref: '/services/debouchage-sterput',
+    },
+    graisse: {
+      badge: 'Dépôt huileux & Horeca',
+      title: 'Pompage et dégraissage complet du bac à graisse',
+      description:
+        'Les croûtes de graisses figées durcissent rapidement dans les regards de cuisine. Un pompage périodique évite tout refoulement en cuisine.',
+      ctaText: 'Voir les tarifs bac à graisse',
+      ctaHref: '/tarifs',
+    },
+    chambre: {
+      badge: 'Regard de façade / jardin saturé',
+      title: 'Curage de chambre de visite et contrôle caméra',
+      description:
+        'Une chambre de visite pleine d’eau signale un blocage vers l’égout public ou une intrusion de racines nécessitant un hydrocurage 200 bars.',
+      ctaText: 'Curage égouts haute pression',
+      ctaHref: '/services/curage-egouts',
+    },
+  };
+
+  const current = adviceMap[issue];
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-[#f8fafd] p-6 shadow-xs">
+      <div className="flex items-center gap-2">
+        <ShieldCheck className="w-5 h-5 text-[#041e4d]" />
+        <h3 className="font-display text-lg font-bold text-[#041e4d]">
+          Diagnostic Sterput &amp; Chambre de visite
+        </h3>
+      </div>
+      <p className="text-xs text-slate-600 mt-1">
+        Identifiez si un simple nettoyage manuel suffit ou si un hydrocurage s’impose.
+      </p>
+
+      <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {[
+          { id: 'odeur', label: 'Mauvaise odeur d’égout près du sterput' },
+          { id: 'deborde', label: 'Eau qui déborde dans la cour ou cave' },
+          { id: 'graisse', label: 'Croûte de graisses ou bac dégraisseur' },
+          { id: 'chambre', label: 'Chambre de visite remplie d’eau' },
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setIssue(item.id as typeof issue)}
+            className={`text-left p-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+              issue === item.id
+                ? 'bg-[#041e4d] text-white border-[#041e4d]'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-[#041e4d]/40'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-5 rounded-xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950">
+        <div className="flex items-start gap-2.5">
+          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wide">{current.badge}</p>
+            <p className="font-display text-base font-extrabold mt-0.5">{current.title}</p>
+            <p className="text-xs sm:text-sm opacity-90 mt-1 leading-relaxed">{current.description}</p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-col sm:flex-row gap-2.5">
+          <a
+            href={PHONE_HREF}
+            className="inline-flex items-center justify-center gap-2 bg-[#dc141b] hover:bg-[#b91016] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-colors tabular-nums"
+          >
+            <Phone className="w-4 h-4 shrink-0" />
+            <span>Devis sterput : {PHONE_DISPLAY}</span>
+          </a>
+          <Link
+            href={current.ctaHref}
+            className="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-[#041e4d] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg border border-slate-200 transition-colors"
+          >
+            <span>{current.ctaText}</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#dc141b]" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ShowerBathSlowChecker() {
+  const [fixture, setFixture] = useState<'baignoire' | 'douche' | 'evier' | 'broyeur'>('baignoire');
+
+  const adviceMap = {
+    baignoire: {
+      badge: 'Baignoire sans trappe',
+      title: 'Ne dévissez pas la vis de bonde : utilisez une ventouse',
+      description:
+        'Bouchez le trop-plein avec un linge mouillé et actionnez la ventouse dans un fond d’eau. Si le bouchon résiste, un furet souple évite tout démontage de tablier.',
+      ctaText: 'Débouchage baignoire dès 75 €',
+      ctaHref: '/services/debouchage-baignoire-douche',
+    },
+    douche: {
+      badge: 'Siphon extra-plat encrassé',
+      title: 'Retirez la cloche de bonde et nettoyez cheveux et savon',
+      description:
+        'Les douches à l’italienne retiennent cheveux et film savonneux dès les premiers centimètres. Évitez la soude caustique sur les joints sous carrelage.',
+      ctaText: 'Débouchage douche italienne',
+      ctaHref: '/services/debouchage-baignoire-douche',
+    },
+    evier: {
+      badge: 'Évier à vidange lente',
+      title: 'Démontez le siphon et dégraissez à l’eau chaude',
+      description:
+        'Si l’eau reste lente après nettoyage du siphon sous meuble, les graisses ont figé dans le tuyau mural de 40 mm. Un curage rotatif libère toute la conduite.',
+      ctaText: 'Débouchage évier dès 85 €',
+      ctaHref: '/services/debouchage-evier',
+    },
+    broyeur: {
+      badge: 'Broyeur ou raccord machine',
+      title: 'Coupez le courant et vérifiez la conduite d’évacuation',
+      description:
+        'Un refoulement dans le bac d’évier pendant la vidange du lave-vaisselle ou du broyeur indique une obstruction sur le tronçon commun.',
+      ctaText: 'Dépannage cuisine 7j/7',
+      ctaHref: '/services/debouchage-evier',
+    },
+  };
+
+  const current = adviceMap[fixture];
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-[#f8fafd] p-6 shadow-xs">
+      <div className="flex items-center gap-2">
+        <ShieldCheck className="w-5 h-5 text-emerald-600" />
+        <h3 className="font-display text-lg font-bold text-[#041e4d]">
+          Quel équipement se vide lentement chez vous ?
+        </h3>
+      </div>
+      <p className="text-xs text-slate-600 mt-1">
+        Choisissez l’appareil concerné pour appliquer le bon geste sans abîmer vos joints.
+      </p>
+
+      <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {[
+          { id: 'baignoire', label: 'Baignoire sans trappe de visite' },
+          { id: 'douche', label: 'Douche à l’italienne / receveur' },
+          { id: 'evier', label: 'Évier de cuisine à vidange lente' },
+          { id: 'broyeur', label: 'Broyeur ou refoulement lave-vaisselle' },
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setFixture(item.id as typeof fixture)}
+            className={`text-left p-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+              fixture === item.id
+                ? 'bg-[#041e4d] text-white border-[#041e4d]'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-[#041e4d]/40'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-5 rounded-xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950">
+        <div className="flex items-start gap-2.5">
+          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wide">{current.badge}</p>
+            <p className="font-display text-base font-extrabold mt-0.5">{current.title}</p>
+            <p className="text-xs sm:text-sm opacity-90 mt-1 leading-relaxed">{current.description}</p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-col sm:flex-row gap-2.5">
+          <a
+            href={PHONE_HREF}
+            className="inline-flex items-center justify-center gap-2 bg-[#dc141b] hover:bg-[#b91016] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-colors tabular-nums"
+          >
+            <Phone className="w-4 h-4 shrink-0" />
+            <span>Conseil rapide : {PHONE_DISPLAY}</span>
           </a>
           <Link
             href={current.ctaHref}

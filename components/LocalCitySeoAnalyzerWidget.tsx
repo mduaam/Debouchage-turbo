@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { BarChart3, CheckCircle2, AlertCircle, ChevronDown } from 'lucide-react';
 import type { ZoneCity } from '@/lib/zones-data';
 import { analyzeLocalCityPage } from '@/lib/seo-analyzer';
+import { useRecordPageLoad } from '@/lib/use-page-load-tracker';
 
 interface LocalCitySeoAnalyzerWidgetProps {
   city: ZoneCity;
@@ -12,6 +13,7 @@ interface LocalCitySeoAnalyzerWidgetProps {
 export function LocalCitySeoAnalyzerWidget({ city }: LocalCitySeoAnalyzerWidgetProps) {
   const [expanded, setExpanded] = useState(true);
   const analysis = analyzeLocalCityPage(city);
+  useRecordPageLoad(`/zones-d-intervention/${city.slug}`);
 
   return (
     <section

@@ -177,7 +177,17 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/post/deboucher-douche-baignoire',
-        destination: '/services/debouchage-baignoire-douche',
+        destination: '/conseils/deboucher-douche-baignoire-evier-vidange-lente',
+        permanent: true,
+      },
+      {
+        source: '/post/4-conseils-utiles-pour-nettoyer-un-evier-a-vidange-lente',
+        destination: '/conseils/deboucher-douche-baignoire-evier-vidange-lente',
+        permanent: true,
+      },
+      {
+        source: '/post/4-conseils-utiles-pour-nettoyer-un-%C3%A9vier-%C3%A0-vidange-lente',
+        destination: '/conseils/deboucher-douche-baignoire-evier-vidange-lente',
         permanent: true,
       },
       {
@@ -212,7 +222,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/post/canalisation-wc-bouchee-les-causes',
-        destination: '/services/debouchage-wc',
+        destination: '/conseils/wc-impossible-a-deboucher-que-faire',
         permanent: true,
       },
       {
